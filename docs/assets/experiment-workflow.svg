@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-labelledby="title desc">
+<title id="title">Machine learning experiment workflow</title><desc id="desc">Source data with provenance is divided into training, validation and held-out test sets. The training data fits preprocessors and models; validation selects configuration; the frozen pipeline evaluates test data once and writes a result record.</desc>
+<rect x="1" y="1" width="1198" height="278" rx="18" fill="#101828" stroke="#344054"/>
+<text x="44" y="47" font-family="Arial,sans-serif" font-size="15" font-weight="bold" letter-spacing="3" fill="#5eead4">EXPERIMENT PROTOCOL</text>
+<g font-family="Arial,sans-serif" font-size="17" fill="#f8fafc" text-anchor="middle">
+<g fill="#1e293b" stroke="#475569"><rect x="44" y="82" width="176" height="66" rx="10"/><rect x="260" y="82" width="200" height="66" rx="10"/><rect x="500" y="82" width="190" height="66" rx="10"/><rect x="730" y="82" width="190" height="66" rx="10"/></g>
+<rect x="960" y="82" width="196" height="66" rx="10" fill="#134e4a" stroke="#2dd4bf"/>
+<text x="132" y="109">Source data</text><text x="132" y="129" font-size="13" fill="#94a3b8">license + version</text>
+<text x="360" y="109">Frozen splits</text><text x="360" y="129" font-size="13" fill="#94a3b8">seed + disjoint IDs</text>
+<text x="595" y="109">Training</text><text x="595" y="129" font-size="13" fill="#94a3b8">fit on train only</text>
+<text x="825" y="109">Validation</text><text x="825" y="129" font-size="13" fill="#94a3b8">select + freeze</text>
+<text x="1058" y="109">Held-out test</text><text x="1058" y="129" font-size="13" fill="#ccfbf1">evaluate once</text>
+</g><g stroke="#94a3b8" stroke-width="2" fill="none"><path d="M220 115h40m-7-6 7 6-7 6"/><path d="M460 115h40m-7-6 7 6-7 6"/><path d="M690 115h40m-7-6 7 6-7 6"/><path d="M920 115h40m-7-6 7 6-7 6"/></g>
+<path d="M360 148v40h698v-40" fill="none" stroke="#5eead4" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="710" y="211" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#a7f3d0">Reserved test data is never used to fit or tune the pipeline.</text>
+<text x="44" y="250" font-family="Arial,sans-serif" font-size="13" fill="#94a3b8">Each result records dataset and split, seed, environment, exact commit and actual execution status.</text>
+</svg>
