@@ -1,0 +1,4 @@
+-r core.in
+# Optional Linux x86_64 CPU environment. See docs/environments.md.
+tensorflow-cpu==2.17.1
+keras==3.6.0
