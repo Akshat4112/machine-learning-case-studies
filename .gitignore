@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+.ipynb_checkpoints/
+.pytest_cache/
+.cache/
+artifacts/
+datasets/
+results/
+checkpoints/
+*.keras
+*.weights.h5

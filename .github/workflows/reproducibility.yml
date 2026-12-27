@@ -1,0 +1,72 @@
+name: Reproducibility checks
+on:
+  push:
+    branches: [master]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - python: '3.11'
+            lock: requirements/core-py311-linux.txt
+          - python: '3.12'
+            lock: requirements/core-py312-linux.txt
+    env:
+      ML_CASE_MODE: smoke
+      MPLBACKEND: Agg
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: ${{ matrix.lock }}
+      - run: python -m pip install --require-hashes -r "${{ matrix.lock }}"
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/run_notebooks.py --group core
+  # Opt-in neural notebook group is enabled once the first modern neural case
+  # opts in via metadata. No historical notebook is executed by default.
+  neural:
+    runs-on: ubuntu-latest
+    env:
+      ML_CASE_MODE: smoke
+      MPLBACKEND: Agg
+      TF_NUM_INTRAOP_THREADS: '1'
+      TF_NUM_INTEROP_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements/neural-py312-linux.txt
+      - run: python -m pip install --require-hashes -r requirements/neural-py312-linux.txt
+      - run: python -c "import tensorflow, keras; print(tensorflow.__version__, keras.__version__)"
+      - run: python -m unittest discover -s tests -v
+      - name: Run opted-in neural notebooks when present
+        run: |
+          python - <<'PY'
+          import json, pathlib, subprocess, sys
+          has_neural = any(json.loads(p.read_text()).get('metadata', {}).get('ml_case_studies', {}).get('smoke') == 'neural' for p in pathlib.Path('.').glob('*.ipynb'))
+          if has_neural:
+              subprocess.run([sys.executable, 'scripts/run_notebooks.py', '--group', 'neural'], check=True)
+          else:
+              print('No modernized neural notebook has opted in; neural framework import and unit tests ran.')
+          PY
+  new-artifacts:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/check_artifacts.py --base "${{ github.event.pull_request.base.sha }}" --head "${{ github.event.pull_request.head.sha }}"

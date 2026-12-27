@@ -1,0 +1,378 @@
+{
+  "cifar10_full": {
+    "status": "not executed; provenance/terms review required for full run; synthetic CPU smoke passed; no benchmark metrics"
+  },
+  "mnist_full": {
+    "attribution": "MNIST, Yann LeCun and Corinna Cortes, CC BY-SA 3.0; Keras official loader",
+    "command": "from ml_case_studies.vision_studies import run_vision; run_vision('mnist', mode='full', seed=42)",
+    "confusion": [
+      [
+        976,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1132,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1025,
+        1,
+        1,
+        0,
+        1,
+        2,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        1005,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        976,
+        0,
+        4,
+        0,
+        0,
+        2
+      ],
+      [
+        2,
+        1,
+        0,
+        5,
+        0,
+        883,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        2,
+        0,
+        0,
+        1,
+        1,
+        950,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        2,
+        10,
+        0,
+        3,
+        0,
+        0,
+        1012,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        2,
+        2,
+        0,
+        2,
+        2,
+        1,
+        962,
+        0
+      ],
+      [
+        3,
+        4,
+        0,
+        2,
+        9,
+        5,
+        0,
+        5,
+        3,
+        978
+      ]
+    ],
+    "dataset_archive_sha256": "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
+    "errors": [
+      {
+        "expected": "9",
+        "heldout_row": 92,
+        "predicted": "4"
+      },
+      {
+        "expected": "5",
+        "heldout_row": 340,
+        "predicted": "3"
+      },
+      {
+        "expected": "9",
+        "heldout_row": 359,
+        "predicted": "4"
+      },
+      {
+        "expected": "6",
+        "heldout_row": 445,
+        "predicted": "0"
+      },
+      {
+        "expected": "8",
+        "heldout_row": 495,
+        "predicted": "6"
+      },
+      {
+        "expected": "8",
+        "heldout_row": 582,
+        "predicted": "2"
+      },
+      {
+        "expected": "2",
+        "heldout_row": 646,
+        "predicted": "6"
+      },
+      {
+        "expected": "7",
+        "heldout_row": 684,
+        "predicted": "2"
+      },
+      {
+        "expected": "4",
+        "heldout_row": 740,
+        "predicted": "9"
+      },
+      {
+        "expected": "9",
+        "heldout_row": 882,
+        "predicted": "7"
+      }
+    ],
+    "history": {
+      "accuracy": [
+        0.9095625281333923,
+        0.9731666445732117,
+        0.9798333048820496,
+        0.9830416440963745,
+        0.9862291812896729,
+        0.9869583249092102,
+        0.9886458516120911,
+        0.9900416731834412
+      ],
+      "loss": [
+        0.2958946228027344,
+        0.09016843885183334,
+        0.06661156564950943,
+        0.05529342219233513,
+        0.045566126704216,
+        0.040425874292850494,
+        0.035143353044986725,
+        0.030123356729745865
+      ],
+      "val_accuracy": [
+        0.9744166731834412,
+        0.9819999933242798,
+        0.9837499856948853,
+        0.984749972820282,
+        0.9857500195503235,
+        0.9855833053588867,
+        0.987500011920929,
+        0.987666666507721
+      ],
+      "val_loss": [
+        0.08282779157161713,
+        0.06091289594769478,
+        0.05760630965232849,
+        0.05236712470650673,
+        0.044967539608478546,
+        0.04965044558048248,
+        0.041899148374795914,
+        0.045418575406074524
+      ]
+    },
+    "limits": "One seed; official test inference once after validation-only selection; no claim of state of the art; no image files redistributed.",
+    "manifest": {
+      "batch_size": 64,
+      "case": "mnist",
+      "class_report": {
+        "0": {
+          "f1-score": 0.991869918699187,
+          "precision": 0.9878542510121457,
+          "recall": 0.9959183673469387,
+          "support": 980.0
+        },
+        "1": {
+          "f1-score": 0.9938542581211589,
+          "precision": 0.9903762029746281,
+          "recall": 0.9973568281938326,
+          "support": 1135.0
+        },
+        "2": {
+          "f1-score": 0.9889049686444766,
+          "precision": 0.9846301633045149,
+          "recall": 0.9932170542635659,
+          "support": 1032.0
+        },
+        "3": {
+          "f1-score": 0.9921026653504442,
+          "precision": 0.9891732283464567,
+          "recall": 0.995049504950495,
+          "support": 1010.0
+        },
+        "4": {
+          "f1-score": 0.9898580121703854,
+          "precision": 0.9858585858585859,
+          "recall": 0.9938900203665988,
+          "support": 982.0
+        },
+        "5": {
+          "f1-score": 0.9899103139013453,
+          "precision": 0.9899103139013453,
+          "recall": 0.9899103139013453,
+          "support": 892.0
+        },
+        "6": {
+          "f1-score": 0.9906152241918665,
+          "precision": 0.9895833333333334,
+          "recall": 0.9916492693110647,
+          "support": 958.0
+        },
+        "7": {
+          "f1-score": 0.9873170731707317,
+          "precision": 0.9902152641878669,
+          "recall": 0.9844357976653697,
+          "support": 1028.0
+        },
+        "8": {
+          "f1-score": 0.9907312049433573,
+          "precision": 0.993801652892562,
+          "recall": 0.9876796714579056,
+          "support": 974.0
+        },
+        "9": {
+          "f1-score": 0.9834087481146304,
+          "precision": 0.9979591836734694,
+          "recall": 0.9692765113974232,
+          "support": 1009.0
+        },
+        "accuracy": 0.9899,
+        "macro avg": {
+          "f1-score": 0.9898572387307583,
+          "precision": 0.9899362179484908,
+          "recall": 0.989838333885454,
+          "support": 10000.0
+        },
+        "weighted avg": {
+          "f1-score": 0.9898874247346899,
+          "precision": 0.9899356328003766,
+          "recall": 0.9899,
+          "support": 10000.0
+        }
+      },
+      "epochs_run": 8,
+      "evidence": "official held-out data; report limits before comparison",
+      "heldout_metrics": {
+        "accuracy": 0.9899,
+        "cross_entropy": 0.03285617381334305,
+        "macro_f1": 0.9898572387307583,
+        "majority_accuracy": 0.1135,
+        "majority_macro_f1": 0.0203861697350696
+      },
+      "heldout_sha256": "46dde60a3d75073af907344ff1c2503ff8c28387e70d8611c36540388f33753a",
+      "mode": "full",
+      "parameter_count": 105866,
+      "runtime_seconds": 41.936,
+      "sample_counts": {
+        "heldout": 10000,
+        "train": 48000,
+        "validation": 12000
+      },
+      "seed": 42,
+      "selected_epoch": 7,
+      "selection_metric": "minimum validation loss",
+      "source_sha256": "76a5e3818424c7ca2d6cdc7418f52c156e8e5fb5117d080bfc46f2ffa1798e1f",
+      "split": "20% stratified validation from training pool, independent held-out set",
+      "train_ids_sha256": "6bb2e603c7d9d4602ad7ec6f9c9418710d4b41b167e073c571b307b1f6fb2e5a",
+      "validation_ids_sha256": "6b7c5ef50aa500eb3d82dcd0082583f05f3cebb615a9cc3d748b5e3592d34fa5",
+      "versions": {
+        "keras": "3.6.0",
+        "numpy": "1.26.4",
+        "python": "3.12.16",
+        "tensorflow": "2.17.1"
+      }
+    },
+    "run_date": "2026-12-27",
+    "source_file": "ml_case_studies/vision_studies.py",
+    "source_file_sha256": "78913419777e45514ac4b06a559313cb259ee4e309f696b6133b1d87d99d64b3"
+  },
+  "synthetic_regression": {
+    "command": "from ml_case_studies.regression_study import run_regression; run_regression(seed=42)",
+    "manifest": {
+      "case": "synthetic regression",
+      "dataset": "sklearn.make_regression",
+      "dataset_sha256": "cc597081614e243ab5963236f238662142f7882a122f538915adb33387be585b",
+      "development_ids_sha256": "3bcb769ae97f1f7b78f613926222739a98d2bbbd04e3fedc2ccd1c410d0c6987",
+      "heldout_ids_sha256": "9a178ba6254cdec1e7306c18fd1fe5262dc6f033bf74a9a472cce271deb7205f",
+      "heldout_metrics": {
+        "median_baseline": {
+          "mae": 101.46119454811902,
+          "rmse": 125.22682703830962
+        },
+        "ridge": {
+          "mae": 17.063749723395226,
+          "rmse": 22.06254771970057
+        }
+      },
+      "metric_units": "arbitrary simulated target units; lower MAE/RMSE is better",
+      "mode": "synthetic experiment (not a housing benchmark)",
+      "sample_counts": {
+        "development": 640,
+        "heldout": 160
+      },
+      "seed": 42,
+      "selected_alpha": 0.01,
+      "split": "80% development / 20% held-out; seeded fivefold development CV",
+      "validation_mean_mae": 16.811778307637617,
+      "versions": {
+        "numpy": "1.26.4",
+        "python": "3.12.16",
+        "scikit_learn": "1.5.2"
+      }
+    },
+    "run_date": "2026-12-27",
+    "source_file": "ml_case_studies/regression_study.py",
+    "source_file_sha256": "1ac68fa453f63686f7d709f93feb50dd0bd78b499fd2c897b7df262893c543a8"
+  }
+}
