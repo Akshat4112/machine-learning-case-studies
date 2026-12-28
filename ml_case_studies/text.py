@@ -196,7 +196,9 @@ def load_text_split(task, *, mode=None, seed=SEED):
             raise ValueError("Review dataset access/usage terms and set ML_CASE_STUDIES_DATA_APPROVED=1 explicitly")
         from keras.datasets import imdb, reuters
         loader = imdb if task == "imdb" else reuters
-        (raw_train, y_train), (raw_test, y_test) = loader.load_data(num_words=None, seed=113)
+        # A fixed effectively unbounded integer vocabulary cap avoids Keras deriving
+        # the bound from concatenated train/test sequences when num_words=None.
+        (raw_train, y_train), (raw_test, y_test) = loader.load_data(num_words=2**31, seed=113)
         def opaque(sequences):
             return [[f"id_{int(token)}" for token in seq if int(token) not in {0, 1, 2}]
                     for seq in sequences]
