@@ -108,5 +108,29 @@ class DataProtocolTests(unittest.TestCase):
                                  metric_definitions={"accuracy": "correct / total"}, lockfile=lock, packages=())
 
 
+    def test_external_manifest_rejects_wrong_counts_and_sanitizes_source(self):
+        partition = partition_receipt(self.splits, pool_ids=self.pool, test_ids=self.test)
+        registry = json.loads(json.dumps(self.registry))
+        with tempfile.TemporaryDirectory() as directory:
+            p = Path(directory) / "fixture.bin"
+            p.write_bytes(b"synthetic authorized test bytes")
+            registry["sources"]["imdb"]["sha256"] = hashlib.sha256(p.read_bytes()).hexdigest()
+            source = verify_local_source("imdb", p, terms_ack=True, registry=registry)
+            source["unwanted_local_path"] = str(p)
+            kwargs = dict(case="imdb", mode="full", commit="a"*40, seed=42, partition=partition,
+                          metric_definitions={"accuracy": "correct / total"}, lockfile=p,
+                          packages=(), source=source, registry=registry)
+            with self.assertRaisesRegex(ValueError, "split counts"):
+                make_run_receipt(**kwargs)
+            registry["cases"][0]["modes"]["full"]["counts"] = partition["counts"]
+            receipt = make_run_receipt(**kwargs)
+            self.assertNotIn(str(p), str(receipt))
+            with self.assertRaisesRegex(ValueError, "split counts or seed"):
+                make_run_receipt(**dict(kwargs, seed=41))
+            bad = dict(source, url="https://invalid.example/not-the-authorized-source")
+            with self.assertRaisesRegex(ValueError, "external-source"):
+                make_run_receipt(**dict(kwargs, source=bad))
+
+
 if __name__ == "__main__":
     unittest.main()
