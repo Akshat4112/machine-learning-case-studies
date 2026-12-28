@@ -31,3 +31,17 @@ PY
 ```
 
 The notebook writes its execution receipt to the ignored path `artifacts/text/reuters/keras-corpus.json`. The source cells remain output-free. The offline synthetic fixture remains available without downloading corpus data; synthetic scores are not Reuters results.
+
+## Executed research benchmark — December 28, 2026
+
+The pinned archive was downloaded locally and its SHA-256 verified before loading. The actual initial fitting/validation/test counts were 7,185 / 1,797 / 2,246. Preflight found 168 distinct exact-sequence hashes crossing fitting/validation, 204 crossing fitting/test, and 36 crossing validation/test. The predeclared exclusion removed 423 fitting and 38 validation rows, leaving **6,762 fitting / 1,759 validation / 2,246 untouched test**; all 46 integer labels remain in all folds. All three cross-fold exact fingerprint intersections are zero. Within-fold duplicate rows remain 275 / 21 / 32. See the [complete aggregate receipt](reuters-2026-12-28.json) for per-class attrition, support, split hashes, source hashes and full confusion matrices.
+
+Every executable notebook source cell completed in order using the exact hash-locked Python 3.12 environment (NumPy 1.26.4, SciPy 1.17.1, scikit-learn 1.5.2, Keras 3.6.0, TensorFlow CPU 2.17.1); the local Jupyter kernel could not start because of socket permissions, so this is source-cell execution, not a local kernel-run claim. The executed local source commit and byte-identical GitHub source tree are recorded in the aggregate receipt. Notebook and model candidates were frozen before execution. Hosted notebook CI remains the separate offline kernel gate.
+
+| Model | Validation selection | Validation macro F1 | Test accuracy | Test macro F1 | Test weighted F1 |
+|---|---:|---:|---:|---:|---:|
+| Majority | Most frequent class | 1.14% | 36.20% | 1.16% | 19.24% |
+| TF-IDF + logistic regression | C=10 | 68.36% | 82.50% | 63.60% | 81.39% |
+| Binary-presence MLP | 32 hidden units | 55.24% | 80.68% | 55.75% | 79.34% |
+
+Every model evaluated all 2,246 packaged test documents exactly once after validation selection. The MLP reached its fixed 10-iteration cap without convergence for both candidates; this warning is retained. The highest-support test labels (integer IDs 3 and 4) have 813 and 474 documents. Logistic confused 32 true class-3 examples with class 4, and 17 in the opposite direction; 3 out of 46 labels have zero recall for that estimator. The MLP has zero recall for 4 labels. Consequently the macro F1 is substantially below the accuracy; accuracy alone would overstate minority-class performance. Independently recomputed accuracy and macro/weighted F1 from the 46-by-46 confusion matrices agree to 1e-12 for all three models on both validation and test. No test tuning, topic-name guessing, raw corpora, source documents, per-document predictions or model weights were published.
