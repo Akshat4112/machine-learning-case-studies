@@ -1,7 +1,7 @@
 # Data, asset and model provenance
 
 **Status: review inventory, not blanket permission to redistribute.** This
-inventory describes the repository snapshot at
+inventory retains the original historical snapshot at
 `3a0879a6aa83a936761bf0cd3485c6fdaccf285f` (master, 2023-12-08) and the
 proposed maintenance direction. The code's MIT license does not automatically
 license third-party datasets, rendered notebook outputs, images, pretrained
@@ -17,12 +17,12 @@ of each external input locally. Prefer opt-in loading through an authorised
 source. If the terms cannot be established, use a synthetic fixture rather
 than running or publishing uncertain inputs.
 
-## Current notebook inventory
+## Historical notebook inventory
 
 | Original study | Input or other asset referenced in source | Source/terms evidence | Disposition for a new release |
 |---|---|---|---|
 | 01 Movie review sentiment analysis | Keras IMDB integer-token dataset; two saved image outputs | [Keras IMDB API](https://keras.io/api/datasets/imdb/) and [Large Movie Review Dataset, Maas et al.](https://ai.stanford.edu/~amaas/data/sentiment/). Provider documents benchmark use and citation, not a blanket right to redistribute scraped review text. | Use authorised loader locally, cite Maas et al. (2011), publish independently regenerated aggregate metrics/plots; do not embed review text or rehost dataset. |
-| 02 Reuters Newswire classification | Keras Reuters integer-token dataset | [Keras Reuters API](https://keras.io/api/datasets/reuters/); [Reuters-21578 origin and UCI listing](https://archive.ics.uci.edu/dataset/137/reuters), which lists CC BY 4.0 on the UCI record. The original source documents Reuters newswire origins. | Record exact release and applicable terms for the actual Keras artifact; maintain attribution; no raw articles or unclear token archives in Git. |
+| 02 Reuters Newswire classification | Keras Reuters integer-token dataset | [Keras Reuters API](https://keras.io/api/datasets/reuters/); [original Reuters-21578 distribution README, section II](https://kdd.ics.uci.edu/databases/reuters21578/README.txt) specifies Reuters copyright and research-only distribution permission. The [UCI catalogue](https://archive.ics.uci.edu/dataset/137/reuters) now labels its record CC BY 4.0; do not infer that this overrides the older rights-holder terms. | Record exact Keras artifact version/hash, distinguish its encoded subset from original benchmark protocol, acknowledge Reuters-21578, Distribution 1.0 and source location; local research and aggregate results only. No raw articles/token archives in Git. |
 | 03 Boston House Price Prediction | Deprecated Keras Boston housing benchmark | [scikit-learn ethical caution](https://scikit-learn.org/1.0/modules/generated/sklearn.datasets.load_boston.html). | Replace with explicitly synthetic or separately reviewed regression data; do not present old metrics as verified. |
 | 04 MNIST Digit Classification | Keras MNIST; missing local `datasets/mnist/train.csv` and `test.csv` | [Keras MNIST API](https://keras.io/api/datasets/mnist/) documents the dataset copyright (Yann LeCun and Corinna Cortes) and CC BY-SA 3.0. Exact Kaggle CSV origin and terms are not verified. | Use official authorised loader locally; cite dataset and terms. Omit the unverified second CSV route from the canonical run; no dataset files or derived image copies committed without licence compliance. |
 | 08 Create Word Embeddings | Keras IMDB, missing ACLIMDB and GloVe 6B 100d files, missing locally trained weights; four saved image outputs | [Stanford sentiment data](https://ai.stanford.edu/~amaas/data/sentiment/), [Stanford GloVe project](https://nlp.stanford.edu/projects/glove/). GloVe project states a licence for its code, which is not sufficient to establish rights for the exact downloaded vectors or underlying text. No original weight manifest is present. | Network-free tiny text fixture for the default run. External vectors/data are optional and require verified terms/checksums. Recreate any plots; never rehost reviews, weights, vectors or samples under an assumed MIT licence. |
@@ -38,7 +38,7 @@ notebook is not re-rendered or republished during remediation.
 
 ## Artifact inventory and status
 
-Current complete recursive tree has 12 tracked files and one directory.
+The historical baseline complete recursive tree had 12 tracked files and one directory.
 The binary `models/cats_and_dogs_small.h5` is a 27,664,944-byte Git blob
 (`64ea4b02287c8d3b87d485e79f43427d1ecb2b78`). There is no matching
 cat/dog notebook or supported model consumer in the current snapshot.
@@ -69,3 +69,25 @@ permission.
   implied.
 
 This is a technical inventory and proposed process, not a legal opinion.
+
+## Updated audit (2026-12-28)
+
+The machine-readable [asset rights ledger](asset-rights.json) records all identified external inputs, source and terms evidence, allowed local research use, attribution, per-run identity requirements, retirement decisions, and the two exact blocked legacy Git blobs. Audit baseline: `244d667beff9898af8b106fbbc725dd4da475d1d` (master at inspection). This tree has 47 tracked regular blobs (31,307,666 bytes of uncompressed content). The two pre-existing excluded assets remain: the 3,000,997-byte legacy notebook, Git blob `7b9c62865cf93a3ce3fae99d49cf1e9d0bc73c70`, and the 27,664,944-byte orphan model, Git blob `64ea4b02287c8d3b87d485e79f43427d1ecb2b78`. Their byte content was not downloaded, rendered, or opened for this review. A prior metadata-only history review records historical dataset and checkpoint presence; current-tree changes alone cannot erase those objects.
+
+The nine curated notebook sources were read as JSON and verified to have zero saved output records or attachments, no execution state and no detected remote image markup. The two existing illustrated SVGs are original, local vector diagrams, not externally linked photographs: their reviewed exact blob identities are recorded. The retained MNIST aggregate result is a separate verified research run; the dataset is CC BY-SA 3.0 and is not included in the repository. Any new SVG or other asset must be reviewed individually and recorded before release; any real benchmark artifact must carry its specific source, archive hash, license/terms and attribution.
+
+**Scoped input decisions:** research benchmark use is documented by the original IMDB authors (who list the Keras derivative), Reuters original distribution README (research only; acknowledge use, dataset name and source), and CIFAR-10 original distributor (citation requested). These decisions permit local research experimentation in this educational project with source acknowledgments and only sanitized aggregate evidence. No claim is made that review text, articles, token sequences, scraped photos, image samples, pretrained weights or model files may be redistributed, and no commercial-use authorization is inferred. Exact acquisition receipts remain the responsibility of each measured run. Optional GloVe vector input remains blocked until its exact file rights and hash are supplied. CelebA's original agreement prohibits further publication or distribution of dataset portions; the legacy personal-image example is not an allowed input, is not executed, and must not be re-exported.
+
+Run the tree-level audit from a candidate checkout:
+
+```bash
+python scripts/check_release_rights.py --ref HEAD
+python -m unittest discover -s tests -p test_release_rights.py -v
+python scripts/check_release_rights.py --ref HEAD --release
+```
+
+The audit reads Git metadata, the exact versioned ledger, and only the nine explicitly curated output-free notebook blobs. It rejects unexpected assets, changed reviewed visual blobs, saved notebook output and non-regular objects. It never reads the excluded legacy notebook or serialized model. Audit mode may succeed despite the expected known exclusions, but `--release` must exit nonzero while any excluded asset, unreviewed content or mandatory human release gate remains. This checker does **not** prove rights clearance, review all source text, certify historical refs, inspect release archives, create or publish a release, or infer that an owner has approved deletion. The three release booleans are manual decisions and must not be automatically set by CI.
+
+**Actual verification:** Five new metadata-policy unit tests passed using Python 3.12.16 on the available read-only environment. An in-memory implementation run on the pinned tree's complete metadata and nine gathered curated notebook blobs verified 9/9 output-free curated notebooks and 2/2 unchanged SVGs, reported both excluded objects and zero unexpected assets, and correctly returned `release_ready: false`. No excluded asset was fetched. The Git CLI integration is intended for the candidate checkout; no local checkout write or release was performed here.
+
+The original non-personal substitute also passed all four synthetic-shapes unit tests using the available Python 3.12.16 / NumPy 2.3.5 / scikit-learn 1.8.0 environment (distinct from the project's published lock). A repeat engineering smoke on 360 train / 120 validation / 120 held-out synthetic shapes used independent seeds, selected logistic regression C=10 using validation macro-F1, and evaluated 115/120 synthetic test examples correctly vs. 40/120 for the training-majority baseline. This is a contrived non-photographic example, not a real-world benchmark, and the numbers should not be advertised as a canonical locked-environment result. Reproduce in the supported pinned environment and keep outputs local.

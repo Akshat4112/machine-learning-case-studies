@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "reviewed_utc_date": "2026-12-28",
+  "baseline_commit": "244d667beff9898af8b106fbbc725dd4da475d1d",
+  "policy": "Research acquisition decisions are scoped to local teaching/research; this ledger is not a blanket grant of asset or dataset redistribution rights.",
+  "source_inventory": [
+    {
+      "id": "imdb-keras",
+      "kind": "external_dataset",
+      "consumers": [
+        "01",
+        "08 optional real text",
+        "10"
+      ],
+      "source": "https://ai.stanford.edu/~amaas/data/sentiment/",
+      "distribution": "https://keras.io/api/datasets/imdb/",
+      "terms": "Original authors released benchmark for research with required citation; scraped review copyright/redistribution rights not established.",
+      "citation": "Maas et al., Learning Word Vectors for Sentiment Analysis, ACL 2011.",
+      "decision": "local_research_aggregate_only",
+      "version_binding": "Exact encoded Keras archive URL/version and checksum in each real-run manifest; no corpus, strings, token/index archive or model weights in Git."
+    },
+    {
+      "id": "reuters-keras",
+      "kind": "external_dataset",
+      "consumers": [
+        "02"
+      ],
+      "source": "https://daviddlewis.com/resources/testcollections/reuters21578/",
+      "distribution": "https://keras.io/api/datasets/reuters/",
+      "terms": "Original distribution copyright remains with Reuters; research-only distribution permission. See https://kdd.ics.uci.edu/databases/reuters21578/README.txt section II. UCI's later catalogue license is not treated as an override.",
+      "citation": "Reuters-21578, Distribution 1.0; David D. Lewis; cite source location and distinguish Keras's encoded subset.",
+      "decision": "local_research_aggregate_only",
+      "version_binding": "Exact encoded Keras archive URL/version and checksum in each real-run manifest; no raw articles, reconstructed text, token archive or model weights in Git."
+    },
+    {
+      "id": "mnist-keras",
+      "kind": "external_dataset",
+      "consumers": [
+        "04"
+      ],
+      "source": "https://keras.io/api/datasets/mnist/",
+      "distribution": "https://keras.io/api/datasets/mnist/",
+      "terms": "Yann LeCun and Corinna Cortes, CC BY-SA 3.0; source documentation identifies obligations.",
+      "citation": "MNIST, Yann LeCun and Corinna Cortes; https://creativecommons.org/licenses/by-sa/3.0/",
+      "decision": "local_research_aggregate_only",
+      "version_binding": "Prior verified archive SHA-256 731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1. Verify byte identity per run. Do not copy data/sample images into this MIT-licensed source tree."
+    },
+    {
+      "id": "cifar10",
+      "kind": "external_dataset",
+      "consumers": [
+        "23"
+      ],
+      "source": "https://cave.cs.toronto.edu/kriz/cifar.html",
+      "distribution": "https://keras.io/api/datasets/cifar10/",
+      "terms": "Original maintainer distributes the benchmark and requests citation; underlying web-image rights not established.",
+      "citation": "Alex Krizhevsky, Learning Multiple Layers of Features from Tiny Images, 2009.",
+      "decision": "local_research_aggregate_only",
+      "version_binding": "Pin exact original or packaged archive URL and checksum per real-run manifest. No image output, arrays, weight files or sample copies in Git."
+    },
+    {
+      "id": "glove",
+      "kind": "external_vectors_optional",
+      "consumers": [
+        "08 optional pretrained lookup"
+      ],
+      "source": "https://nlp.stanford.edu/projects/glove/",
+      "distribution": "owner-supplied local file",
+      "terms": "Project code terms do not establish the exact vector-file or source-corpus rights.",
+      "citation": "Pennington, Socher and Manning, GloVe: Global Vectors for Word Representation, 2014.",
+      "decision": "blocked_until_exact_asset_review",
+      "version_binding": "Not present in current tree. Require documented file-specific rights and SHA-256 before any optional use; no rehosting."
+    },
+    {
+      "id": "celeba-legacy",
+      "kind": "excluded_external_dataset",
+      "consumers": [
+        "16 legacy, excluded"
+      ],
+      "source": "https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html",
+      "distribution": "none approved",
+      "terms": "Non-commercial research only; further copying/publication/distribution of dataset portions prohibited. Do not infer identity or attributes.",
+      "citation": "Liu et al., Deep Learning Face Attributes in the Wild, ICCV 2015 (historical attribution only).",
+      "decision": "excluded_no_access_or_new_publication",
+      "version_binding": "Historical exact input lineage, consent and output rights are unresolved. Do not fetch, render or load assets."
+    },
+    {
+      "id": "boston-legacy",
+      "kind": "retired_external_dataset",
+      "consumers": [
+        "03 legacy only, no current data use"
+      ],
+      "source": "https://scikit-learn.org/1.0/modules/generated/sklearn.datasets.load_boston.html",
+      "distribution": "none approved",
+      "terms": "Deprecated on ethical grounds; replaced by generated regression data.",
+      "citation": "Historical reference only.",
+      "decision": "retired_do_not_load",
+      "version_binding": "No current corpus."
+    },
+    {
+      "id": "legacy-external-architecture-graphic",
+      "kind": "retired_external_figure",
+      "consumers": [
+        "23 legacy only"
+      ],
+      "source": "legacy ResearchGate publication hyperlink (historical source lineage unresolved)",
+      "distribution": "none approved",
+      "terms": "Image rights not established; replaced by original implementation diagram.",
+      "citation": "Use original diagram in docs/assets/ml_case_minivggnet.svg.",
+      "decision": "retired_do_not_render_or_republish",
+      "version_binding": "Historical permission unresolved; not in active notebook."
+    },
+    {
+      "id": "legacy-cats-and-dogs-model",
+      "kind": "excluded_external_or_generated_model",
+      "consumers": [
+        "none identified"
+      ],
+      "source": "Unknown; historical name suggests training example, not proof.",
+      "distribution": "none approved",
+      "terms": "Unknown authorship, inputs and model rights; do not deserialize.",
+      "citation": "Not established.",
+      "decision": "excluded_no_access_or_new_publication",
+      "version_binding": "Exact current Git blob metadata in excluded_assets."
+    },
+    {
+      "id": "legacy-historical-datasets",
+      "kind": "excluded_historical_objects",
+      "consumers": [
+        "historical only"
+      ],
+      "source": "Unverified archived image dataset and checkpoint history",
+      "distribution": "none approved",
+      "terms": "Origin, underlying image rights and consent not established.",
+      "citation": "See metadata-only historical review in retirement-plan.md.",
+      "decision": "excluded_no_access_or_new_publication",
+      "version_binding": "No historical image or weight blobs retrieved in this review."
+    },
+    {
+      "id": "generated-geometry-v1",
+      "kind": "original_synthetic_fixture",
+      "consumers": [
+        "24"
+      ],
+      "source": "ml_case_studies/synthetic_shapes.py",
+      "distribution": "generated offline",
+      "terms": "No external input; dependency licenses separate.",
+      "citation": "Repository authors.",
+      "decision": "original_source_and_aggregate_only",
+      "version_binding": "Separate split seeds 123/456/789, counts 360/120/120."
+    },
+    {
+      "id": "other-synthetic-fixtures",
+      "kind": "original_synthetic_fixture",
+      "consumers": [
+        "01",
+        "02",
+        "03",
+        "08",
+        "09",
+        "10",
+        "23 smoke"
+      ],
+      "source": "ml_case_studies source and notebooks",
+      "distribution": "generated offline",
+      "terms": "No external data; do not present toy metrics as corpus benchmarks.",
+      "citation": "Repository authors.",
+      "decision": "original_source_and_aggregate_only",
+      "version_binding": "Record generator/commit, parameters/seeds and split fingerprints."
+    }
+  ],
+  "excluded_assets": [
+    {
+      "path": "16. Gender Detection from face.ipynb",
+      "git_blob_sha": "7b9c62865cf93a3ce3fae99d49cf1e9d0bc73c70",
+      "size_bytes": 3000997,
+      "status": "blocked",
+      "reason": "Legacy embedded output records; provenance and consent unresolved. Do not fetch, execute, render, copy or add to release."
+    },
+    {
+      "path": "models/cats_and_dogs_small.h5",
+      "git_blob_sha": "64ea4b02287c8d3b87d485e79f43427d1ecb2b78",
+      "size_bytes": 27664944,
+      "status": "blocked",
+      "reason": "Unexplained serialized weights with unknown data lineage; do not load or rehost."
+    }
+  ],
+  "reviewed_visual_assets": [
+    {
+      "path": "docs/assets/experiment-workflow.svg",
+      "git_blob_sha": "c4409d85ab3635a26b3373a6876629131cb61500",
+      "size_bytes": 2375,
+      "status": "original_source",
+      "reason": "Original vector diagram; structural markup only, no embedded images or external asset references."
+    },
+    {
+      "path": "docs/assets/ml_case_minivggnet.svg",
+      "git_blob_sha": "a6ac6627c006ab897074c686b7fdda92d9d8795e",
+      "size_bytes": 2695,
+      "status": "original_source",
+      "reason": "Original implementation diagram; structural markup only, no embedded images or external asset references."
+    }
+  ],
+  "curated_notebooks": [
+    "01. Movie review sentiment analysis.ipynb",
+    "02. Reuters Newswire classification.ipynb",
+    "03. Boston House Price Prediction.ipynb",
+    "04. MNIST Digit Classification.ipynb",
+    "08. Create Word Embeddings.ipynb",
+    "09. NumPy Implementation of Recurrent Neural Network Forward Pass.ipynb",
+    "10. Recurrent Neural Networks in Keras.ipynb",
+    "23. MiniVGGNet from Scratch on CIFAR-10 with BN.ipynb",
+    "24. Synthetic Object Classification.ipynb"
+  ],
+  "release_conditions": {
+    "owner_approved_current_tree_remediation": false,
+    "historical_public_refs_reconciled": false,
+    "actual_release_archive_reviewed": false,
+    "notes": "Current repository still has the two excluded objects. Source archive/tag publication remains blocked. Never automatically set these booleans from a CI result."
+  }
+}
