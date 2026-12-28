@@ -199,6 +199,13 @@
       "size_bytes": 2695,
       "status": "original_source",
       "reason": "Original implementation diagram; structural markup only, no embedded images or external asset references."
+    },
+    {
+      "path": "docs/assets/verified-result-examples.svg",
+      "git_blob_sha": "76c76c8e78e93863410c71aa823ca0a969370d1d",
+      "size_bytes": 3467,
+      "status": "original_source",
+      "reason": "Original source-only chart of the previously verified MNIST and synthetic regression aggregate metrics; no image inputs, raw samples or external references. Reviewed exact markup from release worker's planned integration."
     }
   ],
   "curated_notebooks": [
