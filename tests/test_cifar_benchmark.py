@@ -1,4 +1,6 @@
 """Offline checks for the official binary CIFAR loader and split protocol."""
+import hashlib
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -54,6 +56,24 @@ class CifarBenchmarkTests(unittest.TestCase):
         self.assertEqual(counts["validation_rows_matching_training_pixels"], 1)
         self.assertEqual(counts["test_rows_matching_training_pixels"], 2)
         self.assertEqual(counts["test_rows_matching_official_training_pool_pixels"], 3)
+
+    def test_published_bounded_receipt_matches_aggregate_confusion(self):
+        root = Path(__file__).resolve().parents[1]
+        path = root / "docs/cifar10-benchmark-results.json"
+        status = json.loads((root / "docs/vision-regression-results.json").read_text())["cifar10_full"]
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), status["aggregate_receipt_sha256"])
+        data = json.loads(path.read_text())
+        matrix = np.asarray(data["confusion"])
+        self.assertEqual(data["sample_counts"], {"train": 40000, "validation": 10000, "heldout": 10000})
+        self.assertEqual(matrix.sum(), 10000)
+        np.testing.assert_array_equal(matrix.sum(axis=1), np.full(10, 1000))
+        self.assertAlmostEqual(np.trace(matrix) / matrix.sum(), data["heldout_metrics"]["accuracy"])
+        f1 = 2 * np.diag(matrix) / (matrix.sum(axis=0) + matrix.sum(axis=1))
+        self.assertAlmostEqual(f1.mean(), data["heldout_metrics"]["macro_f1"])
+        self.assertEqual(data["selected_epoch"], np.argmin(data["history"]["val_loss"]) + 1)
+        self.assertEqual(data["max_epochs"], 3)
+        self.assertEqual(data["epochs_run"], 3)
+        self.assertEqual(status["heldout_metrics"], data["heldout_metrics"])
 
     def test_preregistered_protocol_and_rights_gate(self):
         with self.assertRaisesRegex(ValueError, "epoch budget"):

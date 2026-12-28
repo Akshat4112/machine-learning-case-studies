@@ -52,4 +52,17 @@ Notebook 23 defaults to one epoch of generated pattern data and is deliberately 
 
 ## Evidence status
 
-This document describes a frozen protocol, not a numerical result. See the [vision results record](vision-regression-results.json) for the actual status. A real benchmark receipt must include all 10,000 test rows and a genuine selected checkpoint before any result is reported. The synthetic training and shape checks are only engineering evidence.
+**Actual bounded full-corpus run completed 28 December 2026** in the exact locked Python 3.12.16 / TensorFlow CPU 2.17.1 / Keras 3.6.0 / NumPy 1.26.4 / scikit-learn 1.5.2 environment. Source commit `2b7a7abaf153e7d00e2b6bad2c88fcb0f2d9f070` (tree `e38c0892a46d83e1b9f2e8d4d9fec9539ca133e7`). The locally generated [aggregate receipt](cifar10-benchmark-results.json) has SHA-256 `3c54870e795ca65baa9609b42435def227e8c4c9c9066776cfa5194299e0c8b4`, contains no image, weight or per-row prediction, and was independently checked against the source hashes, confusion counts, class counts, validation selection and lock versions.
+
+| Metric | Actual held-out result |
+|---|---:|
+| Test coverage | 10,000 / 10,000 |
+| Accuracy | 65.95% |
+| Macro-F1 | 0.659509 |
+| Cross-entropy | 0.954799 |
+| Training-majority accuracy | 10.00% |
+| Training-majority macro-F1 | 0.018182 |
+
+Three complete epochs, 625 batches per epoch. Validation-only selection chose epoch 3 (validation accuracy 66.70%, validation loss 0.9443 rounded). Actual elapsed 525.1 s including acquisition check/ingestion, training and scoring; training 494.6 s, held-out inference 20.9 s. Hardware-specific wall time is not a comparative runtime claim. Independent recomputation from the 10×10 confusion matrix exactly reproduces accuracy and macro-F1 within floating-point tolerance. Most class-specific errors were dog predicted as cat (314), bird as cat (162), frog as cat (158), and deer as cat (143), which are aggregate error counts rather than image reviews. SHA-256 exact raw RGB byte overlap audit found zero validation rows matching training, and zero test rows matching the official training pool. This checks exact pixels, not near-duplicates or broader distribution shift.
+
+This is a fixed, single-seed, **three-epoch CPU-budgeted** full-corpus study, not a converged-model or extended 40-epoch result. The synthetic training and shape checks remain separate engineering evidence. No model selection or iterative tuning was performed on the held-out results.
