@@ -102,7 +102,7 @@
             "weighted_f1": "support-weighted class F1",
             "confusion_matrix": "true label rows, predicted label columns in declared label order"
           },
-          "limits": "Packaged integer vocabulary not recreated here; no raw text acquired by this registry. Full evidence requires measured receipt."
+          "limits": "Packaged integer vocabulary not recreated here; no raw text acquired by this registry. Full evidence requires measured receipt. Actual exact opaque-text fingerprint audit found cross-split matches: train-validation 30 unique (31/31 rows), train-test 105 unique (105/105 rows), validation-test 18 unique (18/18 rows). Supplied fixed split membership retained for canonical comparability; not a fully content-independent benchmark. A leakage-screened sensitivity protocol must be separately declared, never tuned using held-out scores."
         }
       }
     },
@@ -330,7 +330,7 @@
             "weighted_f1": "support-weighted class F1",
             "confusion_matrix": "true label rows, predicted label columns in declared label order"
           },
-          "limits": "Separate per-model histories; no result inferred from synthetic smoke."
+          "limits": "Separate per-model histories; no result inferred from synthetic smoke. Actual exact opaque-text fingerprint audit found cross-split matches: train-validation 30 unique (31/31 rows), train-test 105 unique (105/105 rows), validation-test 18 unique (18/18 rows). Supplied fixed split membership retained for canonical comparability; not a fully content-independent benchmark. A leakage-screened sensitivity protocol must be separately declared, never tuned using held-out scores."
         }
       }
     },
