@@ -242,8 +242,11 @@ def score_predictions(y_true, prediction, labels, ids):
     }
 
 
-def fit_text_models(split, *, max_features=10000, mlp_epochs=10):
+def fit_text_models(split, *, max_features=10000, mlp_epochs=10,
+                    logistic_candidates=(0.1, 1.0, 10.0), mlp_candidates=(8, 32)):
     """Select logistic and MLP hyperparameters on validation; test once/model."""
+    if not logistic_candidates or not mlp_candidates:
+        raise ValueError("At least one candidate per family is required")
     # Dummy receives an empty feature matrix: it never learns from text.
     dummy = DummyClassifier(strategy="most_frequent")
     dummy.fit(np.zeros((len(split.train), 1)), split.y_train)
@@ -254,8 +257,8 @@ def fit_text_models(split, *, max_features=10000, mlp_epochs=10):
     }
     fitted = {}
     for family, candidates in {
-        "tfidf_logistic": [0.1, 1.0, 10.0],
-        "binary_mlp": [8, 32],
+        "tfidf_logistic": logistic_candidates,
+        "binary_mlp": mlp_candidates,
     }.items():
         trials = []
         start = time.perf_counter()

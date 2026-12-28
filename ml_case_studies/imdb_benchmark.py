@@ -7,8 +7,8 @@ import os
 import platform
 from pathlib import Path
 import subprocess
-import time
 from collections import Counter
+from dataclasses import replace
 
 from ml_case_studies.evaluation import sha256_file, verify_disjoint_splits
 from ml_case_studies.text import load_text_split
@@ -28,14 +28,16 @@ def verify_archive(path):
     return digest
 
 
+def content_fingerprint(document):
+    digest = hashlib.sha256()
+    for token in document:
+        digest.update(token.encode("utf-8") + b"\x00")
+    return digest.digest()
+
+
 def exact_content_overlap(split):
     """Count equal encoded token sequences; never return content or row IDs."""
-    def fingerprint(document):
-        digest = hashlib.sha256()
-        for token in document:
-            digest.update(token.encode("utf-8") + b"\x00")
-        return digest.digest()
-    partitions = {key: Counter(map(fingerprint, getattr(split, key)))
+    partitions = {key: Counter(map(content_fingerprint, getattr(split, key)))
                   for key in ("train", "validation", "test")}
     result = {key: len(getattr(split, key)) - len(freq)
               for key, freq in partitions.items()}
@@ -48,6 +50,30 @@ def exact_content_overlap(split):
             "second_rows": sum(partitions[second][h] for h in shared),
         }
     return {"within_partition_duplicate_rows": result, "cross_partition": pairs}
+
+
+def screen_exact_duplicates(split):
+    """Do not use labels, outcomes or change held-out rows. Screen by fingerprints.
+
+    Test sequences take precedence, then retained validation sequences. Within
+    partition repeats stay intact; near duplicates and semantic overlap are not
+    established by this exact encoded-sequence check.
+    """
+    test_hashes = set(map(content_fingerprint, split.test))
+    val_keep = [i for i, doc in enumerate(split.validation) if content_fingerprint(doc) not in test_hashes]
+    val_hashes = {content_fingerprint(split.validation[i]) for i in val_keep}
+    forbidden = test_hashes | val_hashes
+    train_keep = [i for i, doc in enumerate(split.train) if content_fingerprint(doc) not in forbidden]
+    if not val_keep or not train_keep:
+        raise ValueError("Exact-content screen produced an empty partition")
+    screened = replace(split, train=[split.train[i] for i in train_keep],
+                        validation=[split.validation[i] for i in val_keep],
+                        y_train=split.y_train[train_keep], y_validation=split.y_validation[val_keep],
+                        train_ids=[split.train_ids[i] for i in train_keep],
+                        validation_ids=[split.validation_ids[i] for i in val_keep])
+    if set(screened.y_train) != set(split.classes) or set(screened.y_validation) != set(split.classes):
+        raise ValueError("Exact-content screen removed a complete class")
+    return screened
 
 
 def load_verified_imdb():
@@ -78,8 +104,25 @@ def load_verified_imdb():
             raise ValueError("Unexpected official IMDB split counts")
         if split.classes != [0, 1] or split.synthetic:
             raise ValueError("Unexpected IMDB labels or source mode")
-    source["document_counts"] = counts
-    source["exact_encoded_content_overlap"] = exact_content_overlap(split)
+    source["canonical_document_counts"] = counts
+    source["canonical_exact_encoded_content_overlap"] = exact_content_overlap(split)
+    policy = os.environ.get("ML_CASE_STUDIES_IMDB_SPLIT_POLICY", "screened")
+    if policy not in ("screened", "canonical"):
+        raise ValueError("ML_CASE_STUDIES_IMDB_SPLIT_POLICY must be screened or canonical")
+    if mode == "keras" and policy == "screened":
+        split = screen_exact_duplicates(split)
+        screened_counts = verify_disjoint_splits({key: getattr(split, key + "_ids") for key in
+                                                   ("train", "validation", "test")})
+        overlap = exact_content_overlap(split)
+        if any(pair["shared_unique_sequences"] for pair in overlap["cross_partition"].values()):
+            raise ValueError("Exact-content overlap remains after screening")
+        source["document_counts"] = screened_counts
+        source["exact_encoded_content_overlap"] = overlap
+        source["split_policy"] = "exact opaque-sequence fingerprint screen: retain test, then dev, then train; no labels or model scores used"
+    else:
+        source["document_counts"] = counts
+        source["exact_encoded_content_overlap"] = source["canonical_exact_encoded_content_overlap"]
+        source["split_policy"] = "canonical fixed source IDs; possible exact-content overlap" if mode == "keras" else "synthetic fixture"
     return split, source
 
 
