@@ -1,0 +1,398 @@
+{
+  "schema_version": 1,
+  "status": "Protocol registry; expected counts and published loader hashes are not evidence of acquisition or execution. Each real result requires its own observed receipt.",
+  "sources": {
+    "imdb": {
+      "provider": "Stanford Large Movie Review Dataset, Maas et al. (2011)",
+      "version": "Keras v3.6.0 packaged integer-token dataset",
+      "url": "https://storage.googleapis.com/tensorflow/tf-keras-datasets/imdb.npz",
+      "terms_url": "https://ai.stanford.edu/~amaas/data/sentiment/",
+      "loader": "https://github.com/keras-team/keras/blob/v3.6.0/keras/src/datasets/imdb.py",
+      "sha256": "69664113be75683a8fe16e3ed0ab59fda8886cb3cd7ada244f7d9544e4676b9f",
+      "schema": "x_train/y_train/x_test/y_test, object arrays of integer token ranks, binary labels; 25,000 supplied train and 25,000 supplied test.",
+      "terms": "Research benchmark with requested citation; underlying review/raw token redistribution not established.",
+      "redistribute": false
+    },
+    "reuters": {
+      "provider": "Reuters-21578 Distribution 1.0, processed derivative distributed by Keras",
+      "version": "Keras v3.6.0 packaged integer-token dataset",
+      "url": "https://storage.googleapis.com/tensorflow/tf-keras-datasets/reuters.npz",
+      "terms_url": "https://daviddlewis.com/resources/testcollections/reuters21578/",
+      "loader": "https://github.com/keras-team/keras/blob/v3.6.0/keras/src/datasets/reuters.py",
+      "sha256": "d6586e694ee56d7a4e65172e12b3e987c03096cb01eab99753921ef915959916",
+      "schema": "x/y object arrays of integer token ranks, 46 topic IDs (11,228 documents). Keras shuffles then splits 80/20 (8,982/2,246); not original ModApte.",
+      "terms": "Original Reuters distribution permits research use only; acknowledge Reuters-21578 Distribution 1.0. No redistribution of source articles or processed token files.",
+      "redistribute": false
+    },
+    "mnist": {
+      "provider": "Yann LeCun and Corinna Cortes, MNIST",
+      "version": "Keras v3.6.0 NPZ",
+      "url": "https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz",
+      "terms_url": "https://keras.io/api/datasets/mnist/",
+      "loader": "https://github.com/keras-team/keras/blob/v3.6.0/keras/src/datasets/mnist.py",
+      "sha256": "731c5ac602752760c8e48fbcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
+      "schema": "uint8 N×28×28 grayscale images; 60,000 train and 10,000 test, labels 0–9.",
+      "terms": "Keras documents CC BY-SA 3.0 and requires attribution. This repository does not redistribute the dataset.",
+      "redistribute": false
+    },
+    "cifar10": {
+      "provider": "Alex Krizhevsky, CIFAR-10 Python distribution",
+      "version": "Keras v3.6.0 pinned provider Python archive",
+      "url": "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz",
+      "terms_url": "https://www.cs.toronto.edu/~kriz/cifar.html",
+      "loader": "https://github.com/keras-team/keras/blob/v3.6.0/keras/src/datasets/cifar10.py",
+      "sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+      "schema": "uint8 N×32×32×3 RGB images; 50,000 train and 10,000 test, ten integer labels.",
+      "terms": "Provider offers direct access and requests citation; underlying image redistribution rights not established.",
+      "redistribute": false
+    }
+  },
+  "cases": [
+    {
+      "id": "imdb",
+      "notebook": "01. Movie review sentiment analysis.ipynb",
+      "modes": {
+        "smoke": {
+          "kind": "generated",
+          "generator": "ml_case_studies/text.py:synthetic_fixture",
+          "version": "generator bytes at frozen source commit",
+          "schema": "IMDB original five-token toy sequences and integer labels",
+          "seed": 42,
+          "counts": {
+            "train": 32,
+            "validation": 8,
+            "test": 16
+          },
+          "partition": "Independently generated training/held-out marker namespaces; stratified validation from training only.",
+          "fit": "Fit text features and training frequencies only on internal train; choose configuration by validation macro-F1 with fixed tie rule. Score held-out only after selection.",
+          "metrics": {
+            "accuracy": "correct predictions / held-out sample count",
+            "macro_f1": "unweighted mean F1 over declared classes, zero division mapped to 0",
+            "weighted_f1": "support-weighted class F1",
+            "confusion_matrix": "true label rows, predicted label columns in declared label order"
+          },
+          "limits": "Synthetic functionality smoke only, not a corpus benchmark."
+        },
+        "full": {
+          "kind": "external",
+          "source": "imdb",
+          "seed": 42,
+          "counts": {
+            "train": 20000,
+            "validation": 5000,
+            "test": 25000
+          },
+          "partition": "Keras loader seed 113; 20% stratified validation from supplied training pool with split seed 42. Preserve loader test order, ID namespaces source-train:* and source-test:*.",
+          "fit": "Fit text features and training frequencies only on internal train; choose configuration by validation macro-F1 with fixed tie rule. Score held-out only after selection.",
+          "metrics": {
+            "accuracy": "correct predictions / held-out sample count",
+            "macro_f1": "unweighted mean F1 over declared classes, zero division mapped to 0",
+            "weighted_f1": "support-weighted class F1",
+            "confusion_matrix": "true label rows, predicted label columns in declared label order"
+          },
+          "limits": "Packaged integer vocabulary not recreated here; no raw text acquired by this registry. Full evidence requires measured receipt."
+        }
+      }
+    },
+    {
+      "id": "reuters",
+      "notebook": "02. Reuters Newswire classification.ipynb",
+      "modes": {
+        "smoke": {
+          "kind": "generated",
+          "generator": "ml_case_studies/text.py:synthetic_fixture",
+          "version": "generator bytes at frozen source commit",
+          "schema": "Reuters original five-token toy sequences and integer labels",
+          "seed": 42,
+          "counts": {
+            "train": 48,
+            "validation": 12,
+            "test": 24
+          },
+          "partition": "Independently generated training/held-out marker namespaces; stratified validation from training only.",
+          "fit": "Fit text features and training frequencies only on internal train; choose configuration by validation macro-F1 with fixed tie rule. Score held-out only after selection.",
+          "metrics": {
+            "accuracy": "correct predictions / held-out sample count",
+            "macro_f1": "unweighted mean F1 over declared classes, zero division mapped to 0",
+            "weighted_f1": "support-weighted class F1",
+            "confusion_matrix": "true label rows, predicted label columns in declared label order"
+          },
+          "limits": "Synthetic functionality smoke only, not a corpus benchmark."
+        },
+        "full": {
+          "kind": "external",
+          "source": "reuters",
+          "seed": 42,
+          "counts": {
+            "train": 7185,
+            "validation": 1797,
+            "test": 2246
+          },
+          "partition": "Keras loader seed 113; 20% stratified validation from supplied training pool with split seed 42. Preserve loader test order, ID namespaces source-train:* and source-test:*. Keras split is not ModApte.",
+          "fit": "Fit text features and training frequencies only on internal train; choose configuration by validation macro-F1 with fixed tie rule. Score held-out only after selection.",
+          "metrics": {
+            "accuracy": "correct predictions / held-out sample count",
+            "macro_f1": "unweighted mean F1 over declared classes, zero division mapped to 0",
+            "weighted_f1": "support-weighted class F1",
+            "confusion_matrix": "true label rows, predicted label columns in declared label order"
+          },
+          "limits": "Keras packaged 46 topic IDs; topic names not guessed. Full evidence requires measured receipt."
+        }
+      }
+    },
+    {
+      "id": "synthetic-regression",
+      "notebook": "03. Boston House Price Prediction.ipynb",
+      "modes": {
+        "default": {
+          "kind": "generated",
+          "generator": "ml_case_studies/regression_study.py:synthetic_dataset",
+          "version": "generator bytes at frozen source commit",
+          "schema": "800 rows, 8 numeric features, 6 informative, noise 20; continuous arbitrary target",
+          "seed": 42,
+          "counts": {
+            "development": 640,
+            "test": 160
+          },
+          "partition": "Seeded 80/20 development/test; fixed fivefold CV within development.",
+          "fit": "Fit scaling inside a Pipeline separately per training fold; choose alpha via development CV only, then refit chosen model on development pool. Final test once.",
+          "metrics": {
+            "mae": "mean absolute target residual in synthetic units",
+            "rmse": "square root of mean squared target residual in synthetic units"
+          },
+          "limits": "No Boston data or housing-value inference; synthetic only."
+        }
+      }
+    },
+    {
+      "id": "mnist",
+      "notebook": "04. MNIST Digit Classification.ipynb",
+      "modes": {
+        "smoke": {
+          "kind": "generated",
+          "generator": "ml_case_studies/vision_studies.py:synthetic_images",
+          "version": "generator bytes at frozen source commit",
+          "schema": "MNIST shaped generated uint8 patterns and ten integer labels",
+          "seed": 42,
+          "counts": {
+            "train": 96,
+            "validation": 24,
+            "test": 40
+          },
+          "partition": "Separate generated test seed 43; split training pool with seed 42.",
+          "fit": "Constant pixel scaling; early stopping selection on validation loss; test inference only after selection.",
+          "metrics": {
+            "accuracy": "correct predictions / held-out sample count",
+            "macro_f1": "unweighted mean F1 over declared classes, zero division mapped to 0",
+            "cross_entropy": "mean negative logarithm of assigned true-class probability",
+            "confusion_matrix": "true label rows, predicted label columns in declared label order"
+          },
+          "limits": "Pattern fixture, not real benchmark images."
+        },
+        "full": {
+          "kind": "external",
+          "source": "mnist",
+          "seed": 42,
+          "counts": {
+            "train": 48000,
+            "validation": 12000,
+            "test": 10000
+          },
+          "partition": "Stratified 20% of original train pool for validation; preserve test.",
+          "fit": "Fixed /255 scaling, validation-loss checkpoint selection. Score held-out once.",
+          "metrics": {
+            "accuracy": "correct predictions / held-out sample count",
+            "macro_f1": "unweighted mean F1 over declared classes, zero division mapped to 0",
+            "cross_entropy": "mean negative logarithm of assigned true-class probability",
+            "confusion_matrix": "true label rows, predicted label columns in declared label order"
+          },
+          "limits": "Existing measured single-seed receipt in docs/vision-regression-results.json; not rerun by registry."
+        }
+      }
+    },
+    {
+      "id": "word-embeddings",
+      "notebook": "08. Create Word Embeddings.ipynb",
+      "modes": {
+        "default": {
+          "kind": "generated",
+          "generator": "08. Create Word Embeddings.ipynb",
+          "version": "generator bytes at frozen source commit",
+          "schema": "Three created train strings and two created held-out strings; word/character indexing",
+          "seed": 42,
+          "counts": {
+            "train": 3,
+            "test": 2
+          },
+          "partition": "Fixed authored train and held-out examples; no model selection and therefore no validation set.",
+          "fit": "Fit vocabulary from three train strings only. Fixed dimensions and SHA-256 hash buckets.",
+          "metrics": {
+            "coverage": "held-out tokens that exist in train-fitted vocabulary / total held-out tokens"
+          },
+          "limits": "Numerical illustration, not learned semantic benchmark."
+        },
+        "optional_vectors": {
+          "kind": "optional_local",
+          "generator": "ml_case_studies/text.py:load_local_pretrained_vectors",
+          "schema": "User-supplied whitespace-delimited token and fixed-width float vectors; no bundled archive",
+          "seed": 42,
+          "counts": {
+            "train": 3,
+            "test": 2
+          },
+          "partition": "Same toy text splits; vectors only used to populate matching train vocabulary rows.",
+          "fit": "No model training/selection; explicit reviewed source, rights, dimension, exact SHA-256 required before loading.",
+          "metrics": {
+            "coverage": "matching vocabulary tokens / eligible training vocabulary tokens"
+          },
+          "limits": "Only authorized local vectors; source and checksum recorded locally; external semantic benchmark not claimed."
+        }
+      }
+    },
+    {
+      "id": "numpy-rnn",
+      "notebook": "09. NumPy Implementation of Recurrent Neural Network Forward Pass.ipynb",
+      "modes": {
+        "default": {
+          "kind": "generated",
+          "generator": "09. NumPy Implementation of Recurrent Neural Network Forward Pass.ipynb",
+          "version": "generator bytes at frozen source commit",
+          "schema": "Seeded normal arrays: x (2,4,3), W (2,3), U (2,2), b (2,), h0 (2,2)",
+          "seed": 42,
+          "counts": {
+            "fixture_sequences": 2
+          },
+          "partition": "Two sequences in a numerical fixture; no fitting or model selection, so train/validation/test protocol not applicable.",
+          "fit": "No training; verify all hidden states against scalar recurrence at rtol=atol=1e-12.",
+          "metrics": {
+            "maximum_absolute_error": "max absolute difference from independent scalar recurrence"
+          },
+          "limits": "Numerical unit reference, no data benchmark."
+        }
+      }
+    },
+    {
+      "id": "recurrent",
+      "notebook": "10. Recurrent Neural Networks in Keras.ipynb",
+      "modes": {
+        "smoke": {
+          "kind": "generated",
+          "generator": "ml_case_studies/text.py:synthetic_fixture",
+          "version": "generator bytes at frozen source commit",
+          "schema": "IMDB original five-token toy sequences and integer labels",
+          "seed": 42,
+          "counts": {
+            "train": 32,
+            "validation": 8,
+            "test": 16
+          },
+          "partition": "Independently generated training/held-out marker namespaces; stratified validation from training only.",
+          "fit": "Fit text features and training frequencies only on internal train; choose configuration by validation macro-F1 with fixed tie rule. Score held-out only after selection.",
+          "metrics": {
+            "accuracy": "correct predictions / held-out sample count",
+            "macro_f1": "unweighted mean F1 over declared classes, zero division mapped to 0",
+            "weighted_f1": "support-weighted class F1",
+            "confusion_matrix": "true label rows, predicted label columns in declared label order"
+          },
+          "limits": "Synthetic functionality smoke only, not a corpus benchmark."
+        },
+        "full": {
+          "kind": "external",
+          "source": "imdb",
+          "seed": 42,
+          "counts": {
+            "train": 20000,
+            "validation": 5000,
+            "test": 25000
+          },
+          "partition": "Keras loader seed 113; 20% stratified validation from supplied training pool with split seed 42. Preserve loader test order, ID namespaces source-train:* and source-test:*.",
+          "fit": "Fit vocabulary on internal train; independent architecture checkpoints selected by validation loss; held-out once per frozen model.",
+          "metrics": {
+            "accuracy": "correct predictions / held-out sample count",
+            "macro_f1": "unweighted mean F1 over declared classes, zero division mapped to 0",
+            "weighted_f1": "support-weighted class F1",
+            "confusion_matrix": "true label rows, predicted label columns in declared label order"
+          },
+          "limits": "Separate per-model histories; no result inferred from synthetic smoke."
+        }
+      }
+    },
+    {
+      "id": "cifar10",
+      "notebook": "23. MiniVGGNet from Scratch on CIFAR-10 with BN.ipynb",
+      "modes": {
+        "smoke": {
+          "kind": "generated",
+          "generator": "ml_case_studies/vision_studies.py:synthetic_images",
+          "version": "generator bytes at frozen source commit",
+          "schema": "CIFAR-10 shaped generated uint8 patterns and ten integer labels",
+          "seed": 42,
+          "counts": {
+            "train": 96,
+            "validation": 24,
+            "test": 40
+          },
+          "partition": "Separate generated test seed 43; split training pool with seed 42.",
+          "fit": "Constant pixel scaling; early stopping selection on validation loss; test inference only after selection.",
+          "metrics": {
+            "accuracy": "correct predictions / held-out sample count",
+            "macro_f1": "unweighted mean F1 over declared classes, zero division mapped to 0",
+            "cross_entropy": "mean negative logarithm of assigned true-class probability",
+            "confusion_matrix": "true label rows, predicted label columns in declared label order"
+          },
+          "limits": "Pattern fixture, not real benchmark images."
+        },
+        "full": {
+          "kind": "external",
+          "source": "cifar10",
+          "seed": 42,
+          "counts": {
+            "train": 40000,
+            "validation": 10000,
+            "test": 10000
+          },
+          "partition": "Stratified 20% of official training pool for validation; preserve official test.",
+          "fit": "Fixed /255 scaling, validation-loss checkpoint selection; score held-out once.",
+          "metrics": {
+            "accuracy": "correct predictions / held-out sample count",
+            "macro_f1": "unweighted mean F1 over declared classes, zero division mapped to 0",
+            "cross_entropy": "mean negative logarithm of assigned true-class probability",
+            "confusion_matrix": "true label rows, predicted label columns in declared label order"
+          },
+          "limits": "Full model evidence requires actual complete authorized run."
+        }
+      }
+    },
+    {
+      "id": "synthetic-shapes",
+      "notebook": "24. Synthetic Object Classification.ipynb",
+      "modes": {
+        "default": {
+          "kind": "generated",
+          "generator": "ml_case_studies/synthetic_shapes.py:generate_split",
+          "version": "generator bytes at frozen source commit",
+          "schema": "32×32 generated non-personal pixel arrays with original geometric circle, square, cross labels",
+          "seed": {
+            "train": 123,
+            "validation": 456,
+            "test": 789
+          },
+          "counts": {
+            "train": 360,
+            "validation": 120,
+            "test": 120
+          },
+          "partition": "Independent split seeds; assert no matching pixel digest/ID across all splits.",
+          "fit": "Fixed threshold and geometric features; scaling/classification fit training only; select C on validation macro-F1.",
+          "metrics": {
+            "accuracy": "correct predictions / held-out sample count",
+            "macro_f1": "unweighted mean F1 over declared classes, zero division mapped to 0",
+            "weighted_f1": "support-weighted class F1",
+            "confusion_matrix": "true label rows, predicted label columns in declared label order"
+          },
+          "limits": "Synthetic geometric fixture, no identity attribute inference or real-world score."
+        }
+      }
+    }
+  ]
+}
