@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "status": "blocked_not_release_approval",
+  "audited_baseline": "244d667beff9898af8b106fbbc725dd4da475d1d",
+  "audited_at": "2026-12-28",
+  "historical_receipts": {
+    "mnist": {
+      "status": "recorded_single_seed_official_heldout",
+      "receipt": "docs/vision-regression-results.json#mnist_full",
+      "run_date": "2026-12-27",
+      "seed": 42,
+      "heldout": 10000,
+      "accuracy": 0.9899,
+      "baseline_accuracy": 0.1135,
+      "source_file_sha256": "78913419777e45514ac4b06a559313cb259ee4e309f696b6133b1d87d99d64b3",
+      "limitation": "Not an independent rerun on candidate commit"
+    },
+    "synthetic_regression": {
+      "status": "recorded_simulated_heldout",
+      "receipt": "docs/vision-regression-results.json#synthetic_regression",
+      "run_date": "2026-12-27",
+      "seed": 42,
+      "heldout": 160,
+      "mae": 17.063749723395226,
+      "baseline_mae": 101.46119454811902,
+      "source_file_sha256": "1ac68fa453f63686f7d709f93feb50dd0bd78b499fd2c897b7df262893c543a8",
+      "limitation": "Simulated target units; not housing; not a new independent rerun"
+    },
+    "baseline_ci": {
+      "commit": "244d667beff9898af8b106fbbc725dd4da475d1d",
+      "workflow": "https://github.com/Akshat4112/machine-learning-case-studies/actions/runs/52132406023",
+      "status": "success",
+      "limitation": "Exact baseline only, not future candidate"
+    }
+  },
+  "candidate_commit": null,
+  "checks": {
+    "rights_and_history_review": {
+      "status": "not_verified_for_candidate",
+      "evidence": null
+    },
+    "source_archive_review": {
+      "status": "not_verified_for_candidate",
+      "evidence": null
+    },
+    "exact_head_ci": {
+      "status": "not_verified_for_candidate",
+      "evidence": null
+    },
+    "clean_core_install_and_smoke": {
+      "status": "not_verified_for_candidate",
+      "evidence": null
+    },
+    "clean_neural_install_and_smoke": {
+      "status": "not_verified_for_candidate",
+      "evidence": null
+    },
+    "numpy_rnn_rerun": {
+      "status": "not_verified_for_candidate",
+      "evidence": null
+    },
+    "imdb_rerun": {
+      "status": "not_verified_for_candidate",
+      "evidence": null
+    },
+    "synthetic_regression_rerun": {
+      "status": "not_verified_for_candidate",
+      "evidence": null
+    },
+    "cifar10_rerun": {
+      "status": "not_verified_for_candidate",
+      "evidence": null
+    },
+    "remaining_case_disposition": {
+      "status": "not_verified_for_candidate",
+      "evidence": null
+    },
+    "release_notes_review": {
+      "status": "not_verified_for_candidate",
+      "evidence": null
+    },
+    "owner_release_approval": {
+      "status": "not_verified_for_candidate",
+      "evidence": null
+    }
+  },
+  "restrictions": [
+    "No release/tag/publication until candidate requirements actually pass",
+    "No historical weight or personal-image notebook in a new source archive",
+    "Keep per-item text, dataset images, predictions, complete executable notebooks and weights outside Git",
+    "Keep owner approval and access-control evidence local; do not commit personal information"
+  ]
+}

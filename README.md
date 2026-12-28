@@ -1,5 +1,7 @@
 # Machine Learning Foundations & Experiments
 
+[![Reproducibility checks](https://github.com/Akshat4112/machine-learning-case-studies/actions/workflows/reproducibility.yml/badge.svg?branch=master)](https://github.com/Akshat4112/machine-learning-case-studies/actions/workflows/reproducibility.yml)
+
 **Classical ML · NLP · neural networks · computer vision**
 
 A collection of hands-on machine learning projects, originally developed as
@@ -9,15 +11,23 @@ baselines and clear limitations. It is not a production model library.
 
 ![Train-only preprocessing, validation selection and one held-out evaluation](docs/assets/experiment-workflow.svg)
 
+## Evidence at a glance
+
+![Two separate seeded experiments: regression held-out MAE and MNIST official test accuracy](docs/assets/verified-result-examples.svg)
+
+The visual summarizes the published aggregate receipt from 27 December 2026;
+it is not a fresh run of the current commit. The two panels use distinct
+metrics, scales and datasets. No original dataset imagery is included.
+
 ## Case-study catalogue
 
 | Study | Domain | Evidence and scope |
 | --- | --- | --- |
 | [NumPy RNN forward pass](09.%20NumPy%20Implementation%20of%20Recurrent%20Neural%20Network%20Forward%20Pass.ipynb) | Sequence modeling | Seeded numerical reference, notebook CI verified |
-| [IMDB sentiment](01.%20Movie%20review%20sentiment%20analysis.ipynb) | NLP classification | Offline fixture, full corpus pending |
+| [IMDB sentiment](01.%20Movie%20review%20sentiment%20analysis.ipynb) | NLP classification | Offline fixture; full corpus evidence pending |
 | [Reuters topic classification](02.%20Reuters%20Newswire%20classification.ipynb) | NLP classification | Offline fixture, full corpus pending |
-| [Synthetic regression](03.%20Boston%20House%20Price%20Prediction.ipynb) | Classical ML | Synthetic held-out experiment; not housing data |
-| [MNIST](04.%20MNIST%20Digit%20Classification.ipynb) | Computer vision | One full held-out run: 98.99% accuracy (10,000 images) |
+| [Synthetic regression](03.%20Boston%20House%20Price%20Prediction.ipynb) | Classical ML | Synthetic held-out MAE 17.06 vs 101.46 median baseline; arbitrary simulated units, not housing data |
+| [MNIST](04.%20MNIST%20Digit%20Classification.ipynb) | Computer vision | One official held-out run, seed 42: 98.99% accuracy vs 11.35% majority baseline (10,000 images) |
 | [Word embeddings](08.%20Create%20Word%20Embeddings.ipynb) | NLP representation | Deterministic local text fixture |
 | [RNN vs LSTM](10.%20Recurrent%20Neural%20Networks%20in%20Keras.ipynb) | Deep learning | Synthetic training; full corpus pending |
 | [MiniVGGNet / CIFAR-10](23.%20MiniVGGNet%20from%20Scratch%20on%20CIFAR-10%20with%20BN.ipynb) | Computer vision | Synthetic image smoke; full CIFAR-10 benchmark pending |
@@ -44,9 +54,21 @@ python -m unittest discover -s tests -v
 python scripts/run_notebooks.py --group core
 ```
 
-For optional neural notebooks, use a separate Python 3.12 environment and
-`requirements/neural-py312-linux.txt` with `--require-hashes`, then run
-`python scripts/run_notebooks.py --group neural`. Python/platform support is
+For optional neural notebooks, use a separate Python 3.12 environment:
+
+```sh
+python3.12 -m venv .venv-neural
+. .venv-neural/bin/activate
+python -m pip install --require-hashes -r requirements/neural-py312-linux.txt
+python -m pip check
+python -m unittest discover -s tests -v
+python scripts/run_notebooks.py --group neural
+```
+
+The core runner executes six curated notebooks; the neural group executes
+three. Both write executed copies under ignored `artifacts/notebooks/`.
+The tracked notebook sources contain cleared outputs and execution counts;
+run outputs must not be blindly committed. Python/platform support is
 limited to the verified configuration; CPU smoke tests do not establish
 full-training results. Real corpus runs require legitimate dataset acquisition
 and any optional neural dependencies. Hosted notebook CI must pass before
@@ -59,12 +81,26 @@ Synthetic data exercises are labeled as pipeline/functionality demonstrations,
 not dataset leaderboard benchmarks. See [data/evaluation work](https://github.com/Akshat4112/machine-learning-case-studies/issues/8)
 and the [release checklist](docs/release-checklist.md).
 
+## Research reproducibility and release status
+
+A CI badge demonstrates tested installation and smoke execution on the
+supported platform only. It is not proof of full-corpus training, release
+rights clearance, or statistical reliability. Before release, review the
+[acceptance gates](docs/release-checklist.md) and
+[artifact audit](docs/artifact-policy.md), including exact candidate-commit
+checks, dataset provenance, run records and source archive exclusions.
+The intended current release is **not approved**: historic uncertain assets
+still exist and a full independent benchmark audit is not established.
+
 ## Repository and contribution
 
 Each study begins with a Jupyter notebook. Shared code, dependency manifests,
 CPU regression tests and an offline notebook runner support the curated cases. The [improvement backlog](https://github.com/Akshat4112/machine-learning-case-studies/issues) tracks implementation and review.
 For a contribution, include the related issue, exact execution command, actual
-results/errors and any limitations. Preserve the original teaching intent where
+results/errors and any limitations. Keep generated models, arrays, datasets,
+notebook outputs and training logs in ignored local paths. README paths use
+original notebook names to preserve existing links; the catalogue organizes
+cases by domain without relocating historical files. Preserve the original teaching intent where
 possible; do not make unsupported accuracy or reproducibility claims.
 
 ## License and data rights

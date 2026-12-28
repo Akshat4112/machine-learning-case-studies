@@ -11,3 +11,20 @@ results/
 checkpoints/
 *.keras
 *.weights.h5
+# Generated model/array formats, including legacy Keras layouts.
+models/
+weights/
+logs/
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.safetensors
+*.pkl
+*.pickle
+*.joblib
+*.npy
+*.npz
+*.tfrecord
