@@ -1,6 +1,33 @@
 {
   "cifar10_full": {
-    "status": "not executed; provenance/terms review required for full run; synthetic CPU smoke passed; no benchmark metrics"
+    "aggregate_receipt": "cifar10-benchmark-results.json",
+    "aggregate_receipt_sha256": "3c54870e795ca65baa9609b42435def227e8c4c9c9066776cfa5194299e0c8b4",
+    "dataset_archive_sha256": "c4a38c50a1bc5f3a1c5537f2155ab9d68f9f25eb1ed8d9ddda3db29a59bca1dd",
+    "heldout_metrics": {
+      "accuracy": 0.6595,
+      "cross_entropy": 0.9547992944717407,
+      "macro_f1": 0.6595093350896719,
+      "majority_accuracy": 0.1,
+      "majority_macro_f1": 0.01818181818181818
+    },
+    "limits": "No convergence or multi-seed claim; no 40-epoch run; original official split and exact-pixel audit, not a near-duplicate audit.",
+    "max_epochs": 3,
+    "run_date": "2026-12-28",
+    "runtime_seconds": {
+      "heldout_inference": 20.883541352000066,
+      "total": 525.11843942,
+      "training": 494.5987502889998
+    },
+    "sample_counts": {
+      "heldout": 10000,
+      "train": 40000,
+      "validation": 10000
+    },
+    "seed": 42,
+    "selected_epoch": 3,
+    "source_commit": "2b7a7abaf153e7d00e2b6bad2c88fcb0f2d9f070",
+    "source_tree": "e38c0892a46d83e1b9f2e8d4d9fec9539ca133e7",
+    "status": "complete; official full corpus, predeclared bounded CPU 3-epoch single-seed run; extended 40-epoch option not run"
   },
   "mnist_full": {
     "attribution": "MNIST, Yann LeCun and Corinna Cortes, CC BY-SA 3.0; Keras official loader",

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" role="img" aria-labelledby="title desc">
+  <title id="title">Two independently measured educational experiments</title>
+  <desc id="desc">Synthetic regression mean absolute error: median baseline 101.46 and Ridge 17.06 arbitrary simulated units, lower is better. Official MNIST held-out accuracy: majority baseline 11.35 percent and trained classifier 98.99 percent, higher is better. These are separate datasets and metrics, not directly comparable.</desc>
+  <rect x="1" y="1" width="898" height="418" rx="20" fill="#F7FAFC" stroke="#CBD5E1"/>
+  <g font-family="system-ui, sans-serif" fill="#12263A">
+    <text x="34" y="40" font-weight="700" font-size="24">Measured examples · seed 42</text>
+    <text x="34" y="64" font-size="13" fill="#475569">Separate experiments; metrics across panels are not comparable.</text>
+    <rect x="28" y="90" width="408" height="280" rx="12" fill="#FFFFFF" stroke="#D8E3EB"/>
+    <rect x="464" y="90" width="408" height="280" rx="12" fill="#FFFFFF" stroke="#D8E3EB"/>
+    <text x="48" y="122" font-size="17" font-weight="700">Synthetic regression</text>
+    <text x="48" y="142" font-size="12" fill="#475569">160 held-out examples · MAE, lower is better</text>
+    <text x="48" y="174" font-size="13">Median baseline</text>
+    <rect x="48" y="185" width="345" height="26" rx="4" fill="#E2E8F0"/>
+    <rect x="48" y="185" width="318.2" height="26" rx="4" fill="#65788C"/>
+    <text x="58" y="203" fill="#FFFFFF" font-size="13" font-weight="700">101.46</text>
+    <text x="48" y="239" font-size="13">Ridge</text>
+    <rect x="48" y="250" width="345" height="26" rx="4" fill="#E2E8F0"/>
+    <rect x="48" y="250" width="53.5" height="26" rx="4" fill="#0F766E"/>
+    <text x="111" y="268" font-size="13" font-weight="700">17.06</text>
+    <line x1="48" y1="279" x2="393" y2="279" stroke="#CBD5E1"/>
+    <text x="48" y="296" font-size="11" fill="#475569">0</text>
+    <text x="393" y="296" font-size="11" fill="#475569" text-anchor="end">110 simulated units</text>
+    <text x="48" y="335" font-size="12" fill="#475569">Not a housing-price benchmark.</text>
+    <text x="484" y="122" font-size="17" font-weight="700">MNIST digit classification</text>
+    <text x="484" y="142" font-size="12" fill="#475569">10,000 official test images · accuracy, higher is better</text>
+    <text x="484" y="174" font-size="13">Majority baseline</text>
+    <rect x="484" y="185" width="345" height="26" rx="4" fill="#E2E8F0"/>
+    <rect x="484" y="185" width="39.16" height="26" rx="4" fill="#65788C"/>
+    <text x="533" y="203" font-size="13" font-weight="700">11.35%</text>
+    <text x="484" y="239" font-size="13">Trained classifier</text>
+    <rect x="484" y="250" width="345" height="26" rx="4" fill="#E2E8F0"/>
+    <rect x="484" y="250" width="341.5" height="26" rx="4" fill="#0F766E"/>
+    <text x="494" y="268" fill="#FFFFFF" font-size="13" font-weight="700">98.99%</text>
+    <line x1="484" y1="279" x2="829" y2="279" stroke="#CBD5E1"/>
+    <text x="484" y="296" font-size="11" fill="#475569">0%</text>
+    <text x="829" y="296" font-size="11" fill="#475569" text-anchor="end">100%</text>
+    <text x="484" y="335" font-size="12" fill="#475569">One seeded run; no leaderboard claim.</text>
+    <text x="34" y="397" font-size="12" fill="#475569">Source: docs/vision-regression-results.json · measured 2026-12-27 · no dataset imagery</text>
+  </g>
+</svg>

@@ -4,8 +4,8 @@ Four legacy instructional notebooks are rewritten in place so their original URL
 
 | Notebook | Offline check | Optional work |
 | --- | --- | --- |
-| 01 Movie review sentiment | Binary multi-hot regression; majority, TF-IDF/logistic, binary-feature MLP | Full Keras packaged IMDB |
-| 02 Reuters newswire topic classification | Three-class toy fixture; same classical / neural baselines and multiclass metrics | Full Keras packaged Reuters |
+| 01 Movie review sentiment | Binary multi-hot regression; majority, TF-IDF/logistic, binary-feature MLP | Screened Keras packaged IMDB: [actual classical receipt](imdb-benchmark.md) |
+| 02 Reuters newswire topic classification | Three-class toy fixture; same classical / neural baselines and multiclass metrics | Screened Keras packaged Reuters: [actual benchmark](benchmarks/reuters.md) |
 | 08 Word embeddings | Word/character indexes, unknown/padding, deterministic SHA-256 buckets, random lookup dimensions and token coverage | Rights-cleared local text embedding file; report coverage only |
 | 10 Recurrent models in Keras | Tiny SimpleRNN vs LSTM actually trains with CPU Keras, separate history and held-out results | Full Keras packaged IMDB run |
 
@@ -28,7 +28,7 @@ MLP candidates use a deliberately fixed small iteration budget. The implementati
 
 ## Optional genuine data and vector files
 
-Default code runs on original synthetic documents and does not download data. Access to an upstream loader does **not** establish redistribution permission. The optional Keras datasets are not included in the repository. Review the upstream source, the applicable corpus terms, retrieval version and permitted use before obtaining data. Whole-corpus results remain pending this data/provenance review and a genuine run:
+Default code runs on original synthetic documents and does not download data. Access to an upstream loader does **not** establish redistribution permission. The optional Keras datasets are not included in the repository. Review the upstream source, the applicable corpus terms, retrieval version and permitted use before obtaining data. Actual full-corpus component runs have now been recorded, following source and research-use review. The corpus acquisition and citations are:
 
 - [Keras IMDB sentiment classification dataset](https://keras.io/api/datasets/imdb/) (upstream: [Stanford Large Movie Review Dataset](https://ai.stanford.edu/~amaas/data/sentiment/)).
 - [Keras Reuters newswire topic classification dataset](https://keras.io/api/datasets/reuters/). Verify the Reuters corpus and Keras packaged derivative's rights; do not assume MIT covers them.
@@ -41,7 +41,9 @@ export ML_CASE_STUDIES_DATA=keras
 export ML_CASE_STUDIES_DATA_APPROVED=1
 ```
 
-Run the desired notebook in the optional neural environment. The loader uses Keras's packaged default train/test split and a fixed loader seed of 113, then makes stratified validation from the supplied training pool with seed 42. Represent integer word IDs as opaque strings, skip reserved padding/start/unknown IDs, and fit frequency/IDF/vocabulary solely on the internal training partition (not the supplied test set). Published reports must record the upstream data revision/checksum, split boundaries, commit and exact command; the notebook report provides the transformed split fingerprints. The upstream integer IDs themselves are supplied by Keras, not a tokenizer trained here. No corpus text is printed or copied into the repo.
+Run the desired benchmark using its reviewed component instructions in the optional neural environment. The loader uses Keras's packaged default train/test split and a fixed loader seed of 113, then stratifies validation from the supplied training pool with seed 42. The now-default IMDB protocol preserves all 25,000 test rows and removes exact sequence matches from development, retaining 19,864 training and 4,982 validation rows; Reuters retains 6,762 / 1,759 / 2,246. Both verified zero exact encoded-content cross-partition matches. The screened IMDB result is a sensitivity repeat on the same originally scored test set, not a new blind test; candidate settings are frozen, with the canonical overlap diagnostic disclosed separately. The [IMDB benchmark](imdb-benchmark.md) and [Reuters benchmark](benchmarks/reuters.md) specify exact source archive hashes, membership, limitations and commands. The IMDB receipt outer generic split policy describes the original stratified partition; its `provenance.source.split_policy`, document counts and actual split hashes identify the screened membership.
+
+Integer word IDs are opaque inputs. Reserved padding/start/unknown IDs are handled explicitly; frequency/IDF/vocabulary are fitted solely on training. The upstream IDs themselves are supplied by Keras, not a tokenizer trained here. Never infer test vocabulary limits from combined data. No corpus text or per-document predictions are published in Git.
 
 For pretrained vectors, supply a local authorized, whitespace-delimited vector file and record its specific source, revision/license and expected SHA-256 (e.g. [GloVe project](https://nlp.stanford.edu/projects/glove/), subject to appropriate input-use rights). The test suite verifies parsing with a generated local file. Keep downloaded files private, out of Git:
 

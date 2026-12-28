@@ -1,38 +1,128 @@
 # Curated portfolio release gate
 
-Status: pending. This checklist is preparation for issue #21; it is not itself
-an executable benchmark, a release, or evidence that all cases work.
+**Blocked, not a release.** This is the acceptance procedure for issue #21.
+A green PR is not an independent experiment or a rights clearance. The
+[versioned evidence baseline and receipt template](release-evidence-v1.json)
+records known historical evidence without claiming future candidate checks.
 
 ## Required
 
-- [ ] Rights and provenance assessment complete (issues #6, #16, #18).
-  Keep unverified third-party data, images and weights out of new outputs;
-  historical-material remediation requires explicit maintainer approval.
-- [ ] Supported environments and hashes recorded (#7); clean install from
-  documented lock works on the stated platform.
-- [ ] Shared data/split/evaluation conventions applied (#8).
-- [ ] Prioritized cases: NumPy RNN (#9), IMDB (#10), regression (#12),
-  CIFAR-10 (#17); remaining retained notebooks (#11, #13–15) pass their stated
-  acceptance checks or are accurately labeled as legacy/optional.
-- [ ] PR CI and clean offline notebook execution passed (#19), with failure
-  on execution error. Verify exact candidate commit; skipped tests recorded.
-- [ ] Notebook outputs either freshly generated with evidence or cleared;
-  historical outputs are never treated as current results.
-- [ ] README catalogue, installation steps, links, license notice, and visual
-  descriptions checked (#20). CI badge only after workflow actually runs.
-- [ ] Release notes state what works, what needs external data/compute and
-  which evaluations remain unexecuted. Do not mix synthetic smoke metrics
-  with held-out benchmark results. Include exact command and artifacts for
-  every published result.
-- [ ] Review all code and data/asset/model licenses separately; preserve
-  authorship and citation; maintainer explicitly approves any public release.
+- [ ] Rights assessment complete (#6, #16, #18). Check current tree and
+  historical/ref disposition separately. The legacy face notebook and unknown
+  H5 are excluded from new releases. They have not been removed from the
+  current tree. Owner approval is needed before removal or history changes.
+- [ ] Use the exact reviewed candidate commit and Linux x86_64 CPU locks (#7).
+  Both core and neural clean installs, `pip check`, their unit/smoke runs and
+  the candidate hosted CI must pass (#19). Record explicit optional skips.
+- [ ] Frozen data manifests/split/evaluation protocol (#8); authorization,
+  source identity/checksum, no held-out tuning, no raw data in Git.
+- [ ] Independent reruns on exact candidate: NumPy RNN, IMDB sentiment,
+  synthetic regression, and MiniVGGNet/CIFAR-10. Preserve actual commands,
+  independent closed test evidence and summary metrics. No synthetic fixtures
+  disguised as real-benchmark scores.
+- [ ] Reuters, MNIST, embedding and recurrent examples have actual evidence
+  or accurate explicit scope/optional limitations for further runs; resolve
+  outstanding required acceptance criteria before declaring release ready.
+- [ ] All retained modern notebooks are cleared in source (no saved
+  outputs/counts); use local executed copies for verification only.
+- [ ] README catalogue, installation steps, relative links, license notice,
+  accessible original visuals, metadata proposal and external citations
+  verified (#20).
+- [ ] Independently review actual candidate source archives (ZIP and TAR),
+  not just a manually attached release artifact. Do not generate a new
+  distributable archive containing legacy excluded objects. Confirm the
+  archive members and intended retained license notices before publication.
+- [ ] Maintainer explicitly approves release after verifying the evidence.
 
-## Suggested result manifest
+## Executable preflight and independent reruns
 
-Record study, exact Git commit, dataset source/version and SHA-256, license,
-train/validation/test protocol and hashes or IDs, environment/lock, random
-seed, command, model/baseline config, timestamp, hardware/runtime, metric
-name/definition, sample coverage, status and known limitations. For optional
-full training, store weights/predictions outside Git and share only after
-provenance and redistribution review. A failed or unexecuted run is not a
-verified benchmark.
+From the exact intended clean checkout:
+
+```sh
+python scripts/check_release_readiness.py --ref HEAD
+python scripts/check_release_rights.py --ref HEAD
+```
+
+The first command validates local README relative links, curated notebook
+groups and cleared source outputs without reading the excluded H5 or legacy
+notebook bytes. It reports blockers even if structure is valid. The second
+rights audit is supplied by the rights workstream (#6) in the integration;
+run it after that workstream is present.
+
+Choose the [locked environments](environments.md) and do not invent support
+for a platform that was not tested. Example core command sequence:
+
+```sh
+python3.12 -m venv .venv-review
+. .venv-review/bin/activate
+python -m pip install --require-hashes -r requirements/core-py312-linux.txt
+python -m pip check
+python -m unittest discover -s tests -v
+python scripts/run_notebooks.py --group core
+python scripts/run_notebooks.py --notebook '09. NumPy Implementation of Recurrent Neural Network Forward Pass.ipynb'
+python scripts/run_notebooks.py --notebook '03. Boston House Price Prediction.ipynb' --mode benchmark
+```
+
+The regression notebook uses synthetic data even in benchmark mode. The
+IMDB full study needs authorized real data and the frozen acquisition rules.
+Use the actual integrated benchmark commands from the [text study
+protocol](text-case-studies.md); do not infer full training from CI.
+
+In the separate neural environment from [the environment instructions](environments.md):
+
+```sh
+python -m pip check
+python -m unittest discover -s tests -v
+python scripts/run_notebooks.py --group neural
+```
+
+The CIFAR full study must also use the [checksum-pinned binary benchmark](cifar10-benchmark.md) and its frozen vision protocol; the existing actual bounded CPU receipt is not an independent rerun of an integrated release candidate. Run real experiments once
+under the accepted fixed configuration; never repeatedly tune on official test
+labels. Preserve local receipts and publish only aggregate authorized output.
+
+Copy the template into an **ignored** local path, set `candidate_commit` to
+the full exact Git commit and fill reviewed evidence in each check only
+after actual validation. For example, each check has
+`{"status":"pass","evidence":"verified receipt or check URL"}`. Retain
+commands, exact source/data hashes, split IDs/digests, dataset and model
+config, packages/lock, seed, architecture, metric definitions, actual sample
+coverage, timestamps/runtime and limitations. The template's historical
+receipts are not proof for a new candidate. Don't publish private notes or
+raw data.
+
+```sh
+python scripts/check_release_readiness.py --ref HEAD \
+  --receipt artifacts/release-evidence-reviewed.json --release
+```
+
+The strict mode refuses structural or policy blockers, requires the complete
+candidate-bound receipt, requires an exact clean checkout, and runs the
+integrated release-rights check. It cannot certify the authenticity of
+manually supplied evidence, grant rights, or authorize publication; an
+independent reviewer must inspect each linked receipt. These commands do not
+generate archives, tag or publish.
+
+## Proposed repository metadata and release notes
+
+Suggested short description: **Curated and reproducible machine learning
+case studies: classical ML, NLP, neural networks and computer vision.**
+
+Suggested topics: `machine-learning`, `deep-learning`, `nlp`,
+`computer-vision`, `jupyter-notebook`, `reproducibility`,
+`educational-resource`. This is a proposal, not a live metadata change.
+
+Draft release notes (do not publish while blocked):
+
+- Curated source notebooks and tested Linux CPU setup, with reproducible
+  split and evaluation helpers.
+- Recorded previous official MNIST test run, simulated regression, and verified component-level screened IMDB and Reuters and bounded CIFAR-10 runs (see linked aggregate receipts in README); independent exact-candidate reruns remain a separate release requirement. Do not equate reviewed component runs or synthetic CI to a completed release audit.
+- Original diagrams, offline fixtures and artifact guard; no new
+  source-derived image examples or unverified binary assets intended.
+- Known limitations: one-seed historical results, optional neural/data
+  dependencies, unresolved rights and history retention assessment.
+- No claim of production readiness, state of the art or broad platform
+  compatibility. No release version or date is assigned yet.
+
+See [artifact policy](artifact-policy.md) for audit findings and
+[dependency compatibility](dependency-compatibility.md) for the blocked
+protobuf update.
