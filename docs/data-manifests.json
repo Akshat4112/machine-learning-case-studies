@@ -37,7 +37,7 @@
     },
     "cifar10": {
       "provider": "Alex Krizhevsky, CIFAR-10 Python distribution",
-      "version": "Keras v3.6.0 pinned provider Python archive",
+      "version": "Keras v3.6.0 pinned provider Python archive (historical loader; not the chosen new binary protocol)",
       "url": "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz",
       "terms_url": "https://www.cs.toronto.edu/~kriz/cifar.html",
       "loader": "https://github.com/keras-team/keras/blob/v3.6.0/keras/src/datasets/cifar10.py",
@@ -45,6 +45,18 @@
       "schema": "uint8 N×32×32×3 RGB images; 50,000 train and 10,000 test, ten integer labels.",
       "terms": "Provider offers direct access and requests citation; underlying image redistribution rights not established.",
       "redistribute": false
+    },
+    "cifar10_binary": {
+      "provider": "Alex Krizhevsky, CIFAR-10 official binary distribution",
+      "version": "Official binary release, pinned to TensorFlow Datasets SHA-256",
+      "url": "https://www.cs.toronto.edu/~kriz/cifar-10-binary.tar.gz",
+      "terms_url": "https://www.cs.toronto.edu/~kriz/cifar.html",
+      "loader": "https://github.com/tensorflow/datasets/blob/master/tensorflow_datasets/url_checksums/cifar10.txt",
+      "sha256": "c4a38c50a1bc5f3a1c5537f2155ab9d68f9f25eb1ed8d9ddda3db29a59bca1dd",
+      "schema": "Five training record batches and single test batch, each record one label byte followed by 3072 channel-major uint8 pixel bytes; 50,000 train and 10,000 test.",
+      "terms": "Official maintainer offers retrieval for research with citation, but no blanket rights to redistribute source images; no raw bytes in Git.",
+      "redistribute": false,
+      "expected_bytes": 170052171
     }
   },
   "cases": [
@@ -124,11 +136,11 @@
           "source": "reuters",
           "seed": 42,
           "counts": {
-            "train": 7185,
-            "validation": 1797,
+            "train": 6762,
+            "validation": 1759,
             "test": 2246
           },
-          "partition": "Keras loader seed 113; 20% stratified validation from supplied training pool with split seed 42. Preserve loader test order, ID namespaces source-train:* and source-test:*. Keras split is not ModApte.",
+          "partition": "Keras loader seed 113; 20% stratified validation from supplied training pool with split seed 42. Preserve loader test order, ID namespaces source-train:* and source-test:*. Keras split is not ModApte. Predeclared exact input deduplication: retain test order, drop validation members matching test, drop train members matching retained validation or test; 423 train and 38 validation excluded, none from test. All 46 classes remain in each retained partition. Within-partition duplicates remain; exact content cross-split matches became zero on source preflight.",
           "fit": "Fit text features and training frequencies only on internal train; choose configuration by validation macro-F1 with fixed tie rule. Score held-out only after selection.",
           "metrics": {
             "accuracy": "correct predictions / held-out sample count",
@@ -136,7 +148,12 @@
             "weighted_f1": "support-weighted class F1",
             "confusion_matrix": "true label rows, predicted label columns in declared label order"
           },
-          "limits": "Keras packaged 46 topic IDs; topic names not guessed. Full evidence requires measured receipt."
+          "limits": "Keras packaged 46 topic IDs; topic names not guessed. Full evidence requires measured receipt. Count evidence from authorized exact-corpus preflight, not a held-out result or absence of near-duplicates.",
+          "raw_counts": {
+            "train": 7185,
+            "validation": 1797,
+            "test": 2246
+          }
         }
       }
     },
@@ -344,14 +361,14 @@
         },
         "full": {
           "kind": "external",
-          "source": "cifar10",
+          "source": "cifar10_binary",
           "seed": 42,
           "counts": {
             "train": 40000,
             "validation": 10000,
             "test": 10000
           },
-          "partition": "Stratified 20% of official training pool for validation; preserve official test.",
+          "partition": "Preserve official binary batch order; stratified seed 42, 20% internal validation from original train pool; preserve official test batch order.",
           "fit": "Fixed /255 scaling, validation-loss checkpoint selection; score held-out once.",
           "metrics": {
             "accuracy": "correct predictions / held-out sample count",
