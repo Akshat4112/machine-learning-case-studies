@@ -30,7 +30,7 @@
       "url": "https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz",
       "terms_url": "https://keras.io/api/datasets/mnist/",
       "loader": "https://github.com/keras-team/keras/blob/v3.6.0/keras/src/datasets/mnist.py",
-      "sha256": "731c5ac602752760c8e48fbcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
+      "sha256": "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
       "schema": "uint8 N×28×28 grayscale images; 60,000 train and 10,000 test, labels 0–9.",
       "terms": "Keras documents CC BY-SA 3.0 and requires attribution. This repository does not redistribute the dataset.",
       "redistribute": false
