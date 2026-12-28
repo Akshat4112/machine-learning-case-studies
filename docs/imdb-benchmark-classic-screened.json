@@ -1,0 +1,317 @@
+{
+  "local_receipt_sha256": "f4bea6bcbc66444dbabdefcab3c901288197d7695e6b0c33abe2603f6a13435d",
+  "models": {
+    "binary_mlp": {
+      "chosen_validation_hyperparameter": 8,
+      "fit_seconds": 7.119,
+      "held_out": {
+        "accuracy": 0.87088,
+        "confusion_matrix": [
+          [
+            10859,
+            1641
+          ],
+          [
+            1587,
+            10913
+          ]
+        ],
+        "error_count": 3228,
+        "macro_f1": 0.8708793975749174,
+        "n": 25000,
+        "support": {
+          "0": 12500,
+          "1": 12500
+        },
+        "weighted_f1": 0.8708793975749173
+      },
+      "optimizer_warnings": [
+        "Stochastic Optimizer: Maximum iterations (10) reached and the optimization hasn't converged yet."
+      ],
+      "validation": {
+        "accuracy": 0.8753512645523887,
+        "confusion_matrix": [
+          [
+            2129,
+            354
+          ],
+          [
+            267,
+            2232
+          ]
+        ],
+        "error_count": 621,
+        "macro_f1": 0.8752979629149307,
+        "n": 4982,
+        "support": {
+          "0": 2483,
+          "1": 2499
+        },
+        "weighted_f1": 0.8753062427809435
+      },
+      "validation_candidates": [
+        {
+          "macro_f1": 0.8752979629149307,
+          "optimizer_warnings": [
+            "Stochastic Optimizer: Maximum iterations (10) reached and the optimization hasn't converged yet."
+          ],
+          "parameter": 8
+        }
+      ]
+    },
+    "majority": {
+      "held_out": {
+        "accuracy": 0.5,
+        "confusion_matrix": [
+          [
+            0,
+            12500
+          ],
+          [
+            0,
+            12500
+          ]
+        ],
+        "error_count": 12500,
+        "macro_f1": 0.3333333333333333,
+        "n": 25000,
+        "support": {
+          "0": 12500,
+          "1": 12500
+        },
+        "weighted_f1": 0.33333333333333326
+      },
+      "validation": {
+        "accuracy": 0.5016057808109193,
+        "confusion_matrix": [
+          [
+            0,
+            2483
+          ],
+          [
+            0,
+            2499
+          ]
+        ],
+        "error_count": 2483,
+        "macro_f1": 0.3340462505012699,
+        "n": 4982,
+        "support": {
+          "0": 2483,
+          "1": 2499
+        },
+        "weighted_f1": 0.3351190606192989
+      }
+    },
+    "tfidf_logistic": {
+      "chosen_validation_hyperparameter": 10,
+      "fit_seconds": 6.278,
+      "held_out": {
+        "accuracy": 0.8774,
+        "confusion_matrix": [
+          [
+            11007,
+            1493
+          ],
+          [
+            1572,
+            10928
+          ]
+        ],
+        "error_count": 3065,
+        "macro_f1": 0.8773987757532151,
+        "n": 25000,
+        "support": {
+          "0": 12500,
+          "1": 12500
+        },
+        "weighted_f1": 0.8773987757532153
+      },
+      "optimizer_warnings": [],
+      "validation": {
+        "accuracy": 0.8857888398233641,
+        "confusion_matrix": [
+          [
+            2178,
+            305
+          ],
+          [
+            264,
+            2235
+          ]
+        ],
+        "error_count": 569,
+        "macro_f1": 0.8857738875350942,
+        "n": 4982,
+        "support": {
+          "0": 2483,
+          "1": 2499
+        },
+        "weighted_f1": 0.8857780846686437
+      },
+      "validation_candidates": [
+        {
+          "macro_f1": 0.8857738875350942,
+          "optimizer_warnings": [],
+          "parameter": 10
+        }
+      ]
+    }
+  },
+  "numpy": "1.26.4",
+  "provenance": {
+    "benchmark": {
+      "logistic_C": [
+        10
+      ],
+      "max_features": 10000,
+      "mlp_epochs": 10,
+      "mlp_hidden_widths": [
+        8
+      ],
+      "selection": "frozen canonical validation choices; no retuning"
+    },
+    "commit": "85a82f695ddeedcd98176ea539905952ed62d76b",
+    "elapsed_seconds": 64.047,
+    "environment": {
+      "logical_cpus": 9,
+      "packages": {
+        "joblib": "1.6.0",
+        "keras": "3.6.0",
+        "matplotlib": "3.9.4",
+        "nbclient": "0.10.2",
+        "numpy": "1.26.4",
+        "scikit-learn": "1.5.2",
+        "scipy": "1.17.1",
+        "tensorflow-cpu": "2.17.1",
+        "threadpoolctl": "3.8.0"
+      },
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.12.16",
+      "thread_settings": {
+        "CUDA_VISIBLE_DEVICES": "-1",
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "TF_NUM_INTEROP_THREADS": "1",
+        "TF_NUM_INTRAOP_THREADS": "1"
+      }
+    },
+    "execution_mode": "unchanged Python notebook source cells, sequential; local Jupyter kernel sockets prohibited",
+    "file_sha256": {
+      "01. Movie review sentiment analysis.ipynb": "010de415d71142b1553980cab9c6cf4c43b9bf9aaad062f15675913edb451a4b",
+      "10. Recurrent Neural Networks in Keras.ipynb": "ada467caaa5583477042ff3f9f03d1447ec9b9c6d99b18496f54a6ae1687a442",
+      "ml_case_studies/evaluation.py": "3bd72c22f789bed8b7e1a4c8d670f58331e76bd3be066f5b6054c44738cbb33f",
+      "ml_case_studies/imdb_benchmark.py": "fb411d9674668e3946452fccc7059a4081b7c81cc3d7a083921d7e63d31e6bcd",
+      "ml_case_studies/text.py": "4bdbc10bb6d5ed69676791fd42e05b42515bd67bc5de9f587838a66d36ce5b45",
+      "requirements/neural-py312-linux.txt": "cb47180ecb4a70e5dd83bc557674ff028755a53860020c9d13ae023d599a0210",
+      "scripts/run_notebooks.py": "5170508a1cc53ba2043c7817226ccb51f4864e37624393733ebb476fde238ea1"
+    },
+    "metric_definitions": {
+      "accuracy": "correct / total",
+      "confusion_matrix": "rows true, columns predicted; labels [0,1]",
+      "macro_f1": "unweighted mean of per-class F1 (zero_division=0)",
+      "weighted_f1": "class-support weighted mean of per-class F1 (zero_division=0)"
+    },
+    "remote_code_commit": "d675cf266556c64d5d5a903458c5efc0e1775773",
+    "source": {
+      "canonical_document_counts": {
+        "test": 25000,
+        "train": 20000,
+        "validation": 5000
+      },
+      "canonical_exact_encoded_content_overlap": {
+        "cross_partition": {
+          "train/test": {
+            "first_rows": 105,
+            "second_rows": 105,
+            "shared_unique_sequences": 105
+          },
+          "train/validation": {
+            "first_rows": 31,
+            "second_rows": 31,
+            "shared_unique_sequences": 30
+          },
+          "validation/test": {
+            "first_rows": 18,
+            "second_rows": 18,
+            "shared_unique_sequences": 18
+          }
+        },
+        "within_partition_duplicate_rows": {
+          "test": 199,
+          "train": 62,
+          "validation": 6
+        }
+      },
+      "citation": "Maas et al. (2011), Learning Word Vectors for Sentiment Analysis",
+      "document_counts": {
+        "test": 25000,
+        "train": 19864,
+        "validation": 4982
+      },
+      "exact_encoded_content_overlap": {
+        "cross_partition": {
+          "train/test": {
+            "first_rows": 0,
+            "second_rows": 0,
+            "shared_unique_sequences": 0
+          },
+          "train/validation": {
+            "first_rows": 0,
+            "second_rows": 0,
+            "shared_unique_sequences": 0
+          },
+          "validation/test": {
+            "first_rows": 0,
+            "second_rows": 0,
+            "shared_unique_sequences": 0
+          }
+        },
+        "within_partition_duplicate_rows": {
+          "test": 199,
+          "train": 61,
+          "validation": 6
+        }
+      },
+      "fixed_num_words": 2147483648,
+      "keras": "3.6.0",
+      "loader_seed": 113,
+      "original_provider": "https://ai.stanford.edu/~amaas/data/sentiment/",
+      "sha256": "69664113be75683a8fe16e3ed0ab59fda8886cb3cd7ada244f7d9544e4676b9f",
+      "split_policy": "exact opaque-sequence fingerprint screen: retain test, then dev, then train; no labels or model scores used",
+      "url": "https://storage.googleapis.com/tensorflow/tf-keras-datasets/imdb.npz",
+      "use": "research only; no dataset rehosting"
+    },
+    "source_tree": "24c7f6ea35b1660fba5f557a8e85473e2bee00b9",
+    "verification_scope": "separate exact-sequence-screened research sensitivity run with canonical validation-only selected hyperparameters frozen; no retuning after observing original heldout scores"
+  },
+  "python": "3.12.16",
+  "scikit_learn": "1.5.2",
+  "split": {
+    "counts": {
+      "test": {
+        "0": 12500,
+        "1": 12500
+      },
+      "train": {
+        "0": 9900,
+        "1": 9964
+      },
+      "validation": {
+        "0": 2483,
+        "1": 2499
+      }
+    },
+    "sha256": {
+      "test": "9ccada528985303a6d3b6b81f47557689d4c023ed61dbc35beb1144d90c459c4",
+      "train": "a3fd40624573a4792ff2d50d5855e107e569b669ac03bfe6be58dc22aec9aaeb",
+      "validation": "ea6a5612e31ef7b227ab0e40a4926efc3649de93017d521414398394dfb2112e"
+    },
+    "source": "Keras packaged imdb integer-token corpus, default split, seed 113",
+    "split_policy": "stratified 20% validation from supplied training pool; test frozen",
+    "split_seed": 42,
+    "synthetic": false
+  },
+  "task": "imdb"
+}
