@@ -26,7 +26,7 @@ Receipts: [canonical](imdb-benchmark-classic-canonical.json) (105.014 seconds, i
 
 ## Recurrent comparison
 
-The existing two-architecture synthetic unit test actually trains SimpleRNN/LSTM on the tiny original fixture and verifies separate finite histories and held-out reports; plot assertions independently test correct validation loss and distinct histories. Full screened corpus recurrent run is a separate task, using a fixed 5 epochs, 300 tokens, 4000-word vocabulary, 8-wide embeddings and hidden layers, batch size 16, validation-loss checkpoint restoration and threshold 0.5. Parameter counts differ. The canonical recurrent attempt was intentionally stopped before held-out scoring to prioritize the screened experiment. Do not infer full recurrent results until actual completed receipts are available.
+The existing two-architecture synthetic unit test actually trains SimpleRNN/LSTM on the tiny original fixture and verifies separate finite histories and held-out reports; plot assertions independently test correct validation loss and distinct histories. Full screened corpus recurrent run is a separate task, using a fixed 5 epochs, 300 tokens, 4000-word vocabulary, 8-wide embeddings and hidden layers, batch size 16, validation-loss checkpoint restoration and threshold 0.5. Parameter counts differ. The canonical recurrent attempt was intentionally stopped before held-out scoring to prioritize the screened experiment. The full screened sequential notebook attempt was terminated with exit 137 after approximately 26 minutes while training under shared CPU/memory conditions. No complete histories, trained model receipts, or held-out scores were produced; do not infer real recurrent performance. A tested [process-isolated recovery runner](imdb-recurrent-recovery.md) now preserves completed model checkpoints locally and refuses to score heldout until both training receipts pass the frozen protocol gate.
 
 ## Reproduce
 
@@ -38,7 +38,7 @@ export ML_CASE_STUDIES_IMDB_SPLIT_POLICY=screened
 export MPLBACKEND=Agg OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 export TF_NUM_INTRAOP_THREADS=1 TF_NUM_INTEROP_THREADS=1 CUDA_VISIBLE_DEVICES=-1
 python scripts/run_notebooks.py --mode benchmark --notebook '01. Movie review sentiment analysis.ipynb' --timeout 3600
-python scripts/run_notebooks.py --mode benchmark --notebook '10. Recurrent Neural Networks in Keras.ipynb' --timeout 7200
+## For full recurrent work use separate processes as documented in\n## docs/imdb-recurrent-recovery.md; avoid keeping both graphs in memory.
 ```
 
 All generated notebook outputs and raw artifacts stay under ignored local paths. Never publish raw input rows, review strings, integer-token archives, index mappings, or trained weights.
