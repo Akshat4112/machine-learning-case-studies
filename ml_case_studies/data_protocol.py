@@ -103,6 +103,8 @@ def verify_local_source(source_id, path, *, terms_ack=False, registry=None):
     actual = sha256_file(path)
     if actual != source["sha256"]:
         raise ValueError("Source SHA-256 mismatch; refuse to decode or train")
+    if "expected_bytes" in source and Path(path).stat().st_size != source["expected_bytes"]:
+        raise ValueError("Source byte length mismatch")
     return {"source_id": source_id, "version": source["version"], "url": source["url"],
             "terms_url": source["terms_url"], "local_use_acknowledged": True,
             "source_sha256": actual, "bytes": Path(path).stat().st_size,
@@ -184,6 +186,9 @@ def make_run_receipt(*, case, mode, commit, seed, partition, metric_definitions,
         expected = registry["sources"][protocol["source"]]
         if (source is None or source.get("source_id") != protocol["source"]
                 or source.get("source_sha256") != expected["sha256"]
+                or any(source.get(key) != expected[key] for key in ("version", "url", "terms_url"))
+                or type(source.get("bytes")) is not int or source["bytes"] <= 0
+                or ("expected_bytes" in expected and source["bytes"] != expected["expected_bytes"])
                 or source.get("local_use_acknowledged") is not True
                 or source.get("redistribution_permitted_by_this_protocol") is not False):
             raise ValueError("Exact local external-source receipt required")
@@ -200,6 +205,16 @@ def make_run_receipt(*, case, mode, commit, seed, partition, metric_definitions,
                 type(n) is not int or n <= 0 for n in counts.values()) or any(
                 not isinstance(v, str) or not HEX64.fullmatch(v) for v in hashes.values()):
         raise ValueError("Supply verified partition receipt")
+    if protocol["kind"] == "external":
+        if dict(counts) != protocol["counts"] or seed != protocol["seed"]:
+            raise ValueError("External run split counts or seed do not match frozen protocol")
+        source = {key: source[key] for key in ("source_id", "version", "url", "terms_url",
+                  "local_use_acknowledged", "source_sha256", "bytes",
+                  "redistribution_permitted_by_this_protocol")}
+    partition = {key: partition[key] for key in (
+        "counts", "ordered_id_sha256", "original_pool_verified", "original_test_order_verified",
+        "excluded_count", "excluded_ids_sha256", "group_leakage_checked",
+        "exact_content_leakage_checked")}
     return {"schema_version": 1, "case": case, "mode": mode, "source_commit": commit,
             "seed": seed, "source": source, "partition": partition,
             "metric_definitions": dict(metric_definitions),
