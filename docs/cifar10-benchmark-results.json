@@ -1,0 +1,324 @@
+{
+  "architecture": "minivggnet_bn",
+  "batch_size": 64,
+  "case": "cifar10",
+  "class_counts": {
+    "heldout": [
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "train": [
+      4000,
+      4000,
+      4000,
+      4000,
+      4000,
+      4000,
+      4000,
+      4000,
+      4000,
+      4000
+    ],
+    "validation": [
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000
+    ]
+  },
+  "class_report": {
+    "accuracy": 0.6595,
+    "airplane": {
+      "f1-score": 0.6781661370857921,
+      "precision": 0.6209476309226932,
+      "recall": 0.747,
+      "support": 1000.0
+    },
+    "automobile": {
+      "f1-score": 0.8118151500714627,
+      "precision": 0.7752502274795269,
+      "recall": 0.852,
+      "support": 1000.0
+    },
+    "bird": {
+      "f1-score": 0.5237020316027088,
+      "precision": 0.6010362694300518,
+      "recall": 0.464,
+      "support": 1000.0
+    },
+    "cat": {
+      "f1-score": 0.48520710059171596,
+      "precision": 0.4006514657980456,
+      "recall": 0.615,
+      "support": 1000.0
+    },
+    "deer": {
+      "f1-score": 0.5751858204688394,
+      "precision": 0.671562082777036,
+      "recall": 0.503,
+      "support": 1000.0
+    },
+    "dog": {
+      "f1-score": 0.538543897216274,
+      "precision": 0.5794930875576036,
+      "recall": 0.503,
+      "support": 1000.0
+    },
+    "frog": {
+      "f1-score": 0.6901152213462705,
+      "precision": 0.8767334360554699,
+      "recall": 0.569,
+      "support": 1000.0
+    },
+    "horse": {
+      "f1-score": 0.7277327935222672,
+      "precision": 0.7366803278688525,
+      "recall": 0.719,
+      "support": 1000.0
+    },
+    "macro avg": {
+      "f1-score": 0.6595093350896719,
+      "precision": 0.6773036966469808,
+      "recall": 0.6595,
+      "support": 10000.0
+    },
+    "ship": {
+      "f1-score": 0.786088613625536,
+      "precision": 0.7506824385805277,
+      "recall": 0.825,
+      "support": 1000.0
+    },
+    "truck": {
+      "f1-score": 0.7785365853658537,
+      "precision": 0.76,
+      "recall": 0.798,
+      "support": 1000.0
+    },
+    "weighted avg": {
+      "f1-score": 0.659509335089672,
+      "precision": 0.6773036966469806,
+      "recall": 0.6595,
+      "support": 10000.0
+    }
+  },
+  "confusion": [
+    [
+      747,
+      32,
+      29,
+      22,
+      6,
+      1,
+      1,
+      14,
+      104,
+      44
+    ],
+    [
+      22,
+      852,
+      0,
+      8,
+      1,
+      3,
+      4,
+      4,
+      19,
+      87
+    ],
+    [
+      135,
+      12,
+      464,
+      162,
+      53,
+      63,
+      26,
+      39,
+      30,
+      16
+    ],
+    [
+      53,
+      16,
+      51,
+      615,
+      45,
+      119,
+      21,
+      34,
+      25,
+      21
+    ],
+    [
+      57,
+      13,
+      92,
+      143,
+      503,
+      62,
+      15,
+      82,
+      25,
+      8
+    ],
+    [
+      21,
+      2,
+      47,
+      314,
+      18,
+      503,
+      9,
+      57,
+      14,
+      15
+    ],
+    [
+      24,
+      22,
+      61,
+      158,
+      78,
+      41,
+      569,
+      13,
+      22,
+      12
+    ],
+    [
+      29,
+      9,
+      23,
+      79,
+      39,
+      67,
+      1,
+      719,
+      9,
+      25
+    ],
+    [
+      66,
+      53,
+      3,
+      20,
+      1,
+      5,
+      0,
+      3,
+      825,
+      24
+    ],
+    [
+      49,
+      88,
+      2,
+      14,
+      5,
+      4,
+      3,
+      11,
+      26,
+      798
+    ]
+  ],
+  "dataset_archive_sha256": "c4a38c50a1bc5f3a1c5537f2155ab9d68f9f25eb1ed8d9ddda3db29a59bca1dd",
+  "epochs_run": 3,
+  "evidence": "official full corpus, single predeclared seed and budget",
+  "exact_pixel_overlap": {
+    "definition": "SHA-256 of exact raw uint8 RGB bytes; not a near-duplicate audit; official splits unchanged",
+    "test_rows_matching_official_training_pool_pixels": 0,
+    "test_rows_matching_training_pixels": 0,
+    "validation_rows_matching_training_pixels": 0
+  },
+  "heldout_metrics": {
+    "accuracy": 0.6595,
+    "cross_entropy": 0.9547992944717407,
+    "macro_f1": 0.6595093350896719,
+    "majority_accuracy": 0.1,
+    "majority_macro_f1": 0.01818181818181818
+  },
+  "heldout_sha256": "f2627fe50ffa88f5f21d5eabfcd661d1162ac00de73a34c7cd3f9afc6a689686",
+  "history": {
+    "accuracy": [
+      0.45320001244544983,
+      0.5917500257492065,
+      0.6523249745368958
+    ],
+    "loss": [
+      1.548019289970398,
+      1.1418800354003906,
+      0.9831879734992981
+    ],
+    "val_accuracy": [
+      0.5436999797821045,
+      0.6571999788284302,
+      0.6669999957084656
+    ],
+    "val_loss": [
+      1.3345444202423096,
+      0.9635913968086243,
+      0.9443337917327881
+    ]
+  },
+  "limitations": "One seed; fixed budget; no convergence/SOTA claim; original split exact duplicates audited only; no raw images, weights, or row-level outputs included.",
+  "max_epochs": 3,
+  "mode": "full",
+  "parameter_count": 2170474,
+  "platform": {
+    "gpu_count": 0,
+    "machine": "x86_64",
+    "system": "Linux",
+    "tensorflow_interop": "1",
+    "tensorflow_intraop": "2"
+  },
+  "protocol": "bounded_cpu_3_epochs",
+  "runtime_seconds": {
+    "heldout_inference": 20.883541352000066,
+    "total": 525.11843942,
+    "training": 494.5987502889998
+  },
+  "sample_counts": {
+    "heldout": 10000,
+    "train": 40000,
+    "validation": 10000
+  },
+  "seed": 42,
+  "selected_epoch": 3,
+  "selected_weights_sha256": "f2b12ac195bfffbdeb3f9965a59332e1b38bae3b649d4d288c89d087a7860402",
+  "selection_metric": "minimum validation loss",
+  "source_files_sha256": {
+    "ml_case_studies/cifar_benchmark.py": "abf2c5646e8daa1f459f9e0b051103b9de83c3758b3389f44ab92e69cdc2ba60",
+    "ml_case_studies/vision_studies.py": "78913419777e45514ac4b06a559313cb259ee4e309f696b6133b1d87d99d64b3",
+    "requirements/neural-py312-linux.txt": "cb47180ecb4a70e5dd83bc557674ff028755a53860020c9d13ae023d599a0210"
+  },
+  "source_hash_reference": "https://raw.githubusercontent.com/tensorflow/datasets/master/tensorflow_datasets/url_checksums/cifar10.txt",
+  "source_provider": "https://cave.cs.toronto.edu/kriz/cifar.html",
+  "source_sha256": "424ce2d176803707a611ad72640f88ef38b09c9fa1d3f5ef227a5b5da6ed78ec",
+  "source_url": "https://www.cs.toronto.edu/~kriz/cifar-10-binary.tar.gz",
+  "train_ids_sha256": "82a0a0e596633e5614aa6984469a6aba488593b38186463e1aff0a8ab847a0f9",
+  "transform": "NHWC RGB uint8 -> float32 / 255; no fitted normalization or augmentation",
+  "validation_ids_sha256": "2cf98b624145db6a10661987fe4ad964aa85c04c8c7ad8fa69f4ecf45559726b",
+  "versions": {
+    "keras": "3.6.0",
+    "numpy": "1.26.4",
+    "python": "3.12.16",
+    "sklearn": "1.5.2",
+    "tensorflow": "2.17.1"
+  }
+}

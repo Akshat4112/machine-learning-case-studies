@@ -27,7 +27,14 @@ jobs:
           cache: pip
           cache-dependency-path: ${{ matrix.lock }}
       - run: python -m pip install --require-hashes -r "${{ matrix.lock }}"
+      - run: python -m pip check
       - run: python -m unittest discover -s tests -v
+      - name: Audit curated source and report release blockers
+        run: |
+          python scripts/check_release_readiness.py --ref HEAD
+          if [ -f scripts/check_release_rights.py ]; then
+            python scripts/check_release_rights.py --ref HEAD
+          fi
       - run: python scripts/run_notebooks.py --group core
   # Opt-in neural notebook group is enabled once the first modern neural case
   # opts in via metadata. No historical notebook is executed by default.
@@ -47,6 +54,7 @@ jobs:
           cache: pip
           cache-dependency-path: requirements/neural-py312-linux.txt
       - run: python -m pip install --require-hashes -r requirements/neural-py312-linux.txt
+      - run: python -m pip check
       - run: python -c "import tensorflow, keras; print(tensorflow.__version__, keras.__version__)"
       - run: python -m unittest discover -s tests -v
       - name: Run opted-in neural notebooks when present

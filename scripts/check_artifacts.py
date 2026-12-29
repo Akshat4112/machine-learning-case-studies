@@ -21,8 +21,29 @@ def git(*args: str) -> bytes:
     return subprocess.check_output(["git", *args])
 
 
+MAX_ARTIFACT_BYTES = 10 * 1024 * 1024
+GENERATED_DIRS = {"artifacts", "checkpoints", "datasets", "results", "models", "weights", "logs", ".cache"}
+SERIALIZED_SUFFIXES = {".keras", ".h5", ".hdf5", ".pt", ".pth", ".onnx",
+                       ".ckpt", ".safetensors", ".pkl", ".pickle", ".joblib",
+                       ".npy", ".npz", ".tfrecord"}
+EXCLUDED_LEGACY = {"16. Gender Detection from face.ipynb"}
+
+
+def check_path(name: str) -> list[str]:
+    path = PurePosixPath(name)
+    if name in EXCLUDED_LEGACY:
+        return ["excluded legacy notebook; do not read or republish"]
+    if any(part.lower() in GENERATED_DIRS for part in path.parts[:-1]):
+        return ["generated data/model/output directory"]
+    if path.suffix.lower() in SERIALIZED_SUFFIXES:
+        return ["serialized model/array artifact; keep outside Git"]
+    return []
+
+
 def check_changed_blob(name: str, data: bytes) -> list[str]:
-    problems = []
+    problems = check_path(name)
+    if problems:
+        return problems
     path = PurePosixPath(name)
     if path.name == ".env" or (path.name.startswith(".env.") and path.name not in (".env.example", ".env.sample")):
         problems.append("environment credential file")
@@ -38,6 +59,9 @@ def check_changed_blob(name: str, data: bytes) -> list[str]:
                 if any(output.get("output_type") == "error" for cell in notebook.get("cells", [])
                        for output in cell.get("outputs", [])):
                     problems.append("saved execution error in modernized notebook")
+                if any(cell.get("outputs") or cell.get("execution_count") is not None
+                       for cell in notebook.get("cells", [])):
+                    problems.append("saved outputs or execution counts in modernized notebook")
     return problems
 
 
@@ -52,8 +76,14 @@ def main() -> None:
         if not raw:
             continue
         name = raw.decode("utf-8", errors="surrogateescape")
+        path_problems = check_path(name)
+        if path_problems:
+            for problem in path_problems:
+                print(f"Blocked {name!s}: {problem}")
+                failures += 1
+            continue
         size = int(git("cat-file", "-s", f"{args.head}:{name}"))
-        if size > 10 * 1024 * 1024:
+        if size > MAX_ARTIFACT_BYTES:
             print(f"Blocked new/modified artifact over 10 MiB: {name!s} ({size} bytes)")
             failures += 1
             continue
