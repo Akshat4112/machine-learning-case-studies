@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "date_utc": "2026-12-29",
+  "source_file": "ml_case_studies/synthetic_shapes.py",
+  "source_file_sha256": "f8eb023a6ca13f4182328a426559f83459890afa1eca32878588441d3db43825",
+  "test_file_sha256": "ebd971cb5755f51419c9e8f938cbe579f441254bd9a55e279a431f1d32509ba3",
+  "notebook_sha256": "2adea015b23f85840b2d3d7c5ec3167329515fff1c9b1aa86253c1414e56adb1",
+  "environment": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.17.0",
+      "joblib": "1.5.3",
+      "threadpoolctl": "3.6.0"
+    },
+    "lock_status": "available local CPU environment; not the canonical pinned environment"
+  },
+  "entry_point": "python -m ml_case_studies.synthetic_shapes",
+  "execution_method": "executed exact Python entry-point source in an in-memory module because filesystem writes are unavailable",
+  "elapsed_seconds": 0.075254,
+  "targeted_tests": {
+    "passed": 6,
+    "failures": 0,
+    "errors": 0
+  },
+  "result": {
+    "dataset": "generated-geometry-v1",
+    "scope": "synthetic educational demonstration only",
+    "labels": [
+      "circle",
+      "square",
+      "cross"
+    ],
+    "split_seeds": {
+      "train": 123,
+      "validation": 456,
+      "test": 789
+    },
+    "split_counts": {
+      "train": 360,
+      "validation": 120,
+      "test": 120
+    },
+    "split_evidence": {
+      "train": {
+        "count": 360,
+        "class_counts": [
+          120,
+          120,
+          120
+        ],
+        "images_sha256_le_f32_c_order": "101dd490953391bc0eca0548a3af32f6414ab384ff32c06198abd1b0abcb0755",
+        "labels_sha256_le_i64_c_order": "9bcf789121c3e2ffb19179c6fe2141d6c529ea808539629e05c391e9c6514354"
+      },
+      "validation": {
+        "count": 120,
+        "class_counts": [
+          40,
+          40,
+          40
+        ],
+        "images_sha256_le_f32_c_order": "257d755889b14064897a953b948c085bff6f5e647fa7097cc335159689b81d14",
+        "labels_sha256_le_i64_c_order": "42efdf5899e24acc132ecc5a9d6a8eb632c7248911fddc510cea0b0a0bc1b6ab"
+      },
+      "test": {
+        "count": 120,
+        "class_counts": [
+          40,
+          40,
+          40
+        ],
+        "images_sha256_le_f32_c_order": "ce088f33a2a007940b0ffcb218f8626df17d4a5ca3ae950d7e68a4f0d12089b5",
+        "labels_sha256_le_i64_c_order": "17dc7abc61f87d9144e64a734e8ab9c1c72125792eb762171ea0c91667fb947e"
+      }
+    },
+    "exact_disjointness_verified": true,
+    "validation_candidates": [
+      {
+        "C": 0.1,
+        "macro_f1": 0.9166145507608922
+      },
+      {
+        "C": 1,
+        "macro_f1": 0.9665831244778612
+      },
+      {
+        "C": 10,
+        "macro_f1": 0.9833229101521784
+      }
+    ],
+    "selected_C": 10,
+    "selected_validation_macro_f1": 0.9833229101521784,
+    "baseline_test": {
+      "accuracy": 0.3333333333333333,
+      "macro_f1": 0.16666666666666666,
+      "weighted_f1": 0.16666666666666666,
+      "confusion_matrix": [
+        [
+          40,
+          0,
+          0
+        ],
+        [
+          40,
+          0,
+          0
+        ],
+        [
+          40,
+          0,
+          0
+        ]
+      ],
+      "samples": 120
+    },
+    "model_test": {
+      "accuracy": 0.9583333333333334,
+      "macro_f1": 0.9581699346405229,
+      "weighted_f1": 0.958169934640523,
+      "confusion_matrix": [
+        [
+          35,
+          0,
+          5
+        ],
+        [
+          0,
+          40,
+          0
+        ],
+        [
+          0,
+          0,
+          40
+        ]
+      ],
+      "samples": 120
+    }
+  },
+  "scope_note": "Single deterministic synthetic teaching execution; repeat checks reuse the same predefined seeds and are not independent generalization evidence. No external images or personal attributes. Performance is not a real-world benchmark."
+}

@@ -15,6 +15,66 @@ baseline, separate validation/test splits, and original generated visuals.
 It contains no biometric or personal data, and no new face inference or
 download is needed. It is not a benchmark of photographic vision tasks.
 
+### Verified replacement evidence
+
+Run from the documented core environment with:
+
+```sh
+python -m ml_case_studies.synthetic_shapes
+python -m unittest discover -s tests -p 'test_synthetic_shapes.py' -v
+```
+
+The [aggregate receipt](synthetic-shapes-retirement-receipt.json) records
+the executed source SHA-256, dependency versions, split fingerprints and
+metrics from a bounded test on 29 December 2026. Its actual local CPU
+versions differ from the supported core lock; it is not a canonical
+pinned-environment receipt. The exact entry-point and six focused tests
+executed in-memory because local writes were unavailable. Hosted
+reproducibility checks separately exercise the locked notebook/test
+workflow.
+
+The generated circle/square/cross data use independent seeds 123, 456,
+789 and 360/120/120 balanced train/validation/test samples. Integrity
+checks enforce declared split identity, label counts/ranges, exact
+ordered IDs and exact pixel-byte disjointness. Images/labels are
+represented in the receipt solely by aggregate SHA-256 digests of
+ordered little-endian float32/int64 arrays; no arrays or per-image records
+are exported. The validation macro-F1 selected C=10.0 from the
+predeclared grid. The held-out 120 generated samples scored 95.83%
+accuracy (115/120) and macro-F1 0.95817 versus 33.33% accuracy and
+macro-F1 0.16667 for the majority-class baseline. The documented weighted
+F1 is now recorded alongside macro-F1; both agree here because the
+generated test classes are balanced. Error counts show five circles
+predicted as crosses. This is a fixed-seed synthetic demonstration: the
+same underlying generator and handcrafted geometric features are shared
+across splits, and exact pixel disjointness does not rule out similar
+shapes. Repeats of the same seeds are reproducibility checks, not new
+independent tests or evidence of real-world generalization.
+
+### Current-tree decision worksheet
+
+At the reviewed base, the legacy personal-image example is still one
+tracked notebook (3,000,997 bytes, verified by tree metadata only). Its
+content, saved imagery and historical image blobs were not retrieved,
+rendered or executed during this review. A prior audit identified
+uncertain redistribution rights; this is not a rights clearance.
+
+- Decide whether to remove the entire legacy notebook from the current
+  tree now, rather than preserve its outputs. The recommended disposition
+  is removal from the current tree in a normal commit (not a history
+  rewrite), contingent on explicit owner approval, confirmation of any
+  retention obligations and review of the exact candidate. Do not copy the notebook
+  or its output into a new branch, release archive or repository.
+- Keep the already active synthetic substitute. Confirm that the actual
+  proposed current-tree and release package contain no legacy personal
+  imagery, generated arrays or uncertain dependencies.
+- Decide separately what to do about reachable history and public copies.
+  Any history/visibility changes, archival, deletion, or removal request
+  require separate explicit authorization and careful rights review.
+- Keep the retirement issue open until the approved disposition and
+  package checks are verified. No cleanup or publication approval is
+  implied by a green educational-experiment PR.
+
 ## Current tree vs. history
 
 A metadata-only review of the historical master commit listing (28 commits,

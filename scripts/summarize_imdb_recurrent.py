@@ -92,7 +92,41 @@ def verify_metrics(metrics, support):
     return {"n": n, "support": support, "confusion_matrix": matrix, **expected}
 
 
-def summarize(root, mode):
+def verify_checkout(checkout, hashes, packages, python):
+    """Bind the allowlisted receipt source files and versions to a local checkout.
+
+    Compare contents, not a branch name; an installed package or its wheel may
+    not be the same as the recorded dependency. This check compares only the
+    reported package versions against the exact lock, not the live environment.
+    """
+    checkout = Path(checkout).resolve(strict=True)
+    require(checkout.is_dir(), "checkout must be a directory")
+    lock_path = f"requirements/neural-py3{python.split('.')[1]}-linux.txt"
+    lock_text = None
+    for path, digest in hashes.items():
+        local = (checkout / path).resolve(strict=True)
+        require(local.is_relative_to(checkout) and local.is_file(),
+                "invalid checkout source path")
+        source_bytes = local.read_bytes()
+        require(hashlib.sha256(source_bytes).hexdigest() == digest,
+                "checkout source or lock digest mismatch")
+        if path == lock_path:
+            lock_text = source_bytes.decode("utf-8")
+    require(lock_text is not None, "lock missing from receipt source hashes")
+    pins = {}
+    for line in lock_text.splitlines():
+        # uv declares each pinned distribution on its own unindented line,
+        # followed by whitespace, continuation, and indented wheel hashes.
+        match = re.fullmatch(r"([a-z0-9._-]+)==([0-9A-Za-z.+_-]+)\s*\\?", line)
+        if match:
+            name = re.sub(r"[-_.]+", "-", match[1]).lower()
+            if name in packages:
+                require(name not in pins, "duplicate tracked package pin")
+                pins[name] = match[2]
+    require(pins == packages, "receipt package versions differ from checkout lock")
+
+
+def summarize(root, mode, *, checkout=None):
     require(mode in ("synthetic", "keras"), "unsupported mode")
     root = Path(root)
     plan_path = root / "protocol.json"
@@ -131,6 +165,8 @@ def summarize(root, mode):
     require(isinstance(packages, dict) and set(packages) == set(package_names)
             and all(isinstance(v, str) and re.fullmatch(r"[0-9A-Za-z.+_-]+", v) for v in packages.values()),
             "invalid package versions")
+    if checkout is not None:
+        verify_checkout(checkout, hashes, packages, python)
     gate_path = root / "heldout-gate.json"
     gate = read_json(gate_path)
     gate_hash = file_sha256(gate_path)
@@ -178,6 +214,8 @@ def summarize(root, mode):
         "source_archive_sha256": REAL_ARCHIVE_SHA256 if mode == "keras" else None,
         "source_sha256": hashes, "vocabulary_sha256": plan["vocabulary_sha256"],
         "python": python, "packages": packages, "models": reports,
+        "checkout_binding": ("local_source_and_lock_match" if checkout is not None
+                             else "not_checked"),
         "metric_definitions": {"accuracy": "sum diagonal / total",
                                "macro_f1": "unweighted mean of per-class F1",
                                "weighted_f1": "mean per-class F1 weighted by support"},
@@ -189,10 +227,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True, help="private run directory")
     parser.add_argument("--mode", choices=("keras", "synthetic"), default="keras")
+    parser.add_argument("--checkout", type=Path,
+                        help="also verify allowlisted source bytes and reported lock versions")
     args = parser.parse_args()
     try:
-        report = summarize(args.root, args.mode)
-    except (OSError, KeyError, TypeError, ValueError, OverflowError):
+        report = summarize(args.root, args.mode, checkout=args.checkout)
+    except (OSError, KeyError, TypeError, ValueError, OverflowError, RuntimeError):
         # Do not expose private paths, raw receipt fields, or data IDs in errors.
         parser.exit(2, "Incomplete or inconsistent recurrent receipts; no report emitted.\n")
     print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
