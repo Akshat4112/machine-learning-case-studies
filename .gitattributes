@@ -1,0 +1,4 @@
+# Known excluded tracked objects are not part of local Git source archives.
+# This does not remove current or historical Git objects or grant rights.
+"16. Gender Detection from face.ipynb" export-ignore
+models/cats_and_dogs_small.h5 export-ignore
