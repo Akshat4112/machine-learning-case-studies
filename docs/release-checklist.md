@@ -78,7 +78,7 @@ python scripts/run_notebooks.py --group neural
 
 The CIFAR full study must also use the [checksum-pinned binary benchmark](cifar10-benchmark.md) and its frozen vision protocol; the existing actual bounded CPU receipt is not an independent rerun of an integrated release candidate. Run real experiments once
 under the accepted fixed configuration; never repeatedly tune on official test
-labels. Preserve local receipts and publish only aggregate authorized output.
+labels. Retain the published CIFAR-10 near-duplicate limitation; any optional subgroup sensitivity must predeclare its index mapping and rule, then reuse the same frozen prediction pass (see the [protocol caveat](cifar10-benchmark.md#known-near-duplicate-limitation-and-optional-release-sensitivity-check)). Preserve local receipts and publish only aggregate authorized output.
 
 Copy the template into an **ignored** local path, set `candidate_commit` to
 the full exact Git commit and fill reviewed evidence in each check only
