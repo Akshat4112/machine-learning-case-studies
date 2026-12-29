@@ -36,8 +36,8 @@ jobs:
             python scripts/check_release_rights.py --ref HEAD
           fi
       - run: python scripts/run_notebooks.py --group core
-  # Opt-in neural notebook group is enabled once the first modern neural case
-  # opts in via metadata. No historical notebook is executed by default.
+  # Only explicitly curated notebook paths can be selected; the runner verifies
+  # assigned smoke metadata after path and size checks.
   neural:
     runs-on: ubuntu-latest
     env:
@@ -57,16 +57,8 @@ jobs:
       - run: python -m pip check
       - run: python -c "import tensorflow, keras; print(tensorflow.__version__, keras.__version__)"
       - run: python -m unittest discover -s tests -v
-      - name: Run opted-in neural notebooks when present
-        run: |
-          python - <<'PY'
-          import json, pathlib, subprocess, sys
-          has_neural = any(json.loads(p.read_text()).get('metadata', {}).get('ml_case_studies', {}).get('smoke') == 'neural' for p in pathlib.Path('.').glob('*.ipynb'))
-          if has_neural:
-              subprocess.run([sys.executable, 'scripts/run_notebooks.py', '--group', 'neural'], check=True)
-          else:
-              print('No modernized neural notebook has opted in; neural framework import and unit tests ran.')
-          PY
+      - name: Run curated neural notebooks without parsing legacy files
+        run: python scripts/run_notebooks.py --group neural
   new-artifacts:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest

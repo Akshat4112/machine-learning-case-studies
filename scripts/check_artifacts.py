@@ -27,6 +27,12 @@ SERIALIZED_SUFFIXES = {".keras", ".h5", ".hdf5", ".pt", ".pth", ".onnx",
                        ".ckpt", ".safetensors", ".pkl", ".pickle", ".joblib",
                        ".npy", ".npz", ".tfrecord"}
 EXCLUDED_LEGACY = {"16. Gender Detection from face.ipynb"}
+# Exact previously documented Git blob IDs, not ownership or safety claims.
+# Reject byte-identical aliases before collecting content even under new names.
+EXCLUDED_LEGACY_BLOBS = {
+    "7b9c62865cf93a3ce3fae99d49cf1e9d0bc73c70",
+    "64ea4b02287c8d3b87d485e79f43427d1ecb2b78",
+}
 
 
 def check_path(name: str) -> list[str]:
@@ -82,7 +88,13 @@ def main() -> None:
                 print(f"Blocked {name!s}: {problem}")
                 failures += 1
             continue
-        size = int(git("cat-file", "-s", f"{args.head}:{name}"))
+        target = f"{args.head}:{name}"
+        oid = git("rev-parse", "--verify", target).decode("ascii").strip()
+        if oid in EXCLUDED_LEGACY_BLOBS:
+            print(f"Blocked {name!s}: excluded legacy blob alias; contents withheld")
+            failures += 1
+            continue
+        size = int(git("cat-file", "-s", target))
         if size > MAX_ARTIFACT_BYTES:
             print(f"Blocked new/modified artifact over 10 MiB: {name!s} ({size} bytes)")
             failures += 1

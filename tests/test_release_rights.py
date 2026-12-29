@@ -96,6 +96,47 @@ class RightsAuditTests(unittest.TestCase):
         p["release_conditions"] = {k: True for k in p["release_conditions"]}
         self.assertTrue(audit_tree(entries, p, lambda _: SAFE)["release_ready"])
 
+    def test_receipt_identity_and_export_hold(self):
+        p = policy()
+        p["release_conditions"] = {k: True for k in p["release_conditions"]}
+        p["reviewed_result_receipts"] = [{
+            "path": "docs/evidence.json", "git_blob_sha": "f" * 40,
+            "size_bytes": 42, "export_disposition": "sanitize_before_export",
+        }]
+        entries = {"study.ipynb": entry(NOTE, len(SAFE)),
+                   "docs/evidence.json": entry("f" * 40, 42)}
+        calls = []
+        def reader(sha):
+            calls.append(sha)
+            return SAFE
+        report = audit_tree(entries, p, reader)
+        self.assertEqual(calls, [NOTE])
+        self.assertEqual(report["verified_result_receipts"], ["docs/evidence.json"])
+        self.assertEqual(report["pending_receipt_export_reviews"], ["docs/evidence.json"])
+        self.assertFalse(report["release_ready"])
+        self.assertEqual(report["unreviewed"], [])
+        p["reviewed_result_receipts"][0]["export_disposition"] = "aggregate_candidate"
+        self.assertTrue(audit_tree(entries, p, reader)["release_ready"])
+        changed = dict(entries, **{"docs/evidence.json": entry("f" * 40, 41)})
+        self.assertFalse(audit_tree(changed, p, reader)["release_ready"])
+        changed = dict(entries, **{"docs/evidence.json": entry("a" * 40, 42)})
+        self.assertEqual(audit_tree(changed, p, reader)["unreviewed"][0]["reason"],
+                         "reviewed result receipt has changed")
+        del entries["docs/evidence.json"]
+        self.assertIn("missing", audit_tree(entries, p, reader)["unreviewed"][0]["reason"])
+
+    def test_invalid_receipt_disposition_and_duplicate_rejected(self):
+        p = policy()
+        receipt = {"path": "docs/evidence.json", "git_blob_sha": "f" * 40,
+                   "size_bytes": 42, "export_disposition": "approved_without_review"}
+        p["reviewed_result_receipts"] = [receipt]
+        with self.assertRaises(ValueError):
+            audit_tree({}, p, lambda _: SAFE)
+        receipt["export_disposition"] = "aggregate_candidate"
+        p["reviewed_result_receipts"] = [receipt, receipt]
+        with self.assertRaises(ValueError):
+            audit_tree({}, p, lambda _: SAFE)
+
     def test_tree_parser_supports_spaces_and_rejects_bad_paths(self):
         raw = f"100644 blob {NOTE}       10\tfile with spaces.ipynb\0".encode()
         self.assertEqual(parse_tree(raw)["file with spaces.ipynb"]["size"], 10)

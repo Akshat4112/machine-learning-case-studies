@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 from scripts.summarize_imdb_recurrent import (
-    ARCHITECTURES, expected_config, file_sha256, summarize,
+    ARCHITECTURES, expected_config, file_sha256, summarize, verify_checkout,
 )
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "summarize_imdb_recurrent.py"
@@ -28,14 +28,28 @@ class AggregateReceiptTests(unittest.TestCase):
         paths = ["scripts/run_imdb_recurrent.py", "ml_case_studies/imdb_benchmark.py",
                  "ml_case_studies/text.py", "ml_case_studies/evaluation.py",
                  "requirements/neural-py312-linux.txt"]
+        self.checkout = self.root / "fixture-checkout"
+        fixture_packages = {k: "1.2.3" for k in (
+            "numpy", "scikit-learn", "scipy", "keras", "tensorflow-cpu")}
+        source_hashes = {}
+        for path in paths:
+            local = self.checkout / path
+            local.parent.mkdir(exist_ok=True, parents=True)
+            if path.endswith(".txt"):
+                local.write_text(
+                    "# toy package lock\n" + "".join(
+                        f"{name}=={version} \\\n    --hash=sha256:{digest}\n"
+                        for name, version in fixture_packages.items()), encoding="utf-8")
+            else:
+                local.write_text("# toy source " + path + "\n", encoding="utf-8")
+            source_hashes[path] = file_sha256(local)
         self.plan = {"mode": "synthetic", "config": expected_config("synthetic"),
                      "split": {"synthetic": True, "split_seed": 42, "counts": counts,
                                "sha256": {k: digest for k in counts}},
                      "source": {"use": "ORIGINAL PRIVATE SENTINEL"},
-                     "source_sha256": {k: digest for k in paths},
+                     "source_sha256": source_hashes,
                      "vocabulary_sha256": digest, "python": "3.12.16",
-                     "packages": {k: "1.2.3" for k in (
-                        "numpy", "scikit-learn", "scipy", "keras", "tensorflow-cpu")}}
+                     "packages": fixture_packages}
         write(self.root / "protocol.json", self.plan)
         self.protocol_sha = file_sha256(self.root / "protocol.json")
         for model in ARCHITECTURES:
@@ -77,6 +91,51 @@ class AggregateReceiptTests(unittest.TestCase):
         self.assertEqual(json.loads(result.stdout), report)
         self.assertNotIn("ORIGINAL PRIVATE SENTINEL", result.stdout)
         self.assertNotIn(str(self.root), result.stdout)
+
+    def test_bind_exact_checkout_and_cli_preserves_privacy(self):
+        report = summarize(self.root, "synthetic", checkout=self.checkout)
+        self.assertEqual(report["checkout_binding"], "local_source_and_lock_match")
+        self.assertEqual(summarize(self.root, "synthetic")["checkout_binding"], "not_checked")
+        result = subprocess.run([sys.executable, str(SCRIPT), "--root", str(self.root),
+                                 "--mode", "synthetic", "--checkout", str(self.checkout)],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(json.loads(result.stdout), report)
+        self.assertNotIn(str(self.root), result.stdout)
+
+    def test_different_checkout_bytes_rejected(self):
+        (self.checkout / "scripts/run_imdb_recurrent.py").write_text("# wrong source\n")
+        result = subprocess.run([sys.executable, str(SCRIPT), "--root", str(self.root),
+                                 "--mode", "synthetic", "--checkout", str(self.checkout)],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(result.stdout, "")
+        self.assertNotIn(str(self.checkout), result.stderr)
+
+    def test_checkout_source_symlink_escape_rejected(self):
+        path = self.checkout / "scripts/run_imdb_recurrent.py"
+        outside = self.root / "outside-checkout"
+        outside.write_bytes(path.read_bytes())
+        path.unlink()
+        path.symlink_to(outside)
+        with self.assertRaisesRegex(ValueError, "invalid checkout source path"):
+            summarize(self.root, "synthetic", checkout=self.checkout)
+
+    def test_lock_version_mismatch_rejected_even_with_matching_digest(self):
+        key = "requirements/neural-py312-linux.txt"
+        lock = self.checkout / key
+        lock.write_text(lock.read_text().replace("keras==1.2.3", "keras==9.9.9"))
+        hashes = {**self.plan["source_sha256"], key: file_sha256(lock)}
+        with self.assertRaisesRegex(ValueError, "package versions differ"):
+            verify_checkout(self.checkout, hashes, self.plan["packages"], self.plan["python"])
+
+    def test_duplicate_lock_pin_rejected_even_with_matching_digest(self):
+        key = "requirements/neural-py312-linux.txt"
+        lock = self.checkout / key
+        lock.write_text(lock.read_text() + "keras==1.2.3\n")
+        hashes = {**self.plan["source_sha256"], key: file_sha256(lock)}
+        with self.assertRaisesRegex(ValueError, "duplicate tracked package pin"):
+            verify_checkout(self.checkout, hashes, self.plan["packages"], self.plan["python"])
 
     def test_missing_second_test_receipt_fails_closed(self):
         (self.root / "LSTM" / "test.json").unlink()

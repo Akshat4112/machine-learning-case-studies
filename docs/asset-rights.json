@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_utc_date": "2026-12-28",
+  "reviewed_utc_date": "2026-12-29",
   "baseline_commit": "244d667beff9898af8b106fbbc725dd4da475d1d",
   "policy": "Research acquisition decisions are scoped to local teaching/research; this ledger is not a blanket grant of asset or dataset redistribution rights.",
   "source_inventory": [
@@ -56,7 +56,7 @@
       "terms": "Original maintainer distributes the benchmark and requests citation; underlying web-image rights not established.",
       "citation": "Alex Krizhevsky, Learning Multiple Layers of Features from Tiny Images, 2009.",
       "decision": "local_research_aggregate_only",
-      "version_binding": "Pin exact original or packaged archive URL and checksum per real-run manifest. No image output, arrays, weight files or sample copies in Git."
+      "version_binding": "The measured run uses official binary release c4a38c50a1bc5f3a1c5537f2155ab9d68f9f25eb1ed8d9ddda3db29a59bca1dd, not historical Python pickle archive. Pin source URL/checksum per run; no image output, arrays, weights or sample copies in Git."
     },
     {
       "id": "glove",
@@ -66,10 +66,10 @@
       ],
       "source": "https://nlp.stanford.edu/projects/glove/",
       "distribution": "owner-supplied local file",
-      "terms": "Project code terms do not establish the exact vector-file or source-corpus rights.",
+      "terms": "Upstream project README and project site identify pretrained vectors as PDDL 1.0, distinct from Apache-2.0 code. See https://github.com/stanfordnlp/GloVe/blob/master/README.md and https://opendatacommons.org/licenses/pddl/1-0/. Exact local file lineage and underlying rights remain unverified; this is not blanket corpus permission.",
       "citation": "Pennington, Socher and Manning, GloVe: Global Vectors for Word Representation, 2014.",
       "decision": "blocked_until_exact_asset_review",
-      "version_binding": "Not present in current tree. Require documented file-specific rights and SHA-256 before any optional use; no rehosting."
+      "version_binding": "No verified local bytes in current tree. The historical 6B 100d asset corresponds to a candidate official glove.6B.zip listing; verify actual archive provenance, exact 100d member identity and SHA-256 before any optional use; no rehosting."
     },
     {
       "id": "celeba-legacy",
@@ -224,5 +224,63 @@
     "historical_public_refs_reconciled": false,
     "actual_release_archive_reviewed": false,
     "notes": "Current repository still has the two excluded objects. Source archive/tag publication remains blocked. Never automatically set these booleans from a CI result."
-  }
+  },
+  "receipt_review_commit": "beecb8c4d459796dac367d69a8c2b2fdadcb12f5",
+  "reviewed_result_receipts": [
+    {
+      "path": "docs/imdb-benchmark-classic-canonical.json",
+      "git_blob_sha": "541b02feba3a2e2029a6e63858ab2a045b8b0da6",
+      "size_bytes": 8615,
+      "source_registry_id": "imdb",
+      "archive_sha256": "69664113be75683a8fe16e3ed0ab59fda8886cb3cd7ada244f7d9544e4676b9f",
+      "source_url": "https://storage.googleapis.com/tensorflow/tf-keras-datasets/imdb.npz",
+      "export_disposition": "aggregate_candidate",
+      "notes": "Fixed source-ID split, exploratory diagnostic; no text/token/row arrays. Do not equate exact split IDs with content independence.",
+      "source_binding": "Receipt URL and archive digest both match protocol registry."
+    },
+    {
+      "path": "docs/imdb-benchmark-classic-screened.json",
+      "git_blob_sha": "9ebeb37e453f48dfc71e25b5d078026ea0c09e2a",
+      "size_bytes": 9107,
+      "source_registry_id": "imdb",
+      "archive_sha256": "69664113be75683a8fe16e3ed0ab59fda8886cb3cd7ada244f7d9544e4676b9f",
+      "source_url": "https://storage.googleapis.com/tensorflow/tf-keras-datasets/imdb.npz",
+      "export_disposition": "aggregate_candidate",
+      "notes": "Exact-sequence-screened research sensitivity run with frozen choices; no raw text or token content.",
+      "source_binding": "Receipt URL and archive digest both match protocol registry."
+    },
+    {
+      "path": "docs/benchmarks/reuters-2026-12-28.json",
+      "git_blob_sha": "1a74ffcc791f38200fe06ed3313d4bde30bae42c",
+      "size_bytes": 42296,
+      "source_registry_id": "reuters",
+      "archive_sha256": "d6586e694ee56d7a4e65172e12b3e987c03096cb01eab99753921ef915959916",
+      "source_url": "https://storage.googleapis.com/tensorflow/tf-keras-datasets/reuters.npz",
+      "export_disposition": "aggregate_candidate",
+      "notes": "Class-level scores/confusions and counts; no articles, individual documents or token arrays; preserve Reuters attribution.",
+      "source_binding": "Receipt URL and archive digest both match protocol registry."
+    },
+    {
+      "path": "docs/cifar10-benchmark-results.json",
+      "git_blob_sha": "620320d23188d341794ad4a1395aebbdc23fde14",
+      "size_bytes": 6654,
+      "source_registry_id": "cifar10_binary",
+      "archive_sha256": "c4a38c50a1bc5f3a1c5537f2155ab9d68f9f25eb1ed8d9ddda3db29a59bca1dd",
+      "source_url": "https://www.cs.toronto.edu/~kriz/cifar-10-binary.tar.gz",
+      "export_disposition": "aggregate_candidate",
+      "notes": "Class-level counts and metrics, training history and digests only; retain single seed, fixed budget, exact-vs-near-duplicate caveat.",
+      "source_binding": "Receipt URL and archive digest both match protocol registry."
+    },
+    {
+      "path": "docs/vision-regression-results.json",
+      "git_blob_sha": "4c2522d38bae361713cb26f6333b750f9063ae18",
+      "size_bytes": 10242,
+      "source_registry_id": "mnist",
+      "archive_sha256": "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
+      "source_url": "https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz",
+      "export_disposition": "sanitize_before_export",
+      "notes": "Contains 10 MNIST held-out row-index/label tuples; no image bytes identified. Keep exact receipt as research evidence, omit row tuples from an approved aggregate-only release candidate. CIFAR summary references exact full receipt; synthetic regression has no external data.",
+      "source_binding": "Archive digest in receipt; provider URL supplied by matching protocol registry, not a separately recorded acquisition URL."
+    }
+  ]
 }
