@@ -32,3 +32,15 @@ Receipts: `protocol.json` records screened partition content and source hashes, 
 ## Engineering verification only
 
 In the exact pinned Python 3.12.16 / TensorFlow CPU 2.17.1 / Keras 3.6.0 environment, the isolated synthetic runner passed end-to-end: rejected score before any training, separately trained SimpleRNN and LSTM for the original synthetic 2-epoch budget, selected epoch 2 for both, then verified and scored all 16 synthetic heldout examples each. Re-running SimpleRNN train and score verified existing receipts and skipped both. Both checkpoint loads emitted an expected Keras warning for unused optimizer slots when loading weights for inference; no further optimization was performed. The unit test also rejected partial cohorts, changed protocol, weight tampering, and overwriting a receipt. These are engineering checks on an original toy fixture, not real IMDB performance. The scientifically acceptable full-corpus result remains pending durable compute.
+
+## Aggregate-only receipt audit (no retraining)
+
+After both training and held-out jobs have completed, independently check the full set of frozen receipt bindings, weight hashes, the minimum-validation-loss choices, expected split coverage, and confusion-derived metrics:
+
+```bash
+python scripts/summarize_imdb_recurrent.py --mode keras --root "$RUN" > /path/to/private/aggregate-report.json
+```
+
+The standard-library summary utility reads only local JSON metadata and weight bytes for hashing; it does not load a model, acquire data, or infer again. It requires the complete two-model held-out gate, validates the expected original screened split fingerprints and archive hash for real-mode receipts, recomputes accuracy and macro/weighted F1 from the confusion totals, and emits a fixed allowlist of aggregate fields. Interrupted/missing or inconsistent receipts fail closed without a report. It excludes local error IDs, local directory names, raw predictions, source data and checkpoints from output. For the original toy pipeline use `--mode synthetic`; its result remains clearly marked synthetic and cannot be translated into a real-corpus measurement.
+
+This is a local receipt integrity/consistency check, not an independent experiment, model/source-authenticity proof, authorization to rehost assets, or a release candidate approval. Review the bound source hashes and authorized aggregate report against the exact run evidence before publication. No new full IMDB recurrent measurements are claimed.
