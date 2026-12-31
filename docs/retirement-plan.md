@@ -33,9 +33,12 @@ executed in-memory because local writes were unavailable. Hosted
 reproducibility checks separately exercise the locked notebook/test
 workflow. On Python 3.12 core CI, the explicit synthetic-shapes entry-point
 step now emits the checkout identity, lock/source/test SHA-256, runtime and
-installed dependency versions, and the complete aggregate result. Inspect the
-actual successful job for the intended candidate before recording a
-canonical-lock receipt; the earlier local receipt is unchanged.
+installed dependency versions, and the complete aggregate result. The [canonical CPU receipt](synthetic-shapes-canonical-receipt.json)
+records the successful 31 December 2026 run on the exact tested PR merge
+tree, with a hash-lock install and `pip check`. It reproduces the earlier
+local receipt completely (all split fingerprints, validation scores and
+aggregate metrics match); the earlier local receipt is unchanged. This
+is not an independent release-candidate rerun or a rights/remediation approval.
 
 The generated circle/square/cross data use independent seeds 123, 456,
 789 and 360/120/120 balanced train/validation/test samples. Integrity
