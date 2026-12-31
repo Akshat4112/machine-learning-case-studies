@@ -121,7 +121,7 @@
       "terms": "Unknown authorship, inputs and model rights; do not deserialize.",
       "citation": "Not established.",
       "decision": "excluded_no_access_or_new_publication",
-      "version_binding": "Exact current Git blob metadata in excluded_assets."
+      "version_binding": "Exact historical Git blob metadata retained in excluded_assets; approved current-tree removal does not clear rights or historical copies."
     },
     {
       "id": "legacy-historical-datasets",
@@ -220,10 +220,10 @@
     "24. Synthetic Object Classification.ipynb"
   ],
   "release_conditions": {
-    "owner_approved_current_tree_remediation": false,
+    "owner_approved_current_tree_remediation": true,
     "historical_public_refs_reconciled": false,
     "actual_release_archive_reviewed": false,
-    "notes": "Current repository still has the two excluded objects. Source archive/tag publication remains blocked. Never automatically set these booleans from a CI result."
+    "notes": "Repository owner approved normal current-tree removal of exactly the two paths in excluded_assets on 2026-12-31. The reviewed candidate removes both paths and exact blocked Git identities; their historical metadata is retained. History/retention/public copies and actual source-archive review remain unresolved. No raw-data export, history rewrite, visibility change or release approval. Never automatically set these booleans from CI results."
   },
   "receipt_review_commit": "beecb8c4d459796dac367d69a8c2b2fdadcb12f5",
   "reviewed_result_receipts": [

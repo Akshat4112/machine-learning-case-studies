@@ -1,6 +1,8 @@
 import json
 import unittest
 
+from scripts.check_artifacts import EXCLUDED_LEGACY_BLOBS
+
 from scripts.check_release_readiness import (
     CURATED, REQUIRED_CHECKS, audit_receipt, audit_tree,
     relative_readme_paths, tracked_blobs,
@@ -30,6 +32,24 @@ class ReleaseReadinessTests(unittest.TestCase):
         self.assertTrue(any("cats_and_dogs" in b for b in blockers))
         self.assertTrue(any("Gender Detection" in b for b in blockers))
         self.assertEqual(set(opened), set(CURATED) | {"README.md"})
+
+    def test_full_tree_aliases_block_release_without_opening_legacy_content(self):
+        content, files = self.fixture()
+        oid = sorted(EXCLUDED_LEGACY_BLOBS)[0]
+        notebook = next(iter(CURATED))
+        files[notebook] = (oid, 3_000_997)
+        files["README.md"] = (oid, 3_000_997)
+        files["docs/renamed.json"] = (oid, 3_000_997)
+        opened = []
+        def read(name):
+            self.assertNotIn(name, {notebook, "README.md", "docs/renamed.json"})
+            opened.append(name)
+            return content[name]
+        errors, blockers = audit_tree(files, read)
+        self.assertEqual(set(opened), set(CURATED) - {notebook})
+        self.assertTrue(any("README is an excluded legacy blob alias" in e for e in errors))
+        self.assertTrue(any(notebook in e and "alias" in e for e in errors))
+        self.assertTrue(any("docs/renamed.json" in e and "legacy blob identity" in e for e in blockers))
 
     def test_bad_output_groups_and_local_links_fail(self):
         content, files = self.fixture()

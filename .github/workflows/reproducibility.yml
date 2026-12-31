@@ -36,6 +36,13 @@ jobs:
             python scripts/check_release_rights.py --ref HEAD
           fi
       - run: python scripts/run_notebooks.py --group core
+      - name: Record synthetic-shapes entry-point evidence (canonical CPU lock)
+        if: matrix.python == '3.12'
+        run: |
+          git rev-parse HEAD
+          sha256sum requirements/core-py312-linux.txt ml_case_studies/synthetic_shapes.py tests/test_synthetic_shapes.py
+          python -c "import platform, importlib.metadata as m; print(platform.python_version(), platform.system(), platform.machine()); print({n: m.version(n) for n in ('numpy', 'scikit-learn', 'scipy', 'joblib', 'threadpoolctl')})"
+          python -m ml_case_studies.synthetic_shapes
   # Only explicitly curated notebook paths can be selected; the runner verifies
   # assigned smoke metadata after path and size checks.
   neural:

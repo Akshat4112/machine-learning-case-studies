@@ -37,9 +37,10 @@ See the [vision/regression result manifest](docs/vision-regression-results.json)
 [vision/regression protocol](docs/vision-regression.md), and
 [text study protocol](docs/text-case-studies.md), [screened IMDB receipt](docs/imdb-benchmark.md), [Reuters receipt](docs/benchmarks/reuters.md), and [CIFAR-10 receipt](docs/cifar10-benchmark.md) for precise provenance, metrics,
 recorded run scope and limitations. MNIST and the new full-corpus runs are single seeded experiments, not multi-seed leaderboard claims. Exact-content screening leaves original test membership frozen; near-duplicate leakage remains untested by our runs. Published CIFAR-10 near-duplicate metadata identifies matches to the original training pool, not necessarily our fitting partition; see the [specific limitation](docs/cifar10-benchmark.md#known-near-duplicate-limitation-and-optional-release-sensitivity-check). The unscreened IMDB result is a separate contamination diagnostic; the screened classical run is a sensitivity repeat on the already scored fixed test set, not a new blind evaluation. No result from synthetic data is presented as a
-real corpus score. The original face-attribute example is excluded from the
-curated suite; historical remediation remains in [the retirement plan](docs/retirement-plan.md).
-The unexplained historical model is not needed for this suite and is not loaded.
+real corpus score. The owner-approved current-tree retirement removes the legacy face-attribute
+notebook and unused, unverified model from this source tree. Historical
+remediation remains in [the retirement plan](docs/retirement-plan.md); old
+Git objects and external copies are not erased by this removal.
 
 ## Reproducible setup and evaluation
 
@@ -87,8 +88,9 @@ rights clearance, or statistical reliability. Before release, review the
 [acceptance gates](docs/release-checklist.md) and
 [artifact audit](docs/artifact-policy.md), including exact candidate-commit
 checks, dataset provenance, run records and source archive exclusions.
-The intended current release is **not approved**: historic uncertain assets
-still exist and a full independent benchmark audit is not established.
+The intended release is **not approved**: historical uncertain assets and
+public-copy disposition remain unresolved despite current-tree removal, and
+a full independent benchmark and source-archive audit is not established.
 
 ## Repository and contribution
 
