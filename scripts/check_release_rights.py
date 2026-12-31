@@ -12,6 +12,11 @@ import re
 import subprocess
 from typing import Callable
 
+try:
+    from .check_artifacts import EXCLUDED_LEGACY_BLOBS
+except ImportError:  # Direct CLI invocation.
+    from check_artifacts import EXCLUDED_LEGACY_BLOBS
+
 POLICY_PATH = "docs/asset-rights.json"
 MAX_NOTEBOOK_BYTES = 1_000_000
 SHA = re.compile(r"[0-9a-f]{40,64}\Z")
@@ -97,6 +102,7 @@ def audit_tree(
     if policy.get("schema_version") != 1:
         raise ValueError("Unsupported rights ledger version")
     blocked = {a["path"]: a for a in policy["excluded_assets"]}
+    blocked_oids = EXCLUDED_LEGACY_BLOBS | {a["git_blob_sha"] for a in blocked.values()}
     visuals = {a["path"]: a for a in policy["reviewed_visual_assets"]}
     notebooks = set(policy["curated_notebooks"])
     receipts = {a["path"]: a for a in policy.get("reviewed_result_receipts", [])}
@@ -121,6 +127,9 @@ def audit_tree(
                 )
             })
             continue  # never inspect blocked bytes
+        if e["sha"] in blocked_oids:
+            unreviewed.append({"path": path, "reason": "excluded legacy blob alias; contents withheld"})
+            continue  # exact identity is excluded regardless of path/category
         if e["kind"] != "blob" or e["mode"] not in {"100644", "100755"}:
             unreviewed.append({"path": path, "reason": "not a regular Git blob"})
             continue
@@ -198,6 +207,8 @@ def main(argv: list[str] | None = None) -> int:
         raise ValueError("Invalid commit identity")
     entries = parse_tree(git("ls-tree", "-r", "--long", "-z", commit))
     policy_entry = entries[POLICY_PATH]
+    if policy_entry["sha"] in EXCLUDED_LEGACY_BLOBS:
+        raise ValueError("Rights ledger is an excluded legacy blob alias; contents withheld")
     if policy_entry["kind"] != "blob" or policy_entry["mode"] not in {"100644", "100755"}:
         raise ValueError("Rights ledger must be a regular Git blob")
     policy = json.loads(git("cat-file", "blob", policy_entry["sha"]))

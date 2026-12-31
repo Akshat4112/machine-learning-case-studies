@@ -31,7 +31,11 @@ versions differ from the supported core lock; it is not a canonical
 pinned-environment receipt. The exact entry-point and six focused tests
 executed in-memory because local writes were unavailable. Hosted
 reproducibility checks separately exercise the locked notebook/test
-workflow.
+workflow. On Python 3.12 core CI, the explicit synthetic-shapes entry-point
+step now emits the checkout identity, lock/source/test SHA-256, runtime and
+installed dependency versions, and the complete aggregate result. Inspect the
+actual successful job for the intended candidate before recording a
+canonical-lock receipt; the earlier local receipt is unchanged.
 
 The generated circle/square/cross data use independent seeds 123, 456,
 789 and 360/120/120 balanced train/validation/test samples. Integrity

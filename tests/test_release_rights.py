@@ -1,8 +1,10 @@
 """Metadata-only tests: no legacy content is opened or executed."""
 import json
 import unittest
+from unittest.mock import patch
 
-from scripts.check_release_rights import audit_tree, parse_tree
+from scripts.check_release_rights import audit_tree, parse_tree, main
+from scripts.check_artifacts import EXCLUDED_LEGACY_BLOBS
 
 
 def entry(sha, size=1, mode="100644", kind="blob"):
@@ -60,6 +62,29 @@ class RightsAuditTests(unittest.TestCase):
         self.assertEqual(receipt["unreviewed"], [])
         self.assertFalse(receipt["release_ready"])
         self.assertEqual(len(receipt["pending_owner_release_gates"]), 3)
+
+    def test_legacy_aliases_are_rejected_before_all_content_reads(self):
+        p = policy()
+        p["release_conditions"] = {key: True for key in p["release_conditions"]}
+        aliases = {
+            "study.ipynb": entry(FACE, 100),
+            "docs/evidence.json": entry(MODEL, 200),
+            "README.md": entry(sorted(EXCLUDED_LEGACY_BLOBS)[0], 100),
+        }
+        report = audit_tree(aliases, p, lambda _: self.fail("unexpected legacy alias read"))
+        self.assertEqual(report["excluded_present"], [])
+        self.assertFalse(report["release_ready"])
+        self.assertEqual({row["path"] for row in report["unreviewed"]}, set(aliases))
+        self.assertTrue(all("excluded legacy blob alias" in row["reason"]
+                            for row in report["unreviewed"]))
+
+    def test_ledger_alias_stops_cli_before_read(self):
+        alias = sorted(EXCLUDED_LEGACY_BLOBS)[0]
+        tree = f"100644 blob {alias} 3000997\tdocs/asset-rights.json\0".encode()
+        with patch("scripts.check_release_rights.git", side_effect=[b"a" * 40 + b"\n", tree]) as git:
+            with self.assertRaisesRegex(ValueError, "ledger is an excluded legacy blob alias"):
+                main([])
+            self.assertEqual(git.call_count, 2)
 
     def test_changed_legacy_and_visual_never_read(self):
         def reader(sha):

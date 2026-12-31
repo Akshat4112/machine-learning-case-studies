@@ -12,9 +12,9 @@ import sys
 from urllib.parse import unquote, urlsplit
 
 try:
-    from .check_artifacts import check_path, MAX_ARTIFACT_BYTES
+    from .check_artifacts import check_path, MAX_ARTIFACT_BYTES, EXCLUDED_LEGACY_BLOBS
 except ImportError:  # Direct CLI invocation.
-    from check_artifacts import check_path, MAX_ARTIFACT_BYTES
+    from check_artifacts import check_path, MAX_ARTIFACT_BYTES, EXCLUDED_LEGACY_BLOBS
 
 CURATED = {
     "01. Movie review sentiment analysis.ipynb": "core",
@@ -69,7 +69,9 @@ def relative_readme_paths(markdown: str) -> list[str]:
 
 def audit_tree(files, read_blob):
     structural, release_blocks = [], []
-    for name, (_, size) in sorted(files.items()):
+    for name, (oid, size) in sorted(files.items()):
+        if oid in EXCLUDED_LEGACY_BLOBS:
+            release_blocks.append(f"{name}: excluded legacy blob identity; contents withheld")
         problems = check_path(name)
         if problems:
             release_blocks.append(f"{name}: {', '.join(problems)}")
@@ -84,6 +86,9 @@ def audit_tree(files, read_blob):
     for name, group in CURATED.items():
         if name not in files:
             structural.append(f"{name}: missing curated notebook")
+            continue
+        if files[name][0] in EXCLUDED_LEGACY_BLOBS:
+            structural.append(f"{name}: excluded legacy blob alias; contents withheld")
             continue
         if not 0 <= files[name][1] <= MAX_ARTIFACT_BYTES:
             structural.append(f"{name}: invalid curated notebook size")
@@ -100,6 +105,8 @@ def audit_tree(files, read_blob):
             structural.append(f"{name}: saved outputs or execution counts")
     if "README.md" not in files or not 0 <= files["README.md"][1] <= MAX_ARTIFACT_BYTES:
         structural.append("README missing or too large")
+    elif files["README.md"][0] in EXCLUDED_LEGACY_BLOBS:
+        structural.append("README is an excluded legacy blob alias; contents withheld")
     else:
         for path in relative_readme_paths(read_blob("README.md").decode("utf-8")):
             if path not in files:

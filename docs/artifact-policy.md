@@ -79,7 +79,13 @@ outputs/execution counts in curated notebooks. Exact previously recorded legacy 
 new/modified aliases before content reads. The legacy H5 and notebook
 are not read by this changed-artifact check if unmodified; their existence
 is not compliance. A byte-different copy may still require separate rights
-review; passing this guard is not a licence.
+review; passing this guard is not a licence. The full-tree rights and
+release-readiness audits also reject previously blocked Git blob identities
+under alternate names (including curated notebook and README aliases)
+using tree metadata, before opening their bytes. This closes the gap between
+a changed-file guard and an independent exact-candidate release audit. The
+rights checker additionally rejects excluded identities from the ledger under
+any name; these alias findings fail its regular CI audit as well as release mode.
 
 The previous group runner and neural CI pre-check discovered candidates by
 parsing every top-level notebook, which unnecessarily opened the excluded
