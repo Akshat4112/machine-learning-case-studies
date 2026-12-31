@@ -10,6 +10,14 @@ The path must be an ignored local `artifacts/` run directory or a private direct
 
 Before setting the data-approval flag or starting real training, check for both existing complete architecture receipts in the authorized private run directory. If present, audit them without retraining. Otherwise confirm native Linux x86_64 CPU with Python 3.12 and the exact hash-locked neural install described in [Supported reproducible environments](environments.md); the prior tested optional neural environment was TensorFlow CPU 2.17.1 and Keras 3.6.0. Do not silently substitute an aarch64 distribution or emulation and present it as the same measured environment. Use the already-authorized official archive, verify its digest via the existing runner, and keep both the archive and all resulting artifacts private.
 
+Check the local environment and existing private archive before calling the training runner. This preflight reads the actual lock, compares every pinned package's installed metadata, checks the native Linux x86_64 / CPython 3.12 environment, and hashes the cache file without downloading or deserializing it. The supplied archive must be the same cached file the Keras runner will use:
+
+```bash
+python scripts/preflight_imdb_recurrent.py --archive /path/to/private/keras/datasets/imdb.npz
+```
+
+A successful `prerequisites_match` report is not a capacity, durability, package authenticity, rights, or measured-result claim. A blocked report exits 2 and identifies missing/mismatched packages or missing/mismatched cache without exposing paths. Install from the exact hash lock only on an authorized compatible worker; obtain the official cache through its approved acquisition workflow, then repeat preflight. Do not copy the archive into Git.
+
 Reserve a durable writable output root, verify sufficient free disk and memory and continuity for the entire four-command sequence, and do not colocate a second training process. Record per-process peak RSS (for example via GNU `time -v` if available) and memory limit/events before and after the training process. If its own cgroup v2 exposes `memory.max`, `memory.peak` and `memory.events`, capture those locally; shared or inaccessible counters are not evidence of why a particular process exited. A return code of 137 alone does not establish an OOM kill. Keep these records local and report only sanitized aggregate evidence. An interrupted architecture must repeat the same protocol; do not lower epochs, batch or sample budget to treat a failed run as complete.
 
 ## Reproduce the exact real comparison (run sequentially)
