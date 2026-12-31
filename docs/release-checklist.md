@@ -8,9 +8,12 @@ records known historical evidence without claiming future candidate checks.
 ## Required
 
 - [ ] Rights assessment complete (#6, #16, #18). Check current tree and
-  historical/ref disposition separately. The legacy face notebook and unknown
-  H5 are excluded from new releases. They have not been removed from the
-  current tree. Owner approval is needed before removal or history changes.
+  historical/ref disposition separately. The owner approved normal
+  current-tree removal of exactly the legacy face notebook and unknown H5 on
+  31 December 2026; the candidate removes their paths and blob identities.
+  Verify the merged default branch, review historical/public copies and
+  retention obligations separately, and do not infer source archive or
+  publication approval. Receipt-export review remains outstanding.
 - [ ] Use the exact reviewed candidate commit and Linux x86_64 CPU locks (#7).
   Both core and neural clean installs, `pip check`, their unit/smoke runs and
   the candidate hosted CI must pass (#19). Record explicit optional skips.

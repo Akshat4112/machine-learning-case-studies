@@ -1,14 +1,15 @@
 # Legacy personal-image example: retirement plan
 
-**Decision pending repository owner approval.** The current repository
-contains an older face-attribute notebook with image outputs derived from
-external material. CelebA's [original agreement](https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html)
+**Normal current-tree removal approved on 31 December 2026.** The owner
+approved removal of the older face-attribute notebook and unverified orphan
+model only, without rewriting history or changing repository visibility. The
+historical notebook had image outputs derived from external material. CelebA's [original agreement](https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html)
 restricts usage to noncommercial research and disallows further copying,
 publication and distribution of dataset portions. Do not interpret the
 repository MIT notice as permission to publish images or perform inference
 on people's attributes.
 
-The proposed educational substitute is
+The active educational substitute is
 [24. Synthetic Object Classification.ipynb](../24.%20Synthetic%20Object%20Classification.ipynb),
 which uses procedural geometric objects, a seeded offline workflow, a
 baseline, separate validation/test splits, and original generated visuals.
@@ -31,7 +32,14 @@ versions differ from the supported core lock; it is not a canonical
 pinned-environment receipt. The exact entry-point and six focused tests
 executed in-memory because local writes were unavailable. Hosted
 reproducibility checks separately exercise the locked notebook/test
-workflow.
+workflow. On Python 3.12 core CI, the explicit synthetic-shapes entry-point
+step now emits the checkout identity, lock/source/test SHA-256, runtime and
+installed dependency versions, and the complete aggregate result. The [canonical CPU receipt](synthetic-shapes-canonical-receipt.json)
+records the successful 31 December 2026 run on the exact tested PR merge
+tree, with a hash-lock install and `pip check`. It reproduces the earlier
+local receipt completely (all split fingerprints, validation scores and
+aggregate metrics match); the earlier local receipt is unchanged. This
+is not an independent release-candidate rerun or a rights/remediation approval.
 
 The generated circle/square/cross data use independent seeds 123, 456,
 789 and 360/120/120 balanced train/validation/test samples. Integrity
@@ -53,27 +61,25 @@ independent tests or evidence of real-world generalization.
 
 ### Current-tree decision worksheet
 
-At the reviewed base, the legacy personal-image example is still one
+At the reviewed pre-removal base, the legacy personal-image example was one
 tracked notebook (3,000,997 bytes, verified by tree metadata only). Its
 content, saved imagery and historical image blobs were not retrieved,
 rendered or executed during this review. A prior audit identified
 uncertain redistribution rights; this is not a rights clearance.
 
-- Decide whether to remove the entire legacy notebook from the current
-  tree now, rather than preserve its outputs. The recommended disposition
-  is removal from the current tree in a normal commit (not a history
-  rewrite), contingent on explicit owner approval, confirmation of any
-  retention obligations and review of the exact candidate. Do not copy the notebook
-  or its output into a new branch, release archive or repository.
-- Keep the already active synthetic substitute. Confirm that the actual
-  proposed current-tree and release package contain no legacy personal
-  imagery, generated arrays or uncertain dependencies.
+- The owner has approved normal current-tree removal of the entire legacy
+  notebook and orphan H5. The candidate removes exactly these two tracked
+  paths. No legacy byte contents, images or weights were read or copied.
+  This decision does not establish retention or redistribution rights.
+- Keep the already active synthetic substitute. Review complete tree metadata
+  for the two path and exact blob-ID exclusions; future actual archive
+  contents require separate review after rights gates are met.
 - Decide separately what to do about reachable history and public copies.
   Any history/visibility changes, archival, deletion, or removal request
   require separate explicit authorization and careful rights review.
-- Keep the retirement issue open until the approved disposition and
-  package checks are verified. No cleanup or publication approval is
-  implied by a green educational-experiment PR.
+- Keep the retirement issue open until the approved disposition is merged
+  and remaining package/rights checks are verified. No further cleanup or
+  publication approval is implied by a green educational-experiment PR.
 
 ## Current tree vs. history
 
@@ -99,11 +105,11 @@ to historical personal images are intentionally not published here.
    manually excluding an asset from uploads does not remove it from source
    archives. Do not depend on it in CI. Keep the synthetic substitute as the active teaching
    example. Do not upload personal-image replacements.
-2. Seek explicit permission for current-tree removal of the legacy
-   notebook/output and any remaining unverified files. Review each
-   artifact's acquisition rights, image rights, and consent as applicable.
-   If a record is legally required, store it only where authorised, with
-   appropriate access controls.
+2. The owner has explicitly approved current-tree removal of the legacy
+   notebook and orphan H5. The candidate tree excludes both paths and their
+   historical blob identities. Any retention obligation or non-public archival
+   still requires separate rights review and authorization; no archival copy
+   is created here.
 3. Review historical refs and downstream copies with the owner. Deleting a
    notebook from the current branch does **not** remove old commits, tags,
    branches, caches, releases, or other people's forks. Because changing
@@ -117,7 +123,8 @@ to historical personal images are intentionally not published here.
    copies or permissions. Do not assert complete eradication where forks,
    caches or third-party copies are outside maintainer control.
 
-This pull request does not delete the original notebook, copy its saved
-outputs, change the code licence, alter Git history, or change repository
-visibility. The rights and retirement issues remain open until the owner
-approves and the approved remediation is verified.
+This candidate removes only the two approved current-tree legacy paths, not
+historical Git objects. It does not copy saved outputs, change the code
+licence, rewrite Git history, create archives, publish a release or change
+repository visibility. The rights and retirement issues remain open until
+the merged disposition and outstanding rights/package gates are verified.

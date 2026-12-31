@@ -8,15 +8,15 @@ notebook, dataset, or historical binary blob was downloaded, rendered or
 deserialized. Git object IDs identify bytes; they are not evidence of
 ownership, safety or redistribution permission.
 
-## Current large artifacts
+## Large artifacts at the inspected pre-removal baseline
 
-The recursive inspected tree has 77 tracked blobs (31,601,865 bytes uncompressed). Its only blobs exceeding
-1 MiB are listed here.
+The recursive inspected tree had 77 tracked blobs (31,601,865 bytes uncompressed). Its only blobs exceeding
+1 MiB are listed here. This historical audit remains evidence of what was removed, not what the candidate currently tracks.
 
 | Artifact | Exact bytes | Git blob SHA | Current decision |
 |---|---:|---|---|
-| `models/cats_and_dogs_small.h5` | 27,664,944 | `64ea4b02287c8d3b87d485e79f43427d1ecb2b78` | Unverified HDF5-named artifact, not loaded. No supported current consumer. Excluded from future release; owner-approved removal pending. |
-| Legacy face notebook | 3,000,997 | `7b9c62865cf93a3ce3fae99d49cf1e9d0bc73c70` | Rights/output review unresolved. Not loaded or executed. Exclude from future source archive. |
+| `models/cats_and_dogs_small.h5` | 27,664,944 | `64ea4b02287c8d3b87d485e79f43427d1ecb2b78` | Unverified HDF5-named artifact, not loaded. No supported current consumer. Owner-approved normal current-tree removal; still blocked from access/new publication. |
+| Legacy face notebook | 3,000,997 | `7b9c62865cf93a3ce3fae99d49cf1e9d0bc73c70` | Rights/output review unresolved. Not loaded or executed. Owner-approved normal current-tree removal; exclude from future source archive. |
 
 The default branch's old cat/dog notebook filename suggests a possible
 origin, but cannot establish that it generated the exact H5 object.
@@ -45,7 +45,7 @@ datasets. Do not add these two partly overlapping totals.
 The inspected named-ref/PR-tip inventory covered 16 branch tip entries
 and 20 pull-request head entries (21 distinct commits, 20 distinct trees;
 18 complete recursive trees, two failed). All 16 branch tips and all 18
-completely inspected PR head entries still contained both current excluded
+completely inspected PR head entries still contained both then-current excluded
 blob identities. No tags or GitHub Releases were listed at the check.
 These are bounded tip metadata observations, not an assertion about all
 reachable objects, forks, caches, or owner rights. This makes an isolated
@@ -60,9 +60,10 @@ current-tree removal insufficient for historical remediation.
 No direct link to historical personal data is included. The historical walk is confined to default-branch history and the listed
 tip inventory; it excludes unenumerated refs, forks, caches and release artifacts; a more complete retention
 and legal review is necessary before any history rewriting or publication.
-A normal removal commit would reduce the current tree by 30,665,941 bytes
-(~29.25 MiB) if both large files were removed. It would not remove their
-historical objects or guarantee a smaller full clone.
+The two approved deletions remove 30,665,941 uncompressed tracked bytes
+(~29.25 MiB). This is the size of the deleted blobs, not the net tree size
+including concurrent source changes. The normal removal commit does not
+remove their historical objects or guarantee a smaller full clone.
 
 ## New contributions and CI
 
@@ -79,7 +80,13 @@ outputs/execution counts in curated notebooks. Exact previously recorded legacy 
 new/modified aliases before content reads. The legacy H5 and notebook
 are not read by this changed-artifact check if unmodified; their existence
 is not compliance. A byte-different copy may still require separate rights
-review; passing this guard is not a licence.
+review; passing this guard is not a licence. The full-tree rights and
+release-readiness audits also reject previously blocked Git blob identities
+under alternate names (including curated notebook and README aliases)
+using tree metadata, before opening their bytes. This closes the gap between
+a changed-file guard and an independent exact-candidate release audit. The
+rights checker additionally rejects excluded identities from the ledger under
+any name; these alias findings fail its regular CI audit as well as release mode.
 
 The previous group runner and neural CI pre-check discovered candidates by
 parsing every top-level notebook, which unnecessarily opened the excluded
@@ -87,11 +94,12 @@ legacy notebook. Group selection now uses the curated source allowlist
 *before* any notebook parse. Explicit execution is restricted to that list;
 the runner rejects unknown, nonregular/symlink, missing and oversized
 paths, and then validates the selected notebook's assigned smoke group.
-Both core and neural CI call that same entry point directly. This does not
-prevent a normal Git checkout from materializing tracked files; the
-uncleared files still exist and are not cleared by the smoke tests.
+Both core and neural CI call that same entry point directly. The reviewed
+candidate excludes both legacy paths and both exact blob IDs from its
+current tree; older trees and refs can still materialize the historical
+objects. Smoke tests establish neither rights clearance nor historical removal.
 
-The [Git attributes](../.gitattributes) mark the two excluded current paths
+The [Git attributes](../.gitattributes) retain defense-in-depth exclusions for the two legacy paths
 `export-ignore` in local Git archives. A unit test creates an entirely
 synthetic repository with inert placeholder contents at the two names and
 checks the actual TAR member list from `git archive`. This is a reversible
@@ -113,12 +121,14 @@ a new public branch.
 
 ## Remediation decision gate
 
-1. Request explicit owner approval for a normal current-tree removal of the
-   orphan H5 and excluded notebook. Do not load either; a source-backed
-   alternative can be rebuilt separately if educationally valuable.
-2. After approval, remove the approved paths in a reviewed commit; validate
-   the actual generated ZIP/TAR source archives do not include excluded
-   objects. A reversible Git commit does not erase historical blobs.
+1. On 31 December 2026 the repository owner approved normal current-tree
+   removal of exactly the orphan H5 and excluded notebook, not history
+   rewriting, mirroring, private archival, or publication. Neither was
+   opened, loaded or copied. The reviewed candidate removes the two paths
+   and verifies absence of both exact blocked Git blob IDs in its tree.
+2. Once the candidate is merged, recheck default-branch tree metadata. Later,
+   after remaining rights gates, validate the actual generated ZIP/TAR source
+   archives. The normal removal commit does not erase historical blobs.
 3. Separately obtain an agreed retention/history-remediation decision.
    Assess public refs, forks, caches, collaborators and applicable rights.
    Coordinate with hosting support and qualified counsel where necessary.
@@ -132,15 +142,16 @@ and [release checklist](release-checklist.md).
 
 ## Independent release preflight (#21)
 
-At the inspected tree the two excluded blob identities remain and both the
-rights and strict release check must remain blocked. The current-tree
-uncompressed reduction from approved removal would be 30,665,941 bytes
-(97.04% of the inspected tree's uncompressed tracked bytes), but neither
-history nor the public archive/fork/cache state would thereby be resolved.
+The earlier inspected tree retained both excluded blob identities. The
+owner-approved candidate removes exactly 30,665,941 bytes of those
+excluded blobs. Its metadata check can verify current-tree absence, but
+neither historical refs nor public archive/fork/cache state is resolved.
+Strict release readiness remains blocked by the separate historical review,
+actual source-archive review, receipt export review and independent reruns.
 The separate release work needs an independently reviewed candidate, exact
 clean-install/smoke checks and complete, candidate-bound experimental
 receipts; component receipts and this metadata scan cannot stand in for
 full recurrent training, rights clearance or independent reruns. Continue
 to use the [release checklist](release-checklist.md) and its strict receipt
-gate. No tag, release, upload, deletion or history rewrite is proposed
-here.
+gate. No tag, release, upload, history rewrite, visibility change or
+additional deletion is proposed here.
