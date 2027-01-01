@@ -24,19 +24,24 @@ metrics, scales and datasets. No original dataset imagery is included.
 | Study | Domain | Evidence and scope |
 | --- | --- | --- |
 | [NumPy RNN forward pass](09.%20NumPy%20Implementation%20of%20Recurrent%20Neural%20Network%20Forward%20Pass.ipynb) | Sequence modeling | Seeded numerical reference, notebook CI verified |
-| [IMDB sentiment](01.%20Movie%20review%20sentiment%20analysis.ipynb) | NLP classification | Screened packaged IMDB, fixed 25,000 test: logistic 87.74% accuracy / 0.87740 macro-F1; MLP 87.09% (single seed) |
+| [IMDB sentiment](01.%20Movie%20review%20sentiment%20analysis.ipynb) | NLP classification | Screened packaged IMDB, fixed 25,000 test: logistic 87.74% accuracy / 0.87740 macro-F1; MLP 87.09% (candidate rerun reproduced historical scores) |
 | [Reuters topic classification](02.%20Reuters%20Newswire%20classification.ipynb) | NLP classification | Screened packaged Reuters, fixed 2,246 test: TF-IDF/logistic 82.50% accuracy / 0.6360 macro-F1; MLP 80.68% (46 classes) |
 | [Synthetic regression](03.%20Boston%20House%20Price%20Prediction.ipynb) | Classical ML | Synthetic held-out MAE 17.06 vs 101.46 median baseline; arbitrary simulated units, not housing data |
 | [MNIST](04.%20MNIST%20Digit%20Classification.ipynb) | Computer vision | One official held-out run, seed 42: 98.99% accuracy vs 11.35% majority baseline (10,000 images) |
 | [Word embeddings](08.%20Create%20Word%20Embeddings.ipynb) | NLP representation | Deterministic local text fixture |
-| [RNN vs LSTM](10.%20Recurrent%20Neural%20Networks%20in%20Keras.ipynb) | Deep learning | Synthetic training; full corpus pending |
-| [MiniVGGNet / CIFAR-10](23.%20MiniVGGNet%20from%20Scratch%20on%20CIFAR-10%20with%20BN.ipynb) | Computer vision | Official CIFAR-10, fixed 10,000 test: 65.95% accuracy / 0.65951 macro-F1; predeclared 3-epoch CPU budget (not convergence) |
+| [RNN vs LSTM](10.%20Recurrent%20Neural%20Networks%20in%20Keras.ipynb) | Deep learning | Full screened IMDB, fixed 25,000 test: SimpleRNN 79.00% accuracy / 0.78988 macro-F1; LSTM 85.90% / 0.85876 (one five-epoch study) |
+| [MiniVGGNet / CIFAR-10](23.%20MiniVGGNet%20from%20Scratch%20on%20CIFAR-10%20with%20BN.ipynb) | Computer vision | Official CIFAR-10, fixed 10,000 test: 65.95% accuracy / 0.65951 macro-F1 historically; candidate repeat 68.77% / 0.68420 (same 3-epoch CPU budget; both retained) |
 | [Synthetic object classification](24.%20Synthetic%20Object%20Classification.ipynb) | Computer vision | Generated, non-personal geometric objects |
 
 See the [vision/regression result manifest](docs/vision-regression-results.json),
 [vision/regression protocol](docs/vision-regression.md), and
-[text study protocol](docs/text-case-studies.md), [screened IMDB receipt](docs/imdb-benchmark.md), [Reuters receipt](docs/benchmarks/reuters.md), and [CIFAR-10 receipt](docs/cifar10-benchmark.md) for precise provenance, metrics,
-recorded run scope and limitations. MNIST and the new full-corpus runs are single seeded experiments, not multi-seed leaderboard claims. Exact-content screening leaves original test membership frozen; near-duplicate leakage remains untested by our runs. Published CIFAR-10 near-duplicate metadata identifies matches to the original training pool, not necessarily our fitting partition; see the [specific limitation](docs/cifar10-benchmark.md#known-near-duplicate-limitation-and-optional-release-sensitivity-check). The unscreened IMDB result is a separate contamination diagnostic; the screened classical run is a sensitivity repeat on the already scored fixed test set, not a new blind evaluation. No result from synthetic data is presented as a
+[text study protocol](docs/text-case-studies.md), [screened IMDB receipt](docs/imdb-benchmark.md), [Reuters receipt](docs/benchmarks/reuters.md), and [CIFAR-10 receipt](docs/cifar10-benchmark.md), the [candidate classical IMDB repeat](docs/benchmarks/imdb-classical-2027-01-01.json),
+[screened recurrent study](docs/imdb-benchmark-recurrent-screened.json) and
+[candidate CIFAR-10 repeat](docs/benchmarks/cifar10-rerun-2027-01-01.json) for precise provenance, metrics,
+recorded run scope and limitations. Full-corpus experiments use one seed, not multi-seed leaderboard claims. The two
+CIFAR-10 executions retain different scores despite matching inspected source,
+lock, data and split hashes; the difference is not a measured model improvement
+and its cause has not been isolated. Exact-content screening leaves original test membership frozen; near-duplicate leakage remains untested by our runs. Published CIFAR-10 near-duplicate metadata identifies matches to the original training pool, not necessarily our fitting partition; see the [specific limitation](docs/cifar10-benchmark.md#known-near-duplicate-limitation-and-optional-release-sensitivity-check). The unscreened IMDB result is a separate contamination diagnostic; the screened classical run is a sensitivity repeat on the already scored fixed test set, not a new blind evaluation. No result from synthetic data is presented as a
 real corpus score. The owner-approved current-tree retirement removes the legacy face-attribute
 notebook and unused, unverified model from this source tree. Historical
 remediation remains in [the retirement plan](docs/retirement-plan.md); old
@@ -90,7 +95,7 @@ rights clearance, or statistical reliability. Before release, review the
 checks, dataset provenance, run records and source archive exclusions.
 The intended release is **not approved**: historical uncertain assets and
 public-copy disposition remain unresolved despite current-tree removal, and
-a full independent benchmark and source-archive audit is not established.
+final-candidate release evidence and source-archive review remain outstanding.
 
 ## Repository and contribution
 
