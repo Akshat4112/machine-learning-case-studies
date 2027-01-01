@@ -36,6 +36,11 @@ jobs:
             python scripts/check_release_rights.py --ref HEAD
           fi
       - run: python scripts/run_notebooks.py --group core
+      - name: Record independent generated core reruns (canonical CPU lock)
+        if: matrix.python == '3.12'
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+        run: python -m ml_case_studies.release_core_receipt
       - name: Record synthetic-shapes entry-point evidence (canonical CPU lock)
         if: matrix.python == '3.12'
         run: |

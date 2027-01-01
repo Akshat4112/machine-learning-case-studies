@@ -64,7 +64,19 @@ python -m unittest discover -s tests -v
 python scripts/run_notebooks.py --group core
 python scripts/run_notebooks.py --notebook '09. NumPy Implementation of Recurrent Neural Network Forward Pass.ipynb'
 python scripts/run_notebooks.py --notebook '03. Boston House Price Prediction.ipynb' --mode benchmark
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m ml_case_studies.release_core_receipt
 ```
+
+The aggregate core receipt command independently reruns the NumPy recurrence
+against a scalar oracle and the synthetic regression experiment. It requires a
+clean Linux x86_64 CPython 3.12 checkout and checks every core lock pin's
+installed version. The canonical hosted core job records the receipt after a
+hash-locked install, `pip check`, unit tests and notebook smoke execution.
+The receipt includes the actual checkout commit, lock and source hashes,
+seed, sample counts/shape, split digests, metric definitions, results and runtime.
+It does not certify external corpus results, rights, complete release readiness
+or owner approval. For PR runs, bind the evidence to the actual checked-out
+merge candidate; rerun on the final release commit before acceptance.
 
 The regression notebook uses synthetic data even in benchmark mode. The
 IMDB full study needs authorized real data and the frozen acquisition rules.
