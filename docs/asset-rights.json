@@ -223,7 +223,7 @@
     "owner_approved_current_tree_remediation": true,
     "historical_public_refs_reconciled": false,
     "actual_release_archive_reviewed": false,
-    "notes": "Repository owner approved normal current-tree removal of exactly the two paths in excluded_assets on 2026-12-31. The reviewed candidate removes both paths and exact blocked Git identities; their historical metadata is retained. History/retention/public copies and actual source-archive review remain unresolved. No raw-data export, history rewrite, visibility change or release approval. Never automatically set these booleans from CI results."
+    "notes": "Owner approved normal current-tree removal of exactly the two paths in excluded_assets on 2026-12-31, and aggregate-only MNIST receipt sanitation and cleanup planning on 2027-01-01. The verified default tree removed both paths and their exact Git identities; the receipt candidate removes the complete row-level field and pins the resulting aggregate bytes. History/retention/public copies and actual source-archive review remain unresolved. No raw-data export, history rewrite, visibility change or release approval. Never automatically set these booleans from CI results."
   },
   "receipt_review_commit": "beecb8c4d459796dac367d69a8c2b2fdadcb12f5",
   "reviewed_result_receipts": [
@@ -273,14 +273,18 @@
     },
     {
       "path": "docs/vision-regression-results.json",
-      "git_blob_sha": "4c2522d38bae361713cb26f6333b750f9063ae18",
-      "size_bytes": 10242,
+      "git_blob_sha": "d7e0cd0975e1ea2304b050f660aa2615aabead50",
+      "size_bytes": 9271,
       "source_registry_id": "mnist",
       "archive_sha256": "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
       "source_url": "https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz",
-      "export_disposition": "sanitize_before_export",
-      "notes": "Contains 10 MNIST held-out row-index/label tuples; no image bytes identified. Keep exact receipt as research evidence, omit row tuples from an approved aggregate-only release candidate. CIFAR summary references exact full receipt; synthetic regression has no external data.",
-      "source_binding": "Archive digest in receipt; provider URL supplied by matching protocol registry, not a separately recorded acquisition URL."
+      "export_disposition": "aggregate_candidate",
+      "notes": "Owner-approved aggregate-only receipt sanitation: removed the complete 10-record MNIST error-row field without preserving or re-exporting any row values. All other receipt fields remain unchanged, including actual metrics, counts, histories, hashes, CIFAR reference and synthetic regression. Not new experiment evidence or publication authorization.",
+      "source_binding": "Archive digest in receipt; provider URL supplied by matching protocol registry, not a separately recorded acquisition URL.",
+      "sanitized_from_git_blob_sha": "4c2522d38bae361713cb26f6333b750f9063ae18",
+      "sanitized_from_size_bytes": 10242,
+      "sanitization_review_base": "72c6b2ecdd4fbe72de181d5f6fa1ca20674b3e23",
+      "sanitization_review_date": "2027-01-01"
     }
   ]
 }

@@ -59,6 +59,18 @@ class ArtifactGuardTests(unittest.TestCase):
             mock.call("rev-parse", "--verify", "b:renamed.ipynb"),
         ])
 
+    def test_retired_receipt_alias_blocks_before_content(self):
+        old = b"4c2522d38bae361713cb26f6333b750f9063ae18\n"
+        with mock.patch("scripts.check_artifacts.git", side_effect=[b"docs/alias.json\0", old]) as git:
+            with mock.patch("sys.argv", ["check_artifacts", "--base", "a", "--head", "b"]):
+                with self.assertRaises(SystemExit) as exc:
+                    main()
+        self.assertEqual(exc.exception.code, 1)
+        self.assertEqual(git.call_args_list, [
+            mock.call("diff", "--name-only", "--no-renames", "--diff-filter=AM", "-z", "a", "b"),
+            mock.call("rev-parse", "--verify", "b:docs/alias.json"),
+        ])
+
     def test_export_ignore_with_synthetic_placeholder_paths(self):
         # Never construct an archive from the real uncleared repository.
         attributes = (Path(__file__).resolve().parents[1] / ".gitattributes").read_bytes()

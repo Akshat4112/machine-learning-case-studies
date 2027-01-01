@@ -128,3 +128,78 @@ historical Git objects. It does not copy saved outputs, change the code
 licence, rewrite Git history, create archives, publish a release or change
 repository visibility. The rights and retirement issues remain open until
 the merged disposition and outstanding rights/package gates are verified.
+
+
+## Verified default branch and historical-remediation proposal (2027-01-01)
+
+**Current-tree removal is merged. Historical cleanup has not been authorized.**
+The complete recursive metadata read of master commit
+`72c6b2ecdd4fbe72de181d5f6fa1ca20674b3e23` contained 81 tracked blobs; neither
+excluded path nor either exact blocked legacy asset identity was present. The
+canonical locked synthetic replacement evidence remains unchanged. This check
+did not retrieve any legacy notebook, image or model bytes.
+
+The repository API reported public visibility and six forks. The then-listed
+20 branch heads were all inspected via complete recursive Git tree metadata;
+18 of those 20 still contained both historical excluded asset identities.
+This is a tip snapshot, not an exhaustive graph of reachable objects. The
+release list returned zero entries; the current connector could not enumerate
+tags, so tag absence is not confirmed. Closed PR refs, hidden refs, forks,
+clones, caches, links, externally retained copies and historical dataset/model
+blobs are not reconciled by this review. A normal current-branch change
+does not purge them.
+
+Separately, the owner authorized aggregate-only MNIST receipt sanitation and
+preparation of this cleanup plan. The candidate removes the held-out
+row-level field, preserves every remaining receipt field, re-pins the
+result, and denies the original receipt identity in both shared artifact and
+rights guards. No original row values are recreated, printed or included in
+the new receipt. The existing public Git history still includes the old
+receipt; normal removal does not erase it. No archive or release is created.
+
+### Proposed sequence (approval required before any remediation)
+
+1. Freeze publishing and avoid creating new mirrors, history-bearing archives
+   or refs based on uncleared historical content. A source-only release
+   candidate produced from the remediated current tree is a separate scope;
+   its contents may be safe to review, but cannot prove that public history,
+   forks or downstream copies have been reconciled. The current strict
+   release policy therefore remains blocked.
+2. With the owner, confirm rights and retention requirements with qualified
+   advice where necessary. Decide whether historical retention is permitted
+   or whether removal from reachable public history is necessary. Inventory
+   all actual branches/tags/PR refs, collaborators, releases, forks and
+   downstream copies using authorized metadata access. Avoid fetching
+   uncertain legacy assets merely to populate an inventory. Record remaining
+   unknowns and responsible parties. Do not select or delete branches,
+   change visibility, rewrite history, or request third-party action yet.
+3. If coordinated history removal is selected, first obtain explicit
+   authorization for exact refs, retention requirements, affected
+   collaborators, proposed rewrite and external communications. Simulate
+   the rewrite in a disposable, wholly synthetic repository first. Use
+   maintainer-controlled procedures under approved access, verify resulting
+   ref identities and exact path/blob exclusions without exporting legacy
+   content, and prepare collaborator recovery instructions. A history rewrite
+   changes commit IDs, can disrupt open pull requests and clones, invalidates
+   old commit links, and may leave remote PR refs, forks or caches intact;
+   ordinary deletion of branch tips is not a history-erasure guarantee.
+   Do not create a backup or mirror of restricted material unless separately
+   permitted. If needed, agree with the owner on a hosting-support request
+   and appropriate counsel before contacting anyone.
+4. If documented retention/exclusion is instead selected, first establish a
+   defensible rights basis and permitted disposition for existing public
+   objects; a decision to exclude them from future packages alone is not a
+   rights assessment of existing copies. Record residual risks and actual
+   independently reviewed evidence. Do not mark the historical-public-ref
+   gate complete merely because removal is inconvenient.
+5. After approved historical disposition and independently reviewed release
+   gates, inspect actual source ZIP/TAR members and licensing notices at the
+   exact clean candidate. Confirm all blocked identities/paths and raw-data
+   fields are excluded; retain aggregate evidence and required attribution.
+   Record the exact archive verification, but do not tag or publish without
+   a separate explicit release decision.
+
+The current proposal authorizes no deletion, force push, repository
+visibility change, new public archive, cache-removal request or external
+communication. Issues #6 and #16 remain open pending the owner's rights and
+historical disposition; issue #21 has its separate release requirements.
