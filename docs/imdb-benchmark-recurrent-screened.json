@@ -1,0 +1,185 @@
+{
+  "checkout_binding": "local_source_and_lock_match",
+  "config": {
+    "architectures": [
+      "SimpleRNN",
+      "LSTM"
+    ],
+    "batch_size": 16,
+    "embedding_width": 8,
+    "epochs": 5,
+    "hidden_width": 8,
+    "loss": "binary_crossentropy",
+    "max_length": 300,
+    "max_words": 4000,
+    "optimizer": "adam",
+    "seed": 42,
+    "selection": "minimum validation loss",
+    "threshold": 0.5
+  },
+  "heldout_gate_sha256": "ab8070125df991557bd352862ee8e25a9a50e55fda2a8ea51940b04a3b012047",
+  "kind": "screened_imdb",
+  "limitation": "Checks receipt consistency and hashes only; not independent rerun, source authenticity, statistical superiority, data rights, or release approval.",
+  "metric_definitions": {
+    "accuracy": "sum diagonal / total",
+    "macro_f1": "unweighted mean of per-class F1",
+    "weighted_f1": "mean per-class F1 weighted by support"
+  },
+  "models": {
+    "LSTM": {
+      "evaluation_seconds": 721.026,
+      "fit_seconds": 294.133,
+      "held_out": {
+        "accuracy": 0.859,
+        "confusion_matrix": [
+          [
+            10227,
+            2273
+          ],
+          [
+            1252,
+            11248
+          ]
+        ],
+        "macro_f1": 0.8587644324058906,
+        "n": 25000,
+        "support": {
+          "0": 12500,
+          "1": 12500
+        },
+        "weighted_f1": 0.8587644324058905
+      },
+      "history": {
+        "accuracy": [
+          0.739226758480072,
+          0.8444925546646118,
+          0.8738421201705933,
+          0.8922674059867859,
+          0.9060108661651611
+        ],
+        "loss": [
+          0.5253243446350098,
+          0.3812342584133148,
+          0.32141339778900146,
+          0.27754607796669006,
+          0.24741725623607635
+        ],
+        "val_accuracy": [
+          0.8173424601554871,
+          0.8412284255027771,
+          0.8307908177375793,
+          0.8370132446289062,
+          0.8508630990982056
+        ],
+        "val_loss": [
+          0.4270904064178467,
+          0.37864482402801514,
+          0.3912544846534729,
+          0.38445624709129333,
+          0.3460064232349396
+        ]
+      },
+      "parameter_count": 32553,
+      "selected_epoch": 5,
+      "test_receipt_sha256": "47ddbccfba337ec7782ee49b3ad1f15df3916123df1c73790f1434b2c9d46eea",
+      "weights_sha256": "7eab436ba077feb773f9eba858c4a557d730d277afc1202112be5dd2799ddba4"
+    },
+    "SimpleRNN": {
+      "evaluation_seconds": 505.573,
+      "fit_seconds": 199.544,
+      "held_out": {
+        "accuracy": 0.78996,
+        "confusion_matrix": [
+          [
+            9629,
+            2871
+          ],
+          [
+            2380,
+            10120
+          ]
+        ],
+        "macro_f1": 0.7898789500914671,
+        "n": 25000,
+        "support": {
+          "0": 12500,
+          "1": 12500
+        },
+        "weighted_f1": 0.7898789500914671
+      },
+      "history": {
+        "accuracy": [
+          0.5628775954246521,
+          0.6858638525009155,
+          0.7751207947731018,
+          0.8441401720046997,
+          0.8664417862892151
+        ],
+        "loss": [
+          0.6826090812683105,
+          0.5873027443885803,
+          0.4752899706363678,
+          0.3642655909061432,
+          0.3219251036643982
+        ],
+        "val_accuracy": [
+          0.5869128704071045,
+          0.686672031879425,
+          0.7637494802474976,
+          0.7884383797645569,
+          0.7394620776176453
+        ],
+        "val_loss": [
+          0.6649109721183777,
+          0.5868891477584839,
+          0.50591641664505,
+          0.4935254752635956,
+          0.7107614278793335
+        ]
+      },
+      "parameter_count": 32145,
+      "selected_epoch": 4,
+      "test_receipt_sha256": "2df41132b84cf004e076b5fa87a1e0bcbd6252a389a790907a8b0c8916fd9b6a",
+      "weights_sha256": "9fa037e45121a0283788046384168070448fcfeae7180477b81866b90fb2bf2b"
+    }
+  },
+  "packages": {
+    "keras": "3.6.0",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.5.2",
+    "scipy": "1.17.1",
+    "tensorflow-cpu": "2.17.1"
+  },
+  "protocol_sha256": "8329cef950356b0bc527e2240d81c0531b3867804c0dd442ca81122c1c5fda21",
+  "python": "3.12.16",
+  "schema_version": 1,
+  "source_archive_sha256": "69664113be75683a8fe16e3ed0ab59fda8886cb3cd7ada244f7d9544e4676b9f",
+  "source_sha256": {
+    "ml_case_studies/evaluation.py": "3bd72c22f789bed8b7e1a4c8d670f58331e76bd3be066f5b6054c44738cbb33f",
+    "ml_case_studies/imdb_benchmark.py": "fb411d9674668e3946452fccc7059a4081b7c81cc3d7a083921d7e63d31e6bcd",
+    "ml_case_studies/text.py": "4bdbc10bb6d5ed69676791fd42e05b42515bd67bc5de9f587838a66d36ce5b45",
+    "requirements/neural-py312-linux.txt": "cb47180ecb4a70e5dd83bc557674ff028755a53860020c9d13ae023d599a0210",
+    "scripts/run_imdb_recurrent.py": "e1a1efdb4ebe0b10f8122ad020d4df9eaa8290296fb080bd417a15d0e615494b"
+  },
+  "split_counts": {
+    "test": {
+      "0": 12500,
+      "1": 12500
+    },
+    "train": {
+      "0": 9900,
+      "1": 9964
+    },
+    "validation": {
+      "0": 2483,
+      "1": 2499
+    }
+  },
+  "split_sha256": {
+    "test": "9ccada528985303a6d3b6b81f47557689d4c023ed61dbc35beb1144d90c459c4",
+    "train": "a3fd40624573a4792ff2d50d5855e107e569b669ac03bfe6be58dc22aec9aaeb",
+    "validation": "ea6a5612e31ef7b227ab0e40a4926efc3649de93017d521414398394dfb2112e"
+  },
+  "status": "verified_local_receipt_consistency_only",
+  "vocabulary_sha256": "cb3df86a2c64e9f3bb37424390c1ff140f775ac3b24043f1455f4af8574f14d4"
+}

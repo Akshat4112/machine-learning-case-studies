@@ -250,6 +250,20 @@
       "source_binding": "Receipt URL and archive digest both match protocol registry."
     },
     {
+      "path": "docs/imdb-benchmark-recurrent-screened.json",
+      "git_blob_sha": "835f2b72b8b6691ff7c8acb9196d9c45e1c6b81e",
+      "size_bytes": 5419,
+      "source_registry_id": "imdb",
+      "archive_sha256": "69664113be75683a8fe16e3ed0ab59fda8886cb3cd7ada244f7d9544e4676b9f",
+      "source_url": "https://storage.googleapis.com/tensorflow/tf-keras-datasets/imdb.npz",
+      "export_disposition": "aggregate_candidate",
+      "notes": "Actual completed screened two-model recurrent research run: fixed split, five epochs, separate aggregate histories, confusion-derived metrics, and digests only. No raw text, encoded dataset, item IDs, per-row predictions, local paths or weight bytes. Not a publication grant.",
+      "source_binding": "Archive digest in allowlisted summary; exact source URL and SHA confirmed separately in hash-bound private protocol receipt; both match the protocol registry.",
+      "aggregate_sha256": "7619f04ded7b51e9472bbabc7f2d5227a0b9cfd53da803a873c2597be15de7fc",
+      "review_base": "f2c4a7d0f56c4a1bbe8ecf7dc6f93fb4afa6d461",
+      "review_date": "2027-01-01"
+    },
+    {
       "path": "docs/benchmarks/reuters-2026-12-28.json",
       "git_blob_sha": "1a74ffcc791f38200fe06ed3313d4bde30bae42c",
       "size_bytes": 42296,
