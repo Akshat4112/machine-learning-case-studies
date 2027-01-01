@@ -41,6 +41,19 @@ The held-out confusion matrices (true rows, predicted columns, classes 0/1) are 
 
 ## Reproduce
 
+An independent candidate rerun of the frozen screened **classical** study
+completed 1 January 2027 from actual clean Git checkout
+`f2c4a7d0f56c4a1bbe8ecf7dc6f93fb4afa6d461`. The standard local NBClient
+kernel died before executing any cells, so all four exact original code cells
+were then executed sequentially in one shared Python namespace with the
+canonical neural lock. The 19,864/4,982/25,000 screened partition digests,
+confusion matrices, candidate choices and metrics exactly reproduce the
+historical screened receipt; elapsed 24.772 s. The MLP's ten-iteration
+nonconvergence warning remains. The [aggregate-only candidate receipt](benchmarks/imdb-classical-2027-01-01.json)
+separates this actual repeat from the earlier components and excludes all
+individual error IDs, reviews, tokens, weights and predictions. This is not
+a new blind test or final release approval.
+
 After research-use terms review and locked Linux neural environment install, set explicit opt-in and use a private Keras cache. The default real IMDB protocol is screened. Set `ML_CASE_STUDIES_IMDB_SPLIT_POLICY=canonical` only to reproduce the diagnostic (not a leakage-free headline). Use the exact source version and byte hashes in the receipt. Jupyter is the standard execution route where local socket binding is supported:
 
 ```bash

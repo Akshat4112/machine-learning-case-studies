@@ -139,3 +139,24 @@ The existing `check_release_rights.py` metadata gate now reports verified result
 The repository owner separately authorized current-branch sanitation and preparation of a historical cleanup plan. The exact pre-change receipt identity was Git blob `4c2522d38bae361713cb26f6333b750f9063ae18` (10,242 bytes), pinned in the prior ledger. The candidate removes the complete ten-record MNIST error-row field and does not recreate, print or otherwise re-export its values. A structured comparison after field removal verified equality of every remaining field; the 9,271-byte candidate is Git blob `d7e0cd0975e1ea2304b050f660aa2615aabead50`. The current ledger records the new exact identity and `aggregate_candidate` disposition. The old identity is now denied regardless of path by both shared metadata guards. The candidate preserves the historical measurements, source/attribution, per-class confusion counts, aggregate metrics, training history, archive/split/source digests, CIFAR reference and synthetic regression. This is not a new experiment or blanket rights clearance.
 
 The previous post-benchmark audit above is retained as a historical snapshot; it describes the superseded receipt, not the current candidate. Current-tree sanitation does not remove any prior commits, public branch heads, forks or caches. No actual source archive has been generated or reviewed. Both manual historical/public-ref and actual release-archive gates remain false, and every full benchmark or release requirement remains separate. See [retirement plan](retirement-plan.md) for the updated scoped historical-remediation proposal.
+
+
+## Independent aggregate candidate receipt review (1 January 2027)
+
+The original Stanford IMDB benchmark and CIFAR-10 distributor were reviewed
+for local research use and attribution (Maas et al. 2011; Krizhevsky 2009), not
+for blanket redistribution permission. The canonical IMDB archive and official
+CIFAR-10 binary archive were checksum verified before use. The independently
+rerun classical IMDB and three-epoch CIFAR-10 aggregate candidates are
+[listed here](benchmarks/imdb-classical-2027-01-01.json) and
+[here](benchmarks/cifar10-rerun-2027-01-01.json). Their exact Git blob identities
+and sizes are pinned in the asset ledger. The classical receipt is explicitly
+filtered to aggregate validation/test metrics, confusion counts, split and
+source digests and execution provenance; the complete per-row error examples
+are retained only locally. The CIFAR receipt is class-level metrics, histories,
+counts, source/lock/checkpoint digests and comparison limitations; no images,
+individual rows, weights or prediction arrays. Both were generated and
+reviewed from actual candidate executions, keeping the prior aggregate
+receipts and source attribution. The recurrent aggregate receipt is a separate
+reviewed record. No release authorization, public-history cleanup or actual
+source-archive review is implied; the pending gates remain unchanged.

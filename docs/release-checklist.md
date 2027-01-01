@@ -13,7 +13,9 @@ records known historical evidence without claiming future candidate checks.
   31 December 2026; the candidate removes their paths and blob identities.
   Verify the merged default branch, review historical/public copies and
   retention obligations separately, and do not infer source archive or
-  publication approval. Receipt-export review remains outstanding.
+  publication approval. The existing MNIST aggregate-only receipt sanitation and
+  pin update are complete for the current tree. Historical/public-ref
+  reconciliation and actual source-archive review remain separate blockers.
 - [ ] Use the exact reviewed candidate commit and Linux x86_64 CPU locks (#7).
   Both core and neural clean installs, `pip check`, their unit/smoke runs and
   the candidate hosted CI must pass (#19). Record explicit optional skips.
@@ -91,9 +93,21 @@ python -m unittest discover -s tests -v
 python scripts/run_notebooks.py --group neural
 ```
 
-The CIFAR full study must also use the [checksum-pinned binary benchmark](cifar10-benchmark.md) and its frozen vision protocol; the existing actual bounded CPU receipt is not an independent rerun of an integrated release candidate. Run real experiments once
-under the accepted fixed configuration; never repeatedly tune on official test
-labels. Retain the published CIFAR-10 near-duplicate limitation; any optional subgroup sensitivity must predeclare its index mapping and rule, then reuse the same frozen prediction pass (see the [protocol caveat](cifar10-benchmark.md#known-near-duplicate-limitation-and-optional-release-sensitivity-check)). Preserve local receipts and publish only aggregate authorized output.
+The [independent screened classical IMDB receipt](benchmarks/imdb-classical-2027-01-01.json)
+records all four original notebook code cells on the actual reviewed candidate
+`f2c4a7d` with canonical neural lock: the local kernel failed before executing
+cells, then the exact source-cell fallback completed. Historical screened
+metrics were replicated exactly on the same already scored official set.
+The [independent CIFAR-10 receipt](benchmarks/cifar10-rerun-2027-01-01.json)
+records the actual frozen three-epoch CLI rerun on that same candidate,
+using the [checksum-pinned binary benchmark](cifar10-benchmark.md). Its 68.77%
+accuracy differs from the earlier 65.95% component result despite matching
+inspected source, lock, input and split hashes; both results are retained.
+This does not establish a model improvement or isolate the source of variability.
+The later recurrent-receipt documentation merge `d32502d` preserves those
+inspected source/lock blob identities. Neither execution claims that a later
+commit was run; independently reconcile the final candidate and CI before
+acceptance. No repeated test-driven tuning. Retain the published CIFAR-10 near-duplicate limitation; any optional subgroup sensitivity must predeclare its index mapping and rule, then reuse the same frozen prediction pass (see the [protocol caveat](cifar10-benchmark.md#known-near-duplicate-limitation-and-optional-release-sensitivity-check)). Preserve local receipts and publish only aggregate authorized output.
 
 Copy the template into an **ignored** local path, set `candidate_commit` to
 the full exact Git commit and fill reviewed evidence in each check only
@@ -130,7 +144,11 @@ Draft release notes (do not publish while blocked):
 
 - Curated source notebooks and tested Linux CPU setup, with reproducible
   split and evaluation helpers.
-- Recorded previous official MNIST test run, simulated regression, and verified component-level screened IMDB and Reuters and bounded CIFAR-10 runs (see linked aggregate receipts in README); independent exact-candidate reruns remain a separate release requirement. Do not equate reviewed component runs or synthetic CI to a completed release audit.
+- Recorded previous official MNIST, Reuters and generated regression cases; actual
+  screened classical IMDB candidate rerun (identical metrics), actual bounded
+  CIFAR-10 candidate repeat (both scores retained), and full screened five-epoch
+  SimpleRNN/LSTM study. See the linked aggregate receipts. These are not a
+  completed final release audit or a new independent held-out dataset.
 - Original diagrams, offline fixtures and artifact guard; no new
   source-derived image examples or unverified binary assets intended.
 - Known limitations: one-seed historical results, optional neural/data

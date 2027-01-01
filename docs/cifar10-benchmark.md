@@ -67,13 +67,42 @@ Three complete epochs, 625 batches per epoch. Validation-only selection chose ep
 
 This is a fixed, single-seed, **three-epoch CPU-budgeted** full-corpus study, not a converged-model or extended 40-epoch result. The synthetic training and shape checks remain separate engineering evidence. No model selection or iterative tuning was performed on the held-out results.
 
+## Independent candidate repeat (1 January 2027)
+
+The same fixed three-epoch CLI was executed from actual clean Git checkout
+`f2c4a7d0f56c4a1bbe8ecf7dc6f93fb4afa6d461` in the canonical locked Python
+3.12.16 environment. The original provider archive was retrieved again from
+the official URL for local research, and its size, SHA-256 and provider MD5
+were verified before parsing. No raw image, model, or per-row output is
+included. See the [aggregate-only repeat receipt](benchmarks/cifar10-rerun-2027-01-01.json).
+
+| Metric | Historical 3-epoch run | Independent 3-epoch repeat |
+|---|---:|---:|
+| Test coverage | 10,000 / 10,000 | 10,000 / 10,000 |
+| Accuracy | 65.95% | 68.77% |
+| Macro-F1 | 0.659509 | 0.684195 |
+| Cross-entropy | 0.954799 | 0.886420 |
+| Training-majority accuracy | 10.00% | 10.00% |
+
+All three epochs completed and epoch 3 was selected by minimum validation
+loss. Total elapsed time was 206.6 s (196.1 s training, 6.1 s test inference).
+Independent recomputation from the confusion matrix reproduced the receipt's
+accuracy and macro-F1. Archive, train/test data, ordered split and inspected
+source/lock hashes match the historical run; the selected weight digest and
+scores differ. The +2.82 percentage-point observed difference is not a model
+improvement claim: the cause of non-bitwise repeatability has not been
+isolated. Keep both observations and the fixed budget; no additional tuning
+or subgroup experiment was conducted. The test set was already scored in the
+earlier component study, not a new independent corpus. This is measured
+candidate evidence, not final release approval.
+
 ## Known near-duplicate limitation and optional release sensitivity check
 
 Barz and Denzler (2020), [Do We Train on Test Data? Purging CIFAR of Near-Duplicates](https://www.mdpi.com/2313-433x/6/6/41), §3.3, document near-duplicate and very similar images in the original CIFAR-10 benchmark. Their [published index metadata and conventions](https://github.com/cvjena/cifair/tree/master/meta) identify 286 distinct zero-based test IDs with matches in the original 50,000-row training pool (249 near-duplicate, 37 very similar). This does **not** contradict the exact-pixel hash audit above, and does not establish that all 286 matched our actual 40,000-row fitting partition: some matched training-pool rows may be in our validation split. The within-test list separately identifies 39 distinct TestID values (30 near-duplicate, nine very similar); 17 overlap the cross-split list, so the union of the two published TestID columns is 308 distinct indices. Counting the other endpoints of within-test pairs would use a different exclusion rule.
 
 The 65.95% result remains the unchanged official 10,000-image score, with the published overlap limitation. No subgroup accuracy or alternative clean-test score has been measured, and the paper's results for other models cannot establish this model's sensitivity.
 
-If the already-required independent exact-candidate rerun proceeds, an optional descriptive check may be predeclared before scoring:
+The independent candidate repeat above did not run a subgroup sensitivity analysis. If a separate future sensitivity study is approved, predeclare the following optional descriptive check before scoring:
 
 1. Obtain only the two published index lists (review their terms); pin their exact Git blob IDs `21a98d6c7f35171a232041d167d39e5e56c3230f` and `995e6abd6ad555086d08f82d4a4e179725536e9e`. Verify original binary loader row-order correspondence, zero-based bounds, unique TestID values and type definitions before mapping. Do not fetch replacement photos.
 2. Partition the cross-split pairs by whether TrainID is in the actual 40,000-row fitting or 10,000-row validation index set. Freeze a single subgroup rule before running: annotated fitting-match vs remaining test rows; **or**, as a separate predefined sensitivity convention, remove the 308 union TestIDs (9,692 remaining, only if ordering and counts are confirmed).

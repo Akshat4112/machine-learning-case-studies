@@ -299,6 +299,34 @@
       "sanitized_from_size_bytes": 10242,
       "sanitization_review_base": "72c6b2ecdd4fbe72de181d5f6fa1ca20674b3e23",
       "sanitization_review_date": "2027-01-01"
+    },
+    {
+      "path": "docs/benchmarks/imdb-classical-2027-01-01.json",
+      "git_blob_sha": "bda754d0cc21c78595f3f193cac748fdbc1d4b4e",
+      "size_bytes": 8415,
+      "source_registry_id": "imdb",
+      "archive_sha256": "69664113be75683a8fe16e3ed0ab59fda8886cb3cd7ada244f7d9544e4676b9f",
+      "source_url": "https://storage.googleapis.com/tensorflow/tf-keras-datasets/imdb.npz",
+      "export_disposition": "aggregate_candidate",
+      "notes": "Independent screened classical run; exact candidate source and canonical lock, counts, class metrics/confusions, digests and methods only. All per-row error IDs and example outputs excluded; retain fixed-choices/no-new-blind-test and optimizer caveats.",
+      "source_binding": "Receipt provider URL and pinned archive digest match protocol registry; original Stanford benchmark requests citation of Maas et al. (2011).",
+      "reviewed_run_commit": "f2c4a7d0f56c4a1bbe8ecf7dc6f93fb4afa6d461",
+      "review_base": "d32502d5a3cd4d42f5f0ffeff0b7af6df5b0547a",
+      "review_date": "2027-01-01"
+    },
+    {
+      "path": "docs/benchmarks/cifar10-rerun-2027-01-01.json",
+      "git_blob_sha": "93da30497e6cd6bb7dd3d58bd32a121a0a2b5a6a",
+      "size_bytes": 9907,
+      "source_registry_id": "cifar10_binary",
+      "archive_sha256": "c4a38c50a1bc5f3a1c5537f2155ab9d68f9f25eb1ed8d9ddda3db29a59bca1dd",
+      "source_url": "https://www.cs.toronto.edu/~kriz/cifar-10-binary.tar.gz",
+      "export_disposition": "aggregate_candidate",
+      "notes": "Independent fixed three-epoch repeat; class-level metrics, histories and digests only. No raw image, weights, row IDs or predictions; both historical and repeat scores preserved, near-duplicate caveat retained.",
+      "source_binding": "Receipt URL, verified size and SHA-256 match TFDS checksum manifest; original provider supplies MD5 and citation request.",
+      "reviewed_run_commit": "f2c4a7d0f56c4a1bbe8ecf7dc6f93fb4afa6d461",
+      "review_base": "d32502d5a3cd4d42f5f0ffeff0b7af6df5b0547a",
+      "review_date": "2027-01-01"
     }
   ]
 }

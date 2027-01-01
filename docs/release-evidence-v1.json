@@ -126,5 +126,35 @@
       "epochs": 3,
       "limitation": "Not convergence or extended 40-epoch run; not an independent integrated-candidate rerun."
     }
+  },
+  "independent_candidate_executions": {
+    "executed_commit": "f2c4a7d0f56c4a1bbe8ecf7dc6f93fb4afa6d461",
+    "later_review_base": "d32502d5a3cd4d42f5f0ffeff0b7af6df5b0547a",
+    "source_binding": "The selected notebook, model/helper, runner, guard and neural lock blob identities were checked unchanged from the actual execution commit to the later recurrent-receipt documentation merge. That equality is scoped to the inspected files, not a claim that later commit itself was executed. Reconcile final release evidence separately.",
+    "imdb_classical_screened": {
+      "receipt": "docs/benchmarks/imdb-classical-2027-01-01.json",
+      "heldout_count": 25000,
+      "logistic_accuracy": 0.8774,
+      "logistic_macro_f1": 0.8773987757532151,
+      "mlp_accuracy": 0.87088,
+      "mlp_macro_f1": 0.8708793975749174,
+      "limitation": "Direct exact notebook cells, no successful local kernel; fixed previously scored held-out set, historical scores reproduced exactly."
+    },
+    "cifar10_bounded": {
+      "receipt": "docs/benchmarks/cifar10-rerun-2027-01-01.json",
+      "heldout_count": 10000,
+      "accuracy": 0.6877,
+      "macro_f1": 0.6841954711809024,
+      "epochs": 3,
+      "limitation": "Repeat score differs from prior component run on same source, lock, input and split hashes; both retained. No cause isolated, no SOTA or convergence claim."
+    },
+    "recurrent_imdb": {
+      "receipt": "docs/imdb-benchmark-recurrent-screened.json",
+      "heldout_count": 25000,
+      "simple_rnn_accuracy": 0.78996,
+      "lstm_accuracy": 0.859,
+      "limitation": "Separate completed original full screened recurrent study; not an independent rerun or release approval."
+    },
+    "limitations": "These are measured research executions and not a completed final release receipt. Candidate-bound final CI, rights/history, archive review, remaining disposition, release notes review and owner approval still required."
   }
 }

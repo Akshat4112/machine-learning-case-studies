@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "case": "cifar10_binary_independent_rerun",
+  "purpose": "independent candidate run of predeclared 3-epoch CPU protocol",
+  "candidate_commit": "f2c4a7d0f56c4a1bbe8ecf7dc6f93fb4afa6d461",
+  "source_registry_id": "cifar10_binary",
+  "source_url": "https://www.cs.toronto.edu/~kriz/cifar-10-binary.tar.gz",
+  "source_provider": "https://cave.cs.toronto.edu/kriz/cifar.html",
+  "source_archive_sha256": "c4a38c50a1bc5f3a1c5537f2155ab9d68f9f25eb1ed8d9ddda3db29a59bca1dd",
+  "raw_local_receipt_sha256": "d2ed8f463b377c02520ef71f56c37c37e43c60b199246feb8d091cffae31d8a8",
+  "execution": {
+    "route": "official CLI",
+    "command": "python -m ml_case_studies.cifar_benchmark --archive <authorized-local-binary-archive> --epochs 3 --out <local-aggregate-receipt>",
+    "preflight": "Linux x86_64 CPython 3.12.16; verified all 83 neural lock versions, uv pip check passed; official archive byte size 170052171, SHA-256 c4a38c50a1bc5f3a1c5537f2155ab9d68f9f25eb1ed8d9ddda3db29a59bca1dd, provider MD5 c32a1d4ab5d03f1284b67883e8d87530 before parsing",
+    "environment": {
+      "KERAS_BACKEND": "tensorflow",
+      "CUDA_VISIBLE_DEVICES": "-1",
+      "OMP_NUM_THREADS": "2",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "TF_NUM_INTRAOP_THREADS": "2",
+      "TF_NUM_INTEROP_THREADS": "1"
+    },
+    "source_review": "Official CIFAR provider offers binary retrieval, requests citation of Krizhevsky (2009), and reports benchmark metrics. No blanket rights to redistribute source images; aggregate results only."
+  },
+  "receipt": {
+    "architecture": "minivggnet_bn",
+    "batch_size": 64,
+    "case": "cifar10",
+    "class_counts": {
+      "heldout": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "train": [
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "validation": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ]
+    },
+    "class_report": {
+      "accuracy": 0.6877,
+      "airplane": {
+        "f1-score": 0.6990200653289781,
+        "precision": 0.6552930883639545,
+        "recall": 0.749,
+        "support": 1000
+      },
+      "automobile": {
+        "f1-score": 0.7993049522154648,
+        "precision": 0.706605222734255,
+        "recall": 0.92,
+        "support": 1000
+      },
+      "bird": {
+        "f1-score": 0.5586034912718204,
+        "precision": 0.5572139303482587,
+        "recall": 0.56,
+        "support": 1000
+      },
+      "cat": {
+        "f1-score": 0.4827586206896552,
+        "precision": 0.4825174825174825,
+        "recall": 0.483,
+        "support": 1000
+      },
+      "deer": {
+        "f1-score": 0.6477495107632094,
+        "precision": 0.6340996168582376,
+        "recall": 0.662,
+        "support": 1000
+      },
+      "dog": {
+        "f1-score": 0.5603923973022685,
+        "precision": 0.7242472266244057,
+        "recall": 0.457,
+        "support": 1000
+      },
+      "frog": {
+        "f1-score": 0.7662404092071611,
+        "precision": 0.7842931937172775,
+        "recall": 0.749,
+        "support": 1000
+      },
+      "horse": {
+        "f1-score": 0.7709320695102686,
+        "precision": 0.814238042269188,
+        "recall": 0.732,
+        "support": 1000
+      },
+      "macro avg": {
+        "f1-score": 0.6841954711809024,
+        "precision": 0.6909872453509169,
+        "recall": 0.6877,
+        "support": 10000
+      },
+      "ship": {
+        "f1-score": 0.7831558567279767,
+        "precision": 0.7589118198874296,
+        "recall": 0.809,
+        "support": 1000
+      },
+      "truck": {
+        "f1-score": 0.7737973387922211,
+        "precision": 0.7924528301886793,
+        "recall": 0.756,
+        "support": 1000
+      },
+      "weighted avg": {
+        "f1-score": 0.6841954711809023,
+        "precision": 0.6909872453509168,
+        "recall": 0.6877,
+        "support": 10000
+      }
+    },
+    "confusion": [
+      [
+        749,
+        39,
+        45,
+        12,
+        9,
+        0,
+        2,
+        7,
+        95,
+        42
+      ],
+      [
+        20,
+        920,
+        0,
+        4,
+        0,
+        1,
+        3,
+        1,
+        9,
+        42
+      ],
+      [
+        106,
+        14,
+        560,
+        79,
+        102,
+        33,
+        50,
+        20,
+        23,
+        13
+      ],
+      [
+        53,
+        36,
+        112,
+        483,
+        78,
+        77,
+        67,
+        30,
+        40,
+        24
+      ],
+      [
+        57,
+        10,
+        87,
+        56,
+        662,
+        15,
+        41,
+        46,
+        22,
+        4
+      ],
+      [
+        19,
+        10,
+        89,
+        259,
+        52,
+        457,
+        34,
+        45,
+        22,
+        13
+      ],
+      [
+        15,
+        27,
+        57,
+        50,
+        64,
+        6,
+        749,
+        6,
+        20,
+        6
+      ],
+      [
+        28,
+        12,
+        45,
+        41,
+        70,
+        35,
+        5,
+        732,
+        4,
+        28
+      ],
+      [
+        66,
+        77,
+        4,
+        9,
+        1,
+        3,
+        1,
+        4,
+        809,
+        26
+      ],
+      [
+        30,
+        157,
+        6,
+        8,
+        6,
+        4,
+        3,
+        8,
+        22,
+        756
+      ]
+    ],
+    "dataset_archive_sha256": "c4a38c50a1bc5f3a1c5537f2155ab9d68f9f25eb1ed8d9ddda3db29a59bca1dd",
+    "epochs_run": 3,
+    "evidence": "official full corpus, single predeclared seed and budget",
+    "exact_pixel_overlap": {
+      "definition": "SHA-256 of exact raw uint8 RGB bytes; not a near-duplicate audit; official splits unchanged",
+      "test_rows_matching_official_training_pool_pixels": 0,
+      "test_rows_matching_training_pixels": 0,
+      "validation_rows_matching_training_pixels": 0
+    },
+    "heldout_metrics": {
+      "accuracy": 0.6877,
+      "cross_entropy": 0.8864198923110962,
+      "macro_f1": 0.6841954711809024,
+      "majority_accuracy": 0.1,
+      "majority_macro_f1": 0.01818181818181818
+    },
+    "heldout_sha256": "f2627fe50ffa88f5f21d5eabfcd661d1162ac00de73a34c7cd3f9afc6a689686",
+    "history": {
+      "accuracy": [
+        0.45422500371932983,
+        0.5980749726295471,
+        0.6553000211715698
+      ],
+      "loss": [
+        1.5434939861297607,
+        1.1284259557724,
+        0.9730678796768188
+      ],
+      "val_accuracy": [
+        0.5781000256538391,
+        0.635200023651123,
+        0.6912000179290771
+      ],
+      "val_loss": [
+        1.2049793004989624,
+        1.0080639123916626,
+        0.8838350772857666
+      ]
+    },
+    "limitations": "One seed; fixed budget; no convergence/SOTA claim; original split exact duplicates audited only; no raw images, weights, or row-level outputs included.",
+    "max_epochs": 3,
+    "mode": "full",
+    "parameter_count": 2170474,
+    "platform": {
+      "gpu_count": 0,
+      "machine": "x86_64",
+      "system": "Linux",
+      "tensorflow_interop": "1",
+      "tensorflow_intraop": "2"
+    },
+    "protocol": "bounded_cpu_3_epochs",
+    "runtime_seconds": {
+      "heldout_inference": 6.149625514000036,
+      "total": 206.61097946499967,
+      "training": 196.0893291430002
+    },
+    "sample_counts": {
+      "heldout": 10000,
+      "train": 40000,
+      "validation": 10000
+    },
+    "seed": 42,
+    "selected_epoch": 3,
+    "selected_weights_sha256": "5d12cc1ea54bbf759ddd017457d2ec58d3180c8bbf6fd7d93b7613311a7081f1",
+    "selection_metric": "minimum validation loss",
+    "source_files_sha256": {
+      "ml_case_studies/cifar_benchmark.py": "abf2c5646e8daa1f459f9e0b051103b9de83c3758b3389f44ab92e69cdc2ba60",
+      "ml_case_studies/vision_studies.py": "78913419777e45514ac4b06a559313cb259ee4e309f696b6133b1d87d99d64b3",
+      "requirements/neural-py312-linux.txt": "cb47180ecb4a70e5dd83bc557674ff028755a53860020c9d13ae023d599a0210"
+    },
+    "source_hash_reference": "https://raw.githubusercontent.com/tensorflow/datasets/master/tensorflow_datasets/url_checksums/cifar10.txt",
+    "source_provider": "https://cave.cs.toronto.edu/kriz/cifar.html",
+    "source_sha256": "424ce2d176803707a611ad72640f88ef38b09c9fa1d3f5ef227a5b5da6ed78ec",
+    "source_url": "https://www.cs.toronto.edu/~kriz/cifar-10-binary.tar.gz",
+    "train_ids_sha256": "82a0a0e596633e5614aa6984469a6aba488593b38186463e1aff0a8ab847a0f9",
+    "transform": "NHWC RGB uint8 -> float32 / 255; no fitted normalization or augmentation",
+    "validation_ids_sha256": "2cf98b624145db6a10661987fe4ad964aa85c04c8c7ad8fa69f4ecf45559726b",
+    "versions": {
+      "keras": "3.6.0",
+      "numpy": "1.26.4",
+      "python": "3.12.16",
+      "sklearn": "1.5.2",
+      "tensorflow": "2.17.1"
+    }
+  },
+  "comparison_to_prior_component": {
+    "receipt": "docs/cifar10-benchmark-results.json",
+    "prior_accuracy": 0.6595,
+    "prior_macro_f1": 0.6595093350896719,
+    "prior_cross_entropy": 0.9547992944717407,
+    "accuracy_difference_percentage_points": 2.82,
+    "source_hashes_equal": true,
+    "archive_and_split_hashes_equal": true,
+    "selected_weight_digest_equal": false,
+    "interpretation": "Two fixed-protocol CPU executions use the same source, lock, input and split hashes; model weight/score differences demonstrate non-bitwise repeatability across runs despite configured determinism. Hardware/runtime/numerical cause not isolated. Both results retained, no selection based on test metric, no superiority or convergence claim."
+  },
+  "limitations": "One fixed seed and budget per execution; previously scored official held-out split, not a new blind test. Exact raw-pixel overlaps checked; published near-duplicate caveat applies. No raw image, weights, row IDs, per-row predictions or source redistribution. No release approval."
+}
