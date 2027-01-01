@@ -1,5 +1,7 @@
 """Metadata-only tests: no legacy content is opened or executed."""
+import hashlib
 import json
+from pathlib import Path
 import unittest
 from unittest.mock import patch
 
@@ -185,6 +187,49 @@ class RightsAuditTests(unittest.TestCase):
         p["reviewed_result_receipts"] = [receipt, receipt]
         with self.assertRaises(ValueError):
             audit_tree({}, p, lambda _: SAFE)
+
+    def test_retired_mnist_receipt_not_reaccepted_by_repinning(self):
+        retired = "4c2522d38bae361713cb26f6333b750f9063ae18"
+        p = policy()
+        p["curated_notebooks"] = []
+        p["release_conditions"] = {k: True for k in p["release_conditions"]}
+        p["reviewed_result_receipts"] = [{
+            "path": "docs/evidence.json", "git_blob_sha": retired,
+            "size_bytes": 10242, "export_disposition": "aggregate_candidate",
+        }]
+        entries = {"docs/evidence.json": entry(retired, 10242),
+                   "docs/alias.json": entry(retired, 10242)}
+        result = audit_tree(entries, p, lambda _: self.fail("retired receipt read"))
+        self.assertFalse(result["release_ready"])
+        self.assertEqual(result["verified_result_receipts"], [])
+        self.assertEqual({row["path"] for row in result["unreviewed"]}, set(entries))
+        self.assertTrue(all("excluded legacy blob alias" in row["reason"]
+                            for row in result["unreviewed"]))
+
+    def test_sanitized_mnist_receipt_is_pinned_and_aggregate_only(self):
+        root = Path(__file__).resolve().parents[1]
+        ledger = json.loads((root / "docs/asset-rights.json").read_text())
+        record = next(row for row in ledger["reviewed_result_receipts"]
+                      if row["path"] == "docs/vision-regression-results.json")
+        self.assertEqual(record["export_disposition"], "aggregate_candidate")
+        self.assertNotIn(record["git_blob_sha"], EXCLUDED_LEGACY_BLOBS)
+        self.assertIn(record["sanitized_from_git_blob_sha"], EXCLUDED_LEGACY_BLOBS)
+        data = (root / record["path"]).read_bytes()
+        oid = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+        self.assertEqual(record["git_blob_sha"], oid)
+        self.assertEqual(record["size_bytes"], len(data))
+        receipt = json.loads(data)
+        mnist = receipt["mnist_full"]
+        self.assertEqual(set(mnist), {"attribution", "command", "confusion", "dataset_archive_sha256",
+                                     "history", "limits", "manifest", "run_date", "source_file",
+                                     "source_file_sha256"})
+        self.assertEqual(mnist["dataset_archive_sha256"], record["archive_sha256"])
+        self.assertFalse(b'"heldout_row"' in data or b'"errors"' in data,
+                         "row-level error records are not allowed in this aggregate receipt")
+        self.assertEqual(len(mnist["confusion"]), 10)
+        self.assertTrue(all(len(row) == 10 for row in mnist["confusion"]))
+        self.assertEqual(sum(sum(row) for row in mnist["confusion"]),
+                         mnist["manifest"]["sample_counts"]["heldout"])
 
     def test_tree_parser_supports_spaces_and_rejects_bad_paths(self):
         raw = f"100644 blob {NOTE}       10\tfile with spaces.ipynb\0".encode()

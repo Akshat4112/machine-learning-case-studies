@@ -155,3 +155,19 @@ full recurrent training, rights clearance or independent reruns. Continue
 to use the [release checklist](release-checklist.md) and its strict receipt
 gate. No tag, release, upload, history rewrite, visibility change or
 additional deletion is proposed here.
+
+
+## Verified current-tree removal and receipt sanitation (2027-01-01)
+
+The complete default-branch tree at `72c6b2ecdd4fbe72de181d5f6fa1ca20674b3e23`
+contains neither of the two historical excluded asset paths or exact blob
+identities. The separate aggregate-only receipt candidate removes the original
+MNIST row-level error field and preserves all other fields. Its former
+receipt identity is now a third blocked historical blob ID (distinct from
+the two excluded legacy asset paths). The guards reject that exact identity
+whether it appears at the original or another path, before reading bytes.
+The new reviewed aggregate identity and size are pinned in the ledger.
+Neither the new candidate nor the guards erase prior public objects.
+The updated [historical remediation proposal](retirement-plan.md) records
+the current metadata observations and necessary owner decisions; no tag,
+archive, history rewrite, ref deletion or visibility change occurred.

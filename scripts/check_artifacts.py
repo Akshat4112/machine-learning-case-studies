@@ -32,6 +32,8 @@ EXCLUDED_LEGACY = {"16. Gender Detection from face.ipynb"}
 EXCLUDED_LEGACY_BLOBS = {
     "7b9c62865cf93a3ce3fae99d49cf1e9d0bc73c70",
     "64ea4b02287c8d3b87d485e79f43427d1ecb2b78",
+    # Pre-sanitization MNIST aggregate receipt with held-out row tuples.
+    "4c2522d38bae361713cb26f6333b750f9063ae18",
 }
 
 

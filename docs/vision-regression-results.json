@@ -155,58 +155,6 @@
       ]
     ],
     "dataset_archive_sha256": "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
-    "errors": [
-      {
-        "expected": "9",
-        "heldout_row": 92,
-        "predicted": "4"
-      },
-      {
-        "expected": "5",
-        "heldout_row": 340,
-        "predicted": "3"
-      },
-      {
-        "expected": "9",
-        "heldout_row": 359,
-        "predicted": "4"
-      },
-      {
-        "expected": "6",
-        "heldout_row": 445,
-        "predicted": "0"
-      },
-      {
-        "expected": "8",
-        "heldout_row": 495,
-        "predicted": "6"
-      },
-      {
-        "expected": "8",
-        "heldout_row": 582,
-        "predicted": "2"
-      },
-      {
-        "expected": "2",
-        "heldout_row": 646,
-        "predicted": "6"
-      },
-      {
-        "expected": "7",
-        "heldout_row": 684,
-        "predicted": "2"
-      },
-      {
-        "expected": "4",
-        "heldout_row": 740,
-        "predicted": "9"
-      },
-      {
-        "expected": "9",
-        "heldout_row": 882,
-        "predicted": "7"
-      }
-    ],
     "history": {
       "accuracy": [
         0.9095625281333923,
